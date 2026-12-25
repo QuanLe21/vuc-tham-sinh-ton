@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 140">
+  <defs>
+    <linearGradient id="bg0" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4e6170"/>
+      <stop offset="50%" stop-color="#3c4d5b"/>
+      <stop offset="100%" stop-color="#283540"/>
+    </linearGradient>
+    <linearGradient id="rim0" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#a8b7c4"/>
+      <stop offset="50%" stop-color="#697987"/>
+      <stop offset="100%" stop-color="#3f4d58"/>
+    </linearGradient>
+  </defs>
+  <rect x="14" y="14" width="112" height="112" rx="12" fill="url(#rim0)" stroke="#1b242c" stroke-width="2.5"/>
+  <rect x="21" y="21" width="98" height="98" rx="8" fill="url(#bg0)" stroke="#232e38" stroke-width="2"/>
+  <rect x="23" y="23" width="94" height="94" rx="7" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1"/>
+  <!-- Corner steel rivets -->
+  <circle cx="20" cy="20" r="2.2" fill="#c7d4de" stroke="#24303a" stroke-width="0.9"/>
+  <circle cx="120" cy="20" r="2.2" fill="#c7d4de" stroke="#24303a" stroke-width="0.9"/>
+  <circle cx="20" cy="120" r="2.2" fill="#c7d4de" stroke="#24303a" stroke-width="0.9"/>
+  <circle cx="120" cy="120" r="2.2" fill="#c7d4de" stroke="#24303a" stroke-width="0.9"/>
+</svg>

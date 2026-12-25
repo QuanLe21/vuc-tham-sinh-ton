@@ -1,0 +1,21 @@
+# Godot 4
+.godot/
+builds/
+
+# Node & Dependencies
+node_modules/
+functions/node_modules/
+functions/lib/
+
+# Firebase local secrets & logs
+firebase_config.json
+*vietqr*
+firebase-debug.log
+firebase-debug.*.log
+*.log
+.firebase/
+
+# OS & Temp files
+.DS_Store
+Thumbs.db
+*.tmp

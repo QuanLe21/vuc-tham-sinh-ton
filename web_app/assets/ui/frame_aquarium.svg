@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">
+  <defs>
+    <linearGradient id="ab" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e5c17d"/>
+      <stop offset="40%" stop-color="#b48a4d"/>
+      <stop offset="100%" stop-color="#694922"/>
+    </linearGradient>
+    <mask id="cut">
+      <rect x="0" y="0" width="160" height="160" fill="#fff"/>
+      <rect x="14" y="14" width="132" height="132" rx="10" fill="#000"/>
+    </mask>
+  </defs>
+  <g mask="url(#cut)">
+    <rect x="2" y="2" width="156" height="156" rx="14" fill="#22160a"/>
+    <rect x="5" y="5" width="150" height="150" rx="12" fill="url(#ab)"/>
+    <rect x="12" y="12" width="136" height="136" rx="10" fill="#17596e"/>
+  </g>
+  <rect x="14" y="14" width="132" height="132" rx="9" fill="none" stroke="#6ae8ff" stroke-width="2.5" opacity="0.72"/>
+  <rect x="5" y="5" width="150" height="150" rx="12" fill="none" stroke="#f6dfa8" stroke-width="1.2" opacity="0.6"/>
+  <!-- Corner brass L-brackets & rivets -->
+  <path d="M2,28 L2,10 Q2,2 10,2 L28,2 L28,12 L12,12 L12,28 Z" fill="url(#ab)" stroke="#23160a" stroke-width="2"/>
+  <path d="M158,28 L158,10 Q158,2 150,2 L132,2 L132,12 L148,12 L148,28 Z" fill="url(#ab)" stroke="#23160a" stroke-width="2"/>
+  <path d="M2,132 L2,150 Q2,158 10,158 L28,158 L28,148 L12,148 L12,132 Z" fill="url(#ab)" stroke="#23160a" stroke-width="2"/>
+  <path d="M158,132 L158,150 Q158,158 150,158 L132,158 L132,148 L148,148 L148,132 Z" fill="url(#ab)" stroke="#23160a" stroke-width="2"/>
+  <circle cx="9" cy="9" r="2.8" fill="#ffe7ab" stroke="#2a190a" stroke-width="1"/>
+  <circle cx="151" cy="9" r="2.8" fill="#ffe7ab" stroke="#2a190a" stroke-width="1"/>
+  <circle cx="9" cy="151" r="2.8" fill="#ffe7ab" stroke="#2a190a" stroke-width="1"/>
+  <circle cx="151" cy="151" r="2.8" fill="#ffe7ab" stroke="#2a190a" stroke-width="1"/>
+</svg>

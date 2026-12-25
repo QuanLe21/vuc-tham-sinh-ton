@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 140">
+  <defs>
+    <radialGradient id="bg3" cx="50%" cy="48%" r="58%">
+      <stop offset="0%" stop-color="#ffef9e"/>
+      <stop offset="45%" stop-color="#db9c2c"/>
+      <stop offset="100%" stop-color="#693e08"/>
+    </radialGradient>
+    <linearGradient id="rim3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff6b8"/>
+      <stop offset="35%" stop-color="#f2be42"/>
+      <stop offset="70%" stop-color="#c98014"/>
+      <stop offset="100%" stop-color="#7c4707"/>
+    </linearGradient>
+    <linearGradient id="ruby3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ff8a7a"/>
+      <stop offset="45%" stop-color="#e32626"/>
+      <stop offset="100%" stop-color="#750a0a"/>
+    </linearGradient>
+  </defs>
+  <rect x="12" y="12" width="116" height="116" rx="11" fill="url(#rim3)" stroke="#381c03" stroke-width="2.8"/>
+  <rect x="21" y="21" width="98" height="98" rx="7" fill="url(#bg3)" stroke="#4f2905" stroke-width="2"/>
+  <!-- Golden Sunburst Rays inside -->
+  <g opacity="0.28" fill="#fff9d6">
+    <polygon points="70,70 58,22 82,22"/>
+    <polygon points="70,70 118,58 118,82"/>
+    <polygon points="70,70 58,118 82,118"/>
+    <polygon points="70,70 22,58 22,82"/>
+    <polygon points="70,70 26,26 42,22"/>
+    <polygon points="70,70 114,26 98,22"/>
+    <polygon points="70,70 114,114 98,118"/>
+    <polygon points="70,70 26,114 42,118"/>
+  </g>
+  <rect x="22.5" y="22.5" width="95" height="95" rx="6" fill="none" stroke="#fff0a8" stroke-width="1.4" opacity="0.75"/>
+  <!-- Ornate Gold Mid-Crests -->
+  <polygon points="70,7 79,16 70,23 61,16" fill="url(#rim3)" stroke="#472304" stroke-width="1.4"/>
+  <polygon points="70,11 74,16 70,20 66,16" fill="url(#ruby3)"/>
+  <polygon points="70,133 79,124 70,117 61,124" fill="url(#rim3)" stroke="#472304" stroke-width="1.4"/>
+  <!-- 4 Imperial Gold Corners + Glowing Ruby Gems -->
+  <path d="M9 36 V13 Q9 9 13 9 H36 L25 25 Z" fill="url(#rim3)" stroke="#4a2404" stroke-width="1.6"/>
+  <path d="M131 36 V13 Q131 9 127 9 H104 L115 25 Z" fill="url(#rim3)" stroke="#4a2404" stroke-width="1.6"/>
+  <path d="M9 104 V127 Q9 131 13 131 H36 L25 115 Z" fill="url(#rim3)" stroke="#4a2404" stroke-width="1.6"/>
+  <path d="M131 104 V127 Q131 131 127 131 H104 L115 115 Z" fill="url(#rim3)" stroke="#4a2404" stroke-width="1.6"/>
+  <polygon points="19,11 27,19 19,27 11,19" fill="url(#ruby3)" stroke="#4a0909" stroke-width="1.2"/>
+  <polygon points="121,11 129,19 121,27 113,19" fill="url(#ruby3)" stroke="#4a0909" stroke-width="1.2"/>
+  <polygon points="19,113 27,121 19,129 11,121" fill="url(#ruby3)" stroke="#4a0909" stroke-width="1.2"/>
+  <polygon points="121,113 129,121 121,129 113,121" fill="url(#ruby3)" stroke="#4a0909" stroke-width="1.2"/>
+</svg>

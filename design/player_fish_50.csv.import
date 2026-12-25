@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://sski2qg2duvf"
+
+[deps]
+
+files=["res://design/player_fish_50.Tier.translation", "res://design/player_fish_50.Name.translation", "res://design/player_fish_50.Archetype.translation", "res://design/player_fish_50.HP.translation", "res://design/player_fish_50.ATK.translation", "res://design/player_fish_50.DEF.translation", "res://design/player_fish_50.SPD.translation", "res://design/player_fish_50.CRIT.translation", "res://design/player_fish_50.DODGE.translation", "res://design/player_fish_50.LUCK.translation", "res://design/player_fish_50.Power.translation", "res://design/player_fish_50.Passive.translation", "res://design/player_fish_50.Unlock.translation"]
+
+source_file="res://design/player_fish_50.csv"
+dest_files=["res://design/player_fish_50.Tier.translation", "res://design/player_fish_50.Name.translation", "res://design/player_fish_50.Archetype.translation", "res://design/player_fish_50.HP.translation", "res://design/player_fish_50.ATK.translation", "res://design/player_fish_50.DEF.translation", "res://design/player_fish_50.SPD.translation", "res://design/player_fish_50.CRIT.translation", "res://design/player_fish_50.DODGE.translation", "res://design/player_fish_50.LUCK.translation", "res://design/player_fish_50.Power.translation", "res://design/player_fish_50.Passive.translation", "res://design/player_fish_50.Unlock.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

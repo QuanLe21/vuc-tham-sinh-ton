@@ -1,0 +1,938 @@
+// Home Aquarium Lobby Renderer — Interactive 3-Fish Tank (Feed / Poke / Pet / Clean)
+// + Live Winged Overhead Title Banner + 2x2 Chest Grid + Top HUD!
+import { formatNum, formatDuration, MAX_CHEST_SLOTS, MAX_TANK_FISH } from "./economy.js?v=19";
+import { createFishAnimState, updateFishAnim, drawAnimatedFish, triggerTurn3D } from "./fish_animator.js?v=19";
+
+function chestImgForTier(tier) {
+  const t = Math.min(7, Math.max(1, Number(tier) || 1));
+  return `assets/ui/chests/chest_b${t}.png?v=13`;
+}
+
+export function drawOverheadTitle(ctx, cx, cy, titleDef, timeSec = 0) {
+  if (!titleDef || !titleDef.name) return;
+  const text = titleDef.name.toUpperCase();
+  const q = titleDef.quality || "Thường";
+  const pal =
+    q === "Huyền Thoại"
+      ? { bg1: "#4d2c08", bg2: "#261203", rim: "#ffe77a", wing1: "#fff2a8", wing2: "#f59e0b", txt: "#fff4b8", glow: "rgba(255,218,74,0.75)", ic: "👑" }
+      : q === "Sử Thi"
+      ? { bg1: "#3b175c", bg2: "#1b092d", rim: "#dfa1ff", wing1: "#f3d4ff", wing2: "#a855f7", txt: "#f6e0ff", glow: "rgba(192,110,255,0.7)", ic: "⚡" }
+      : q === "Hiếm"
+      ? { bg1: "#113e59", bg2: "#072030", rim: "#72e8ff", wing1: "#d6faff", wing2: "#22b8cf", txt: "#dcfaff", glow: "rgba(75,232,255,0.65)", ic: "💎" }
+      : { bg1: "#3a2a14", bg2: "#1f1508", rim: "#e8bd6a", wing1: "#ffe7a8", wing2: "#c28428", txt: "#fff2d0", glow: "rgba(240,192,90,0.55)", ic: "🏆" };
+
+  ctx.save();
+  ctx.font = '800 12px "KanitGame", "Segoe UI", sans-serif';
+  const tw = ctx.measureText(text).width;
+  const padX = 24;
+  const boxW = Math.max(108, tw + padX * 2);
+  const boxH = 24;
+  const bob = Math.sin(timeSec * 3.1) * 2.2;
+  const y = cy + bob;
+
+  ctx.shadowColor = pal.glow;
+  ctx.shadowBlur = 10;
+
+  // Ornate swept wings on left & right of banner
+  for (const dir of [-1, 1]) {
+    ctx.save();
+    ctx.translate(cx + dir * (boxW * 0.5 - 3), y);
+    ctx.scale(dir, 1);
+    const wg = ctx.createLinearGradient(0, -10, 22, 8);
+    wg.addColorStop(0, pal.wing1);
+    wg.addColorStop(1, pal.wing2);
+    ctx.fillStyle = wg;
+    ctx.beginPath();
+    ctx.moveTo(0, -5);
+    ctx.quadraticCurveTo(14, -14, 23, -10);
+    ctx.quadraticCurveTo(17, -2, 19, 1);
+    ctx.quadraticCurveTo(12, 4, 15, 7);
+    ctx.quadraticCurveTo(6, 7, 0, 5);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  // Main hexagonal plaque
+  const grad = ctx.createLinearGradient(cx, y - boxH / 2, cx, y + boxH / 2);
+  grad.addColorStop(0, pal.bg1);
+  grad.addColorStop(1, pal.bg2);
+  ctx.fillStyle = grad;
+  ctx.strokeStyle = pal.rim;
+  ctx.lineWidth = 1.8;
+  const hw = boxW / 2;
+  const hh = boxH / 2;
+  ctx.beginPath();
+  ctx.moveTo(cx - hw + 8, y - hh);
+  ctx.lineTo(cx + hw - 8, y - hh);
+  ctx.lineTo(cx + hw, y);
+  ctx.lineTo(cx + hw - 8, y + hh);
+  ctx.lineTo(cx - hw + 8, y + hh);
+  ctx.lineTo(cx - hw, y);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  // Top center crown diamond jewel
+  ctx.fillStyle = pal.wing1;
+  ctx.beginPath();
+  ctx.moveTo(cx, y - hh - 5);
+  ctx.lineTo(cx + 5, y - hh);
+  ctx.lineTo(cx, y - hh + 4);
+  ctx.lineTo(cx - 5, y - hh);
+  ctx.closePath();
+  ctx.fill();
+
+  // Crisp title text with twin icons
+  ctx.shadowBlur = 3;
+  ctx.shadowColor = "rgba(0,0,0,0.95)";
+  ctx.fillStyle = pal.txt;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText(`${pal.ic} ${text} ${pal.ic}`, cx, y + 0.5);
+  ctx.restore();
+}
+
+export class HomeUI {
+  constructor(store, onToast) {
+    this.store = store;
+    this.onToast = onToast;
+    this.canvas = document.getElementById("home-tank-canvas");
+    this.ctx = this.canvas.getContext("2d");
+    this.bgImg = new Image();
+    this.bgImg.src = "assets/backgrounds/bg_home.jpg";
+    this.fishImgCache = new Map();
+    this.bubbles = Array.from({ length: 28 }, () => ({
+      x: Math.random(),
+      y: Math.random(),
+      r: 2.5 + Math.random() * 5.5,
+      vy: 0.035 + Math.random() * 0.075,
+    }));
+    // Organic yellow-olive algae stains around glass edges (revealed smoothly when tank is left uncleaned!)
+    this.algaePatches = [
+      { x: 52, y: 52, rx: 145, ry: 95 },
+      { x: 804, y: 58, rx: 155, ry: 98 },
+      { x: 74, y: 468, rx: 190, ry: 105 },
+      { x: 785, y: 462, rx: 195, ry: 110 },
+      { x: 430, y: 492, rx: 280, ry: 82 },
+      { x: 245, y: 34, rx: 140, ry: 55 },
+      { x: 615, y: 38, rx: 135, ry: 55 },
+      { x: 18, y: 260, rx: 68, ry: 160 },
+      { x: 838, y: 265, rx: 68, ry: 160 },
+    ];
+    this.dirtMotes = Array.from({ length: 34 }, () => ({
+      x: Math.random() * 856,
+      y: Math.random() * 514,
+      r: 1.5 + Math.random() * 3.2,
+      vx: (Math.random() - 0.5) * 14,
+      vy: -6 + Math.random() * 14,
+      ph: Math.random() * Math.PI * 2,
+    }));
+
+    // Live interactive aquarium state (up to 3 freely swimming fish!)
+    this.swimmers = [];
+    this.pellets = [];
+    this.fxParticles = []; // hearts, sparkles, splash bubbles, floating text
+    this.ripples = [];     // expanding poke water rings
+    this.cleanWave = 0;    // 0..1 sweeping sparkle wave
+    this.t = 0;
+    this.active = true;
+
+    this._syncCanvasSize();
+    this._bindTankControls();
+    this._syncSwimmers();
+  }
+
+  _bindTankControls() {
+    const feedBtn = document.getElementById("btn-tank-feed");
+    const pokeBtn = document.getElementById("btn-tank-poke");
+    const petBtn = document.getElementById("btn-tank-pet");
+    const cleanBtn = document.getElementById("btn-tank-clean");
+    const pickerClose = document.getElementById("tank-picker-close");
+    const pickerPop = document.getElementById("tank-picker-pop");
+
+    if (feedBtn) feedBtn.onclick = () => this.triggerFeed();
+    if (pokeBtn) pokeBtn.onclick = () => this.triggerPoke();
+    if (petBtn) petBtn.onclick = () => this.triggerPet();
+    if (cleanBtn) cleanBtn.onclick = () => this.triggerClean();
+    if (pickerClose && pickerPop) {
+      pickerClose.onclick = () => pickerPop.classList.add("hidden");
+      pickerPop.onclick = (e) => { if (e.target === pickerPop) pickerPop.classList.add("hidden"); };
+    }
+
+    // Direct tap/click on ANY swimming fish inside the aquarium pokes & interacts with it!
+    if (this.canvas) {
+      this.canvas.style.cursor = "pointer";
+      this.canvas.addEventListener("pointerdown", (e) => {
+        const rect = this.canvas.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / Math.max(1, rect.width)) * 856;
+        const y = ((e.clientY - rect.top) / Math.max(1, rect.height)) * 514;
+        this._handleTankCanvasTap(x, y);
+      });
+    }
+  }
+
+  _handleTankCanvasTap(x, y) {
+    // Find closest swimmer within hit radius
+    let hit = null;
+    let bestD = 92;
+    for (const sw of this.swimmers) {
+      const d = Math.hypot(sw.x - x, sw.y - y);
+      if (d < bestD) { bestD = d; hit = sw; }
+    }
+    this.ripples.push({ x, y, r: 8, maxR: 78, life: 1, col: "rgba(110, 240, 255, 0.85)" });
+    if (hit) {
+      this._pokeSwimmer(hit);
+    } else {
+      // Gently lure fish toward tapped ripple!
+      for (const sw of this.swimmers) {
+        sw.tx = Math.max(175, Math.min(685, x + (Math.random() - 0.5) * 90));
+        sw.ty = Math.max(175, Math.min(395, y + (Math.random() - 0.5) * 60));
+      }
+    }
+  }
+
+  _pokeSwimmer(sw) {
+    const fdef = this.store.playerById.get(sw.id);
+    const res = this.store.pokeTankFish(fdef ? fdef.name : "");
+    sw.pokeTimer = 0.72;
+    sw.vx = (sw.x < 430 ? 1 : -1) * (240 + Math.random() * 90);
+    sw.vy = (Math.random() - 0.5) * 140;
+    sw.facing = sw.vx >= 0 ? 1 : -1;
+    if (sw.anim) triggerTurn3D(sw.anim, sw.facing);
+    sw.tx = Math.max(180, Math.min(680, sw.x + sw.vx * 0.7));
+    sw.ty = Math.max(175, Math.min(395, sw.y + sw.vy * 0.6));
+    this.ripples.push({ x: sw.x, y: sw.y, r: 12, maxR: 96, life: 1, col: "rgba(96, 242, 255, 0.92)" });
+    this.fxParticles.push({ type: "emoji", txt: "😆", x: sw.x, y: sw.y - 52, vy: -38, life: 1.15 });
+    for (let i = 0; i < 6; i++) {
+      this.fxParticles.push({
+        type: "spark",
+        x: sw.x + (Math.random() - 0.5) * 60,
+        y: sw.y + (Math.random() - 0.5) * 40,
+        vx: (Math.random() - 0.5) * 95,
+        vy: -25 - Math.random() * 65,
+        r: 3 + Math.random() * 3.5,
+        col: "#7fefff",
+        life: 0.75 + Math.random() * 0.35,
+      });
+    }
+    if (res.ok) this.onToast(res.msg);
+  }
+
+  triggerFeed() {
+    const res = this.store.feedTankFish();
+    if (!res.ok || res.bought) {
+      this.onToast(res.msg);
+      return;
+    }
+    this.onToast(res.msg);
+    const count = 6;
+    for (let i = 0; i < count; i++) {
+      this.pellets.push({
+        x: 240 + Math.random() * 380,
+        y: 125 + Math.random() * 35,
+        vy: 34 + Math.random() * 24,
+        vx: (Math.random() - 0.5) * 18,
+        r: 5.2,
+        eaten: false,
+      });
+    }
+    this.fxParticles.push({ type: "label", txt: "+15 EXP • +30 Vàng", x: 428, y: 185, vy: -32, life: 1.4, col: "#fde047" });
+  }
+
+  triggerPoke() {
+    if (this.swimmers.length === 0) return;
+    const sw = this.swimmers[Math.floor(Math.random() * this.swimmers.length)];
+    this._pokeSwimmer(sw);
+  }
+
+  triggerPet() {
+    const res = this.store.petTankFish();
+    this.onToast(res.msg);
+    for (const sw of this.swimmers) {
+      sw.happyTimer = 1.6;
+      for (let i = 0; i < 3; i++) {
+        this.fxParticles.push({
+          type: "emoji",
+          txt: i === 0 ? "❤️" : "✨",
+          x: sw.x + (Math.random() - 0.5) * 76,
+          y: sw.y - 34 - Math.random() * 26,
+          vy: -34 - Math.random() * 18,
+          life: 1.2 + Math.random() * 0.45,
+        });
+      }
+    }
+  }
+
+  triggerClean() {
+    const res = this.store.cleanTank();
+    this.onToast(res.msg);
+    this.cleanWave = 0.01;
+    for (let i = 0; i < 24; i++) {
+      this.fxParticles.push({
+        type: "spark",
+        x: 130 + Math.random() * 600,
+        y: 140 + Math.random() * 290,
+        vx: 30 + Math.random() * 55,
+        vy: -40 - Math.random() * 55,
+        r: 3 + Math.random() * 4.5,
+        col: i % 2 === 0 ? "#a5f3fc" : "#fef08a",
+        life: 1.1 + Math.random() * 0.5,
+      });
+    }
+  }
+
+  _syncSwimmers() {
+    const ids = this.store.getTankFishIds();
+    // Remove swimmers no longer in tank
+    this.swimmers = this.swimmers.filter((sw) => ids.includes(sw.id));
+    // Add missing swimmers
+    ids.forEach((id, idx) => {
+      let sw = this.swimmers.find((s) => s.id === id);
+      if (!sw) {
+        const startPos = [
+          { x: 458, y: 318, facing: 1 },
+          { x: 292, y: 268, facing: 1 },
+          { x: 565, y: 356, facing: -1 },
+        ][idx % 3];
+        sw = {
+          id,
+          isMain: idx === 0,
+          x: startPos.x,
+          y: startPos.y,
+          vx: startPos.facing * (38 + idx * 10),
+          vy: (idx - 1) * 8,
+          tx: 220 + Math.random() * 420,
+          ty: 245 + Math.random() * 145,
+          facing: startPos.facing,
+          anim: createFishAnimState(startPos.facing),
+          phase: Math.random() * Math.PI * 2,
+          curvePhase: Math.random() * Math.PI * 2,
+          glideTimer: 0,
+          pokeTimer: 0,
+          happyTimer: 0,
+        };
+        this.swimmers.push(sw);
+      } else {
+        sw.isMain = idx === 0;
+      }
+    });
+  }
+
+  _openTankPicker() {
+    const pop = document.getElementById("tank-picker-pop");
+    const grid = document.getElementById("tank-picker-grid");
+    if (!pop || !grid) return;
+    const inTank = this.store.getTankFishIds();
+    const owned = this.store.state.owned_fish || [];
+    const avail = owned.filter((id) => !inTank.includes(id));
+
+    let html = "";
+    if (avail.length > 0) {
+      html += avail.map((id) => {
+        const f = this.store.playerById.get(id);
+        if (!f) return "";
+        return `
+          <button class="tp-fish-btn" data-add-tank="${f.id}">
+            <img src="assets/fish/player/${f.id}.png" alt="${f.name}" />
+            <div style="font-size:12px;font-weight:800;color:${this.store.getTierColor(f.tier)}">${f.name}</div>
+            <div style="font-size:10.5px;color:#9fc2d4">Bậc ${f.tier} • Nhấn để thả vào bể</div>
+          </button>
+        `;
+      }).join("");
+    } else {
+      // Offer quick unlock of affordable B1 fish right from the aquarium!
+      const b1Choices = this.store.data.playerFish.filter((f) => f.tier === 1 && !owned.includes(f.id));
+      html = `
+        <div style="grid-column:1/-1;font-size:12px;color:#9ee8ff;text-align:center;margin-bottom:4px">
+          Bạn đang thả hết cá sở hữu! Mở khóa thêm cá Bậc 1 (3,000 Vàng) để thả cùng bơi trong bể:
+        </div>
+        ${b1Choices.map((f) => `
+          <button class="tp-fish-btn" data-quick-unlock-tank="${f.id}">
+            <img src="assets/fish/player/${f.id}.png" alt="${f.name}" />
+            <div style="font-size:12px;font-weight:800;color:${this.store.getTierColor(f.tier)}">${f.name}</div>
+            <div style="font-size:10.5px;color:#fde047">Mở &amp; Thả • 3,000 Vàng</div>
+          </button>
+        `).join("")}
+      `;
+    }
+    grid.innerHTML = html;
+    pop.classList.remove("hidden");
+
+    grid.querySelectorAll("[data-add-tank]").forEach((b) => {
+      b.onclick = () => {
+        const res = this.store.addFishToTank(b.dataset.addTank);
+        this.onToast(res.msg);
+        if (res.ok) pop.classList.add("hidden");
+      };
+    });
+    grid.querySelectorAll("[data-quick-unlock-tank]").forEach((b) => {
+      b.onclick = () => {
+        const fid = b.dataset.quickUnlockTank;
+        const f = this.store.playerById.get(fid);
+        const cost = this.store.getFishUnlockCost(f);
+        if (this.store.state.gold < cost) return this.onToast(`Cần ${formatNum(cost)} Vàng để mở khóa ${f.name}!`);
+        this.store.state.gold -= cost;
+        if (!this.store.state.owned_fish.includes(fid)) this.store.state.owned_fish.push(fid);
+        const res = this.store.addFishToTank(fid);
+        this.onToast(res.ok ? `Mở khóa & thả ${f.name} vào Bể Cá!` : res.msg);
+        if (res.ok) pop.classList.add("hidden");
+      };
+    });
+  }
+
+  renderTankDock() {
+    this._syncSwimmers();
+    const ids = this.store.getTankFishIds();
+    const titleEl = document.getElementById("tank-dock-title");
+    const listEl = document.getElementById("tank-slot-list");
+    const foodEl = document.getElementById("tank-food-badge");
+    const happyEl = document.getElementById("hud-tank-happy");
+    const happyBar = document.getElementById("hud-tank-happy-bar");
+    const hungerEl = document.getElementById("hud-tank-hunger");
+    const hungerBar = document.getElementById("hud-tank-hunger-bar");
+
+    const happy = Math.round(this.store.state.tank_happiness ?? 85);
+    const hunger = Math.round(this.store.state.tank_hunger ?? 70);
+    if (happyEl) happyEl.textContent = `${happy}%`;
+    if (happyBar) happyBar.style.width = `${happy}%`;
+    if (hungerEl) hungerEl.textContent = `${hunger}%`;
+    if (hungerBar) hungerBar.style.width = `${hunger}%`;
+    if (foodEl) foodEl.textContent = `x${this.store.state.tank_food ?? 0}`;
+    if (titleEl) titleEl.textContent = `BỂ CÁ ${ids.length}/${MAX_TANK_FISH}`;
+    this.renderCleanlinessMeter();
+
+    if (!listEl) return;
+    listEl.innerHTML = "";
+    for (let i = 0; i < MAX_TANK_FISH; i++) {
+      const fid = ids[i];
+      if (fid) {
+        const f = this.store.playerById.get(fid);
+        const card = document.createElement("div");
+        card.className = `tank-slot-card ${i === 0 ? "main" : ""}`;
+        card.title = i === 0 ? `Cá chính: ${f?.name || fid}` : `Cá đồng hành: ${f?.name || fid} (Nhấn vào cá để chọc!)`;
+        card.innerHTML = `
+          <img src="assets/fish/player/${fid}.png" alt="" />
+          <span class="ts-tier" style="color:${this.store.getTierColor(f?.tier || 0)}">B${f?.tier || 0}</span>
+          ${i > 0 ? `<button class="ts-rem-btn" type="button" title="Đưa khỏi bể">✕</button>` : ""}
+        `;
+        card.onclick = () => {
+          const sw = this.swimmers.find((s) => s.id === fid);
+          if (sw) this._pokeSwimmer(sw);
+        };
+        const rem = card.querySelector(".ts-rem-btn");
+        if (rem) rem.onclick = (e) => {
+          e.stopPropagation();
+          const res = this.store.removeFishFromTank(fid);
+          this.onToast(res.msg);
+        };
+        listEl.appendChild(card);
+      } else {
+        const addBtn = document.createElement("button");
+        addBtn.type = "button";
+        addBtn.className = "tank-slot-add";
+        addBtn.innerHTML = `<span class="plus">+</span><span>Thêm</span>`;
+        addBtn.onclick = () => this._openTankPicker();
+        listEl.appendChild(addBtn);
+      }
+    }
+  }
+
+  renderCleanlinessMeter() {
+    const info = this.store.getTankDirtInfo();
+    const cleanEl = document.getElementById("hud-tank-clean");
+    const cleanBar = document.getElementById("hud-tank-clean-bar");
+    const cleanBtn = document.getElementById("btn-tank-clean");
+    const dirtyBadge = document.getElementById("tank-dirty-badge");
+
+    if (cleanEl) {
+      cleanEl.textContent = `${info.cleanliness}%`;
+      cleanEl.style.color = info.status === "clean" ? "#7fefff" : info.status === "yellowing" ? "#fde047" : "#fb923c";
+    }
+    if (cleanBar) {
+      cleanBar.style.width = `${info.cleanliness}%`;
+      cleanBar.className = `aq-m-fill clean ${info.status}`;
+    }
+    const needClean = info.cleanliness < 70;
+    if (cleanBtn) cleanBtn.classList.toggle("dirty-pulse", needClean);
+    if (dirtyBadge) {
+      dirtyBadge.classList.toggle("hidden", !needClean);
+      dirtyBadge.textContent = info.cleanliness < 40 ? "Ố VÀNG!" : "CẦN DỌN";
+    }
+  }
+
+  _getFishImg(id) {
+    if (!this.fishImgCache.has(id)) {
+      const im = new Image();
+      im.src = `assets/fish/player/${id}.png`;
+      this.fishImgCache.set(id, im);
+    }
+    return this.fishImgCache.get(id);
+  }
+
+  _syncCanvasSize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+    const w = 856;
+    const h = 514;
+    if (this.canvas.width !== Math.round(w * dpr) || this.canvas.height !== Math.round(h * dpr)) {
+      this.canvas.width = Math.round(w * dpr);
+      this.canvas.height = Math.round(h * dpr);
+      this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+  }
+
+  renderHud() {
+    const st = this.store.state;
+    const eff = this.store.getEffectiveStats();
+    const fish = this.store.getSelectedFish();
+    const expRow = this.store.data.expTable[st.level] || { expToNext: st.level * 220 };
+    const pct = Math.min(100, Math.max(4, Math.round((st.exp / Math.max(1, expRow.expToNext || 200)) * 100)));
+
+    document.getElementById("hud-lv").textContent = `LV.${st.level}`;
+    document.getElementById("hud-exp-fill").style.width = `${pct}%`;
+    document.getElementById("hud-player-name").textContent = st.player_name || "Thợ Săn Biển";
+    document.getElementById("hud-gold").textContent = formatNum(st.gold);
+    document.getElementById("hud-gems").textContent = formatNum(st.gems);
+
+    const avImg = document.getElementById("hud-avatar-img");
+    if (avImg) {
+      const targetSrc = this.store.getAvatarImg();
+      if (!avImg.src.endsWith(targetSrc)) avImg.src = targetSrc;
+    }
+    const avWrap = document.getElementById("hud-avatar-wrap");
+    if (avWrap) {
+      const fr = this.store.getFrameDef(st.avatar_frame);
+      avWrap.className = `avatar-ring ${fr.cssClass}`;
+    }
+
+    const nameEl = document.getElementById("hud-fish-name");
+    nameEl.textContent = `${fish.name} (Bậc ${fish.tier})`;
+    nameEl.style.color = this.store.getTierColor(fish.tier);
+    document.getElementById("hud-fish-stats").textContent =
+      `Lực chiến ${formatNum(eff.power)} • HP ${formatNum(eff.hp)} • ATK ${formatNum(eff.atk)} • DEF ${formatNum(eff.def)} • Cộng hưởng ${eff.minStar} Sao (+${eff.resPct}%)`;
+    document.getElementById("hud-fish-passive").textContent =
+      `Nội tại — ${fish.passiveName}: ${fish.passiveDesc}`;
+
+    this.renderTankDock();
+  }
+
+  renderChests() {
+    const grid = document.getElementById("chest-grid");
+    const slots = this.store.state.chest_slots;
+    const now = this.store.nowUnix();
+    grid.innerHTML = "";
+
+    for (let i = 0; i < MAX_CHEST_SLOTS; i++) {
+      const sl = slots[i];
+      const card = document.createElement("div");
+
+      if (!sl || !sl.tier) {
+        card.className = "chest-card empty";
+        card.innerHTML = `<div class="plus">+</div><div class="empty-lbl">Slot ${i + 1}<br/>Trống</div>`;
+        grid.appendChild(card);
+        continue;
+      }
+
+      const tier = sl.tier;
+      const isOpening = sl.status === "opening";
+      const rem = isOpening ? sl.finish_unix - now : 0;
+      const readyClaim = isOpening && rem <= 0;
+      const isCounting = isOpening && rem > 0;
+      const tierColor = this.store.getTierColor(tier);
+
+      card.className = "chest-card clickable" + (readyClaim ? " glow-cyan" : isCounting ? " glow-gold" : "");
+      card.innerHTML = `
+        ${isCounting ? `<span class="chest-state-tag">ĐANG MỞ</span>` : ""}
+        <span class="chest-tier-tag" style="color:${tierColor}">B${tier}</span>
+        <img class="chest-img" src="${chestImgForTier(tier)}" alt="Rương Bậc ${tier}" />
+      `;
+
+      if (readyClaim) {
+        const doClaim = () => {
+          const res = this.store.claimChest(i);
+          this.onToast(res.msg);
+        };
+        card.onclick = doClaim;
+        const btn = document.createElement("button");
+        btn.className = "btn-cyan full";
+        btn.textContent = "MỞ";
+        btn.onclick = (e) => { e.stopPropagation(); doClaim(); };
+        card.appendChild(btn);
+      } else if (isCounting) {
+        const gemCost = this.store.getChestSkipGemCost(i);
+        const row = document.createElement("div");
+        row.className = "chest-timer-row";
+        const clock = document.createElement("div");
+        clock.className = "chest-clock-pill";
+        clock.textContent = formatDuration(rem);
+        const skipBtn = document.createElement("button");
+        skipBtn.className = "chest-skip-btn";
+        skipBtn.textContent = `» ${gemCost} KC`;
+        skipBtn.title = `Mở ngay lập tức bằng ${gemCost} Kim cương`;
+        skipBtn.onclick = (e) => {
+          e.stopPropagation();
+          const res = this.store.skipChestWithGems(i);
+          this.onToast(res.msg);
+        };
+        card.onclick = () => this.onToast(`Rương B${tier} đang chạy thời gian — còn ${formatDuration(rem)}!`);
+        row.appendChild(clock);
+        row.appendChild(skipBtn);
+        card.appendChild(row);
+      } else {
+        const openSec = this.store.getChestOpenSec(tier);
+        const doStart = () => {
+          const res = this.store.startOpeningChest(i);
+          this.onToast(res.msg);
+        };
+        card.onclick = doStart;
+        const btn = document.createElement("button");
+        btn.className = "chest-timer-btn";
+        btn.innerHTML = `<span>${formatDuration(openSec)}</span>`;
+        btn.title = "Nhấn để bắt đầu chạy thời gian mở rương";
+        btn.onclick = (e) => { e.stopPropagation(); doStart(); };
+        card.appendChild(btn);
+      }
+      grid.appendChild(card);
+    }
+  }
+
+  tick(dt) {
+    if (!this.active) return;
+    this.t += dt;
+    this._syncCanvasSize();
+    const ctx = this.ctx;
+    const w = 856;
+    const h = 514;
+
+    if (this.bgImg.complete && this.bgImg.naturalWidth > 0) {
+      ctx.drawImage(this.bgImg, 0, 0, w, h);
+      ctx.fillStyle = "rgba(4, 24, 38, 0.12)";
+      ctx.fillRect(0, 0, w, h);
+    } else {
+      const grad = ctx.createLinearGradient(0, 0, 0, h);
+      grad.addColorStop(0, "#106785");
+      grad.addColorStop(1, "#062535");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+    }
+
+    // Animated volumetric underwater sunbeams
+    ctx.save();
+    for (let i = 0; i < 4; i++) {
+      const rx = w * (0.16 + i * 0.22) + Math.sin(this.t * 0.45 + i * 1.4) * 20;
+      const g = ctx.createLinearGradient(rx, 0, rx + 70, h);
+      g.addColorStop(0, "rgba(215, 252, 255, 0.12)");
+      g.addColorStop(1, "rgba(215, 252, 255, 0.0)");
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.moveTo(rx - 22, 0);
+      ctx.lineTo(rx + 42, 0);
+      ctx.lineTo(rx + 130, h);
+      ctx.lineTo(rx + 18, h);
+      ctx.closePath();
+      ctx.fill();
+    }
+    ctx.restore();
+
+    // Clean sparkle wave sweep
+    if (this.cleanWave > 0) {
+      this.cleanWave += dt * 1.15;
+      const wx = this.cleanWave * (w + 180) - 90;
+      const wg = ctx.createLinearGradient(wx - 70, 0, wx + 70, 0);
+      wg.addColorStop(0, "rgba(125,248,255,0)");
+      wg.addColorStop(0.5, "rgba(165,252,255,0.34)");
+      wg.addColorStop(1, "rgba(125,248,255,0)");
+      ctx.fillStyle = wg;
+      ctx.fillRect(wx - 70, 0, 140, h);
+      if (this.cleanWave >= 1.2) this.cleanWave = 0;
+    }
+
+    // Rising translucent bubbles
+    for (const b of this.bubbles) {
+      b.y -= b.vy * dt;
+      if (b.y < -0.05) { b.y = 1.05; b.x = Math.random(); }
+      const bx = b.x * w + Math.sin(this.t * 2 + b.r) * 6;
+      const by = b.y * h;
+      ctx.beginPath();
+      ctx.arc(bx, by, b.r, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(205, 248, 255, 0.24)";
+      ctx.fill();
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.48)";
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    }
+
+    // Update & draw falling food pellets
+    for (const p of this.pellets) {
+      if (p.eaten) continue;
+      p.y += p.vy * dt;
+      p.x += Math.sin(this.t * 4 + p.y * 0.05) * 14 * dt + p.vx * dt;
+      if (p.y > 410) p.eaten = true;
+      ctx.save();
+      ctx.fillStyle = "#facc15";
+      ctx.strokeStyle = "#854d0e";
+      ctx.lineWidth = 1.5;
+      ctx.shadowColor = "rgba(253, 224, 71, 0.7)";
+      ctx.shadowBlur = 8;
+      ctx.beginPath();
+      ctx.ellipse(p.x, p.y, p.r * 1.15, p.r * 0.85, 0.3, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+    }
+    this.pellets = this.pellets.filter((p) => !p.eaten);
+
+    // Update & draw all 1–3 swimming fish in the aquarium!
+    const eff = this.store.getEffectiveStats();
+    const resTier = eff.resTierInfo;
+    const activeTitle = this.store.state.show_title_overhead !== false
+      ? this.store.getTitleDef(this.store.state.equipped_title)
+      : null;
+
+    // Sort so companions draw behind main fish
+    const ordered = [...this.swimmers].sort((a, b) => (a.isMain ? 1 : 0) - (b.isMain ? 1 : 0));
+    for (const sw of ordered) {
+      if (sw.pokeTimer > 0) sw.pokeTimer = Math.max(0, sw.pokeTimer - dt);
+      if (sw.happyTimer > 0) sw.happyTimer = Math.max(0, sw.happyTimer - dt);
+      if (sw.glideTimer > 0) sw.glideTimer = Math.max(0, sw.glideTimer - dt);
+
+      // Seek nearest food pellet if any!
+      let targetX = sw.tx;
+      let targetY = sw.ty;
+      let seekingPellet = null;
+      let minPD = 9999;
+      for (const p of this.pellets) {
+        const d = Math.hypot(p.x - sw.x, p.y - sw.y);
+        if (d < minPD) { minPD = d; seekingPellet = p; }
+      }
+      if (seekingPellet) {
+        sw.glideTimer = 0;
+        targetX = seekingPellet.x;
+        targetY = seekingPellet.y;
+        if (minPD < 46) {
+          seekingPellet.eaten = true;
+          sw.happyTimer = 1.1;
+          this.fxParticles.push({ type: "emoji", txt: "❤️", x: sw.x, y: sw.y - 46, vy: -36, life: 1.0 });
+        }
+      } else if (Math.hypot(sw.tx - sw.x, sw.ty - sw.y) < 38) {
+        // Pick opposite-side cruise waypoint for graceful full-tank swimming & natural 3D turns!
+        if (sw.glideTimer <= 0 && Math.random() < 0.36) {
+          sw.glideTimer = 0.9 + Math.random() * 1.4;
+        }
+        const goRight = sw.x < 430 ? (Math.random() < 0.78) : (Math.random() < 0.22);
+        sw.tx = goRight ? (470 + Math.random() * 195) : (185 + Math.random() * 195);
+        sw.ty = (sw.isMain ? 250 : 218) + Math.random() * (sw.isMain ? 140 : 172);
+      }
+
+      const dx = targetX - sw.x;
+      const dy = targetY - sw.y;
+      const dist = Math.max(1, Math.hypot(dx, dy));
+      const isHovering = !seekingPellet && sw.pokeTimer <= 0 && sw.glideTimer > 0;
+      const baseSpeed = sw.pokeTimer > 0 ? 235 : seekingPellet ? 178 : isHovering ? 16 : (sw.isMain ? 70 : 82);
+      const steer = sw.pokeTimer > 0 ? 4.4 : seekingPellet ? 3.8 : 2.1;
+
+      // Subtle natural S-curve undulation perpendicular to cruising path
+      const curveWave = (!seekingPellet && !isHovering) ? Math.sin(this.t * 1.6 + (sw.curvePhase || 0)) * 18 : 0;
+      const ux = dx / dist;
+      const uy = dy / dist;
+      const goalVx = ux * baseSpeed - uy * curveWave * 0.25;
+      const goalVy = uy * baseSpeed + ux * curveWave * 0.55;
+
+      sw.vx += (goalVx - sw.vx) * Math.min(1, dt * steer);
+      sw.vy += (goalVy - sw.vy) * Math.min(1, dt * steer);
+      sw.x = Math.max(165, Math.min(690, sw.x + sw.vx * dt));
+      sw.y = Math.max(sw.isMain ? 245 : 212, Math.min(402, sw.y + sw.vy * dt));
+      if (Math.abs(sw.vx) > 7) sw.facing = sw.vx >= 0 ? 1 : -1;
+      if (!sw.anim) sw.anim = createFishAnimState(sw.facing);
+      updateFishAnim(sw.anim, sw.vx, sw.vy, dt, { turnDuration: 0.46, flipDeadzone: 11 });
+
+      // Spawn delicate hydrodynamic tail-swirl bubbles whenever a fish executes a 3D turn or dart!
+      if (sw.anim.turnJustTriggered || (sw.pokeTimer > 0.2 && Math.random() < dt * 10)) {
+        const count = sw.anim.turnJustTriggered ? 3 : 1;
+        for (let k = 0; k < count; k++) {
+          this.fxParticles.push({
+            type: "bubble",
+            x: sw.x - sw.facing * (28 + Math.random() * 24) + (Math.random() - 0.5) * 16,
+            y: sw.y + (Math.random() - 0.5) * 26,
+            vx: -sw.facing * (14 + Math.random() * 22),
+            vy: -26 - Math.random() * 28,
+            r: 2.2 + Math.random() * 3.0,
+            life: 0.65 + Math.random() * 0.45,
+          });
+        }
+      }
+
+      const drawSize = sw.isMain ? 198 : 146;
+
+      // Subtle glowing floor ripple beneath main fish (matching Image 7!)
+      if (sw.isMain) {
+        ctx.save();
+        const rp = 1 + Math.sin(this.t * 2.4) * 0.06;
+        ctx.strokeStyle = resTier && resTier.reqStar >= 3 ? resTier.color : "rgba(116, 240, 255, 0.55)";
+        ctx.lineWidth = 2;
+        ctx.globalAlpha = 0.6;
+        ctx.beginPath();
+        ctx.ellipse(sw.x, sw.y + drawSize * 0.38, 56 * rp, 13 * rp, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.ellipse(sw.x, sw.y + drawSize * 0.38, 36 * rp, 8 * rp, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+
+        // Resonance halo behind main fish when Full Set >= +3★
+        if (eff.minStar >= 3 && resTier) {
+          const rg = ctx.createRadialGradient(sw.x, sw.y, 16, sw.x, sw.y, 126);
+          rg.addColorStop(0, resTier.glow);
+          rg.addColorStop(1, "rgba(0,0,0,0)");
+          ctx.fillStyle = rg;
+          ctx.beginPath();
+          ctx.arc(sw.x, sw.y, 126, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      drawAnimatedFish(
+        ctx,
+        sw.id,
+        sw.anim,
+        sw.x,
+        sw.y + Math.sin(this.t * 2.6 + sw.phase) * 4,
+        drawSize,
+        {
+          shadowColor: sw.happyTimer > 0 ? "rgba(255, 165, 205, 0.55)" : "rgba(0, 15, 30, 0.55)",
+          shadowBlur: sw.happyTimer > 0 ? 20 : 14,
+          shadowOffsetY: 8,
+          extraAngle: sw.pokeTimer > 0 ? Math.sin(this.t * 26) * 0.16 : 0,
+        }
+      );
+
+      // Winged Overhead Title Banner floating right above the Main Fish's head!
+      if (sw.isMain && activeTitle) {
+        drawOverheadTitle(ctx, sw.x, sw.y - drawSize * 0.47, activeTitle, this.t);
+      }
+    }
+
+    // Expanding Poke Water Ripples
+    for (const r of this.ripples) {
+      r.life -= dt * 1.4;
+      r.r += (r.maxR - r.r) * Math.min(1, dt * 6);
+      if (r.life <= 0) continue;
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, r.life);
+      ctx.strokeStyle = r.col;
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.arc(r.x, r.y, r.r, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+    }
+    this.ripples = this.ripples.filter((r) => r.life > 0);
+
+    // Interactive Hearts / Sparkles / Floating Care Labels
+    for (const pt of this.fxParticles) {
+      pt.life -= dt;
+      if (pt.life <= 0) continue;
+      pt.x += (pt.vx || 0) * dt;
+      pt.y += (pt.vy || 0) * dt;
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, pt.life * 1.4);
+      if (pt.type === "emoji") {
+        ctx.font = '22px "Segoe UI Emoji", sans-serif';
+        ctx.textAlign = "center";
+        ctx.fillText(pt.txt, pt.x, pt.y);
+      } else if (pt.type === "label") {
+        ctx.font = '800 13px "KanitGame", sans-serif';
+        ctx.textAlign = "center";
+        ctx.fillStyle = pt.col || "#fde047";
+        ctx.shadowColor = "#000";
+        ctx.shadowBlur = 4;
+        ctx.fillText(pt.txt, pt.x, pt.y);
+      } else if (pt.type === "bubble") {
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, pt.r || 3, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(195, 248, 255, 0.28)";
+        ctx.fill();
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.65)";
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      } else {
+        ctx.fillStyle = pt.col || "#7fefff";
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, pt.r || 3, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+    this.fxParticles = this.fxParticles.filter((pt) => pt.life > 0);
+
+    // Real-time Aquarium Yellowing & Algae Stains Overlay when left uncleaned!
+    const dirtInfo = this.store.getTankDirtInfo();
+    const dirt = dirtInfo.dirt; // 0.0 (sparkling) -> 1.0 (heavily yellowed & grimy!)
+    if (dirt > 0.08) {
+      const k = Math.min(1, (dirt - 0.08) / 0.92);
+      ctx.save();
+
+      // 1. Murky yellow-amber water film across the glass (stronger toward bottom)
+      const murky = ctx.createLinearGradient(0, 0, 0, h);
+      murky.addColorStop(0, `rgba(176, 152, 28, ${(k * 0.24).toFixed(3)})`);
+      murky.addColorStop(0.65, `rgba(154, 134, 22, ${(k * 0.34).toFixed(3)})`);
+      murky.addColorStop(1, `rgba(118, 98, 16, ${(k * 0.46).toFixed(3)})`);
+      ctx.fillStyle = murky;
+      ctx.fillRect(0, 0, w, h);
+
+      // 2. Organic yellowed algae / grime blotches clinging to the aquarium glass edges & corners
+      for (const ap of this.algaePatches) {
+        const sc = 0.65 + k * 0.55;
+        const rx = ap.rx * sc;
+        const ry = ap.ry * sc;
+        ctx.save();
+        ctx.translate(ap.x, ap.y);
+        ctx.scale(1, ry / Math.max(1, rx));
+        const ag = ctx.createRadialGradient(0, 0, rx * 0.1, 0, 0, rx);
+        ag.addColorStop(0, `rgba(148, 128, 18, ${(k * 0.58).toFixed(3)})`);
+        ag.addColorStop(0.55, `rgba(130, 118, 22, ${(k * 0.30).toFixed(3)})`);
+        ag.addColorStop(1, "rgba(120, 110, 18, 0)");
+        ctx.fillStyle = ag;
+        ctx.beginPath();
+        ctx.arc(0, 0, rx, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // 3. Drifting murky yellow sediment / algae specks inside the tank
+      if (k > 0.14) {
+        const count = Math.floor(this.dirtMotes.length * Math.min(1, k * 1.25));
+        for (let i = 0; i < count; i++) {
+          const dm = this.dirtMotes[i];
+          dm.x = (dm.x + (dm.vx + Math.sin(this.t * 1.2 + dm.ph) * 6) * dt + w) % w;
+          dm.y = (dm.y + dm.vy * dt + h) % h;
+          ctx.fillStyle = i % 2 === 0
+            ? `rgba(210, 186, 56, ${(0.22 + k * 0.45).toFixed(3)})`
+            : `rgba(142, 134, 34, ${(0.22 + k * 0.48).toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(dm.x, dm.y, dm.r * (0.75 + k * 0.55), 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // 4. Subtle glass warning badge when clearly yellowed (< 65% clean)
+      if (dirtInfo.cleanliness < 65) {
+        const bw = 276, bh = 26, bx = (w - bw) / 2, by = 116;
+        ctx.fillStyle = "rgba(62, 42, 6, 0.86)";
+        ctx.strokeStyle = dirtInfo.cleanliness < 40 ? "#fb923c" : "#facc15";
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.roundRect(bx, by, bw, bh, 13);
+        ctx.fill();
+        ctx.stroke();
+        ctx.font = '800 11.5px "KanitGame", sans-serif';
+        ctx.fillStyle = "#fef08a";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(`⚠ Bể cá đang ố vàng (${dirtInfo.cleanliness}%) — Hãy bấm DỌN BỂ!`, w / 2, by + bh / 2);
+      }
+
+      ctx.restore();
+    }
+  }
+}

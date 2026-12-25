@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="72" viewBox="0 0 600 72">
+  <defs>
+    <linearGradient id="tb" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#193445"/><stop offset="100%" stop-color="#0f2330"/></linearGradient>
+    <linearGradient id="trb" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#e5c17d"/><stop offset="100%" stop-color="#8a612c"/></linearGradient>
+  </defs>
+  <polygon points="0,0 600,0 562,68 38,68" fill="url(#trb)" stroke="#1d140a" stroke-width="3"/>
+  <polygon points="8,0 592,0 556,62 44,62" fill="url(#tb)"/>
+  <line x1="48" y1="60" x2="552" y2="60" stroke="#457f96" stroke-width="1.5" opacity="0.6"/>
+</svg>

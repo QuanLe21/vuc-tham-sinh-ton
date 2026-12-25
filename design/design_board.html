@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bảng Thiết Kế Tương Tác — Vực Thẳm Sinh Tồn</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    .tab-btn { transition: all 0.16s ease; }
+    .tab-btn.active {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .pin {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .pin:hover { transform: translate(-50%, -50%) scale(1.18); z-index: 20; }
+    .scroll-x { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table { border-collapse: collapse; }
+    th, td { white-space: nowrap; }
+    td.wrap { white-space: normal; min-width: 180px; }
+    .mono { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-w-0">
+  <div class="max-w-7xl mx-auto px-3 sm:px-5 py-4 space-y-4">
+
+    <!-- Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+      <div class="space-y-1 min-w-0">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">GDD v1.0</span>
+          <span class="text-xs text-[var(--muted-foreground)]">PC • iOS • Android • Survival Action RPG</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-bold tracking-tight">Vực Thẳm Sinh Tồn — Bảng Thiết Kế Tương Tác</h1>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">90 loài cá khác nhau (50 sở hữu + 40 quái) • Map 12,000 × 4,000m • 28 Set Trang Bị (168 món ngang Lực Chiến) • Cường hóa 15★</p>
+      </div>
+      <div class="grid grid-cols-3 gap-2 text-center shrink-0">
+        <div class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)]">
+          <div class="text-base sm:text-lg font-bold mono">50 + 40</div>
+          <div class="text-xs text-[var(--muted-foreground)]">Loài Cá</div>
+        </div>
+        <div class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)]">
+          <div class="text-base sm:text-lg font-bold mono">7 × 4 × 6</div>
+          <div class="text-xs text-[var(--muted-foreground)]">168 Trang Bị</div>
+        </div>
+        <div class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)]">
+          <div class="text-base sm:text-lg font-bold mono">15★</div>
+          <div class="text-xs text-[var(--muted-foreground)]">Mốc 3/6/9/12</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Nav Tabs -->
+    <nav id="tabs" class="flex gap-2 overflow-x-auto whitespace-nowrap pb-1" aria-label="Chuyển mục thiết kế">
+      <button data-tab="home" class="tab-btn active px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs sm:text-sm font-medium">🏠 Nhà Riêng & Menu</button>
+      <button data-tab="map" class="tab-btn px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs sm:text-sm font-medium">🌊 Map Biển (12km×4km)</button>
+      <button data-tab="combat" class="tab-btn px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs sm:text-sm font-medium">⚔️ Góc Cắn & Auto-Battle</button>
+      <button data-tab="fish" class="tab-btn px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs sm:text-sm font-medium">🐟 90 Loài Cá</button>
+      <button data-tab="gear" class="tab-btn px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs sm:text-sm font-medium">🛡️ 28 Set Trang Bị (168 món)</button>
+      <button data-tab="forge" class="tab-btn px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs sm:text-sm font-medium">🔨 Rèn, Đá & Nâng 15★</button>
+      <button data-tab="econ" class="tab-btn px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs sm:text-sm font-medium">📈 EXP, Rương & Cân Bằng</button>
+    </nav>
+
+    <!-- TAB 1: HOME AQUARIUM WIREFRAME -->
+    <section id="tab-home" class="tab-pane space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold">Mô phỏng bố cục Hồ Cá Tại Gia (Đúng theo đặc tả)</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Trên: Menu + Level/Vàng/Kim cương • Trái: 4 slot rương • Phải: Cá đang sở hữu + nút CHIẾN • Dock dưới gọn cho 7 tính năng còn lại</p>
+          </div>
+          <button id="btn-switch-home-fish" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-xs font-medium hover:border-[var(--primary)]">🔄 Đổi cá trưng bày</button>
+        </div>
+
+        <!-- Top Menu Bar -->
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2.5 py-1 rounded-full font-bold bg-[var(--primary)] text-[var(--primary-foreground)] mono">Lv.24</span>
+            <span class="px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--card)] mono">🪙 <b id="home-gold">1,245,800</b></span>
+            <span class="px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--card)] mono">💎 <b id="home-gem">8,450</b></span>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button data-feature="Cửa hàng" class="feat-btn px-2 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]">🛒 Cửa hàng</button>
+            <button data-feature="Rèn" class="feat-btn px-2 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]">🔨 Rèn</button>
+            <button data-feature="Trang bị" class="feat-btn px-2 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]">🛡️ Trang bị</button>
+            <button data-feature="Nhiệm vụ" class="feat-btn px-2 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]">📜 Nhiệm vụ</button>
+            <button data-feature="Thư" class="feat-btn px-2 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]">✉️ Thư <span class="text-[var(--error)]">●</span></button>
+            <button data-feature="Cài đặt" class="feat-btn px-2 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]">⚙️ Cài đặt</button>
+          </div>
+        </div>
+
+        <!-- Main Home Split: Left 4 Chest Slots | Right Aquarium Fish + CHIẾN -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-3">
+          <div class="lg:col-span-4 rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-sm font-semibold">🎁 4 Slot Rương</span>
+              <span class="text-xs text-[var(--muted-foreground)]">Mở 1 rương/lần</span>
+            </div>
+            <div id="chest-slots-demo" class="space-y-2"></div>
+          </div>
+
+          <div class="lg:col-span-8 rounded-xl border border-[var(--border)] bg-gradient-to-b from-sky-900/40 via-cyan-900/30 to-slate-900/50 p-4 flex flex-col justify-between min-h-[290px] relative overflow-hidden">
+            <div class="flex items-center justify-between text-xs">
+              <span id="home-fish-tier" class="px-2 py-0.5 rounded-full font-semibold border border-[var(--border)] bg-[var(--card)]">Bậc 4</span>
+              <span class="px-2 py-0.5 rounded-full border border-[var(--border)] bg-[var(--card)] mono">Lực chiến: <b id="home-fish-pr">—</b></span>
+            </div>
+            <div class="text-center my-4 space-y-1.5">
+              <div class="text-5xl sm:text-6xl select-none" id="home-fish-icon">🦈</div>
+              <div class="text-lg sm:text-xl font-bold" id="home-fish-name">Cá Mập Hổ Tử Tinh</div>
+              <div class="text-xs text-[var(--muted-foreground)] max-w-md mx-auto" id="home-fish-passive"></div>
+            </div>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+              <button id="btn-go-battle" class="px-10 py-3 rounded-xl font-extrabold tracking-wide text-base bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-lg transition">
+                ⚔️ CHIẾN
+              </button>
+            </div>
+            <div class="mt-4 pt-2.5 border-t border-[var(--border)] flex flex-wrap justify-center gap-1.5 text-xs">
+              <button data-feature="Bảng xếp hạng" class="feat-btn px-2 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]">🏆 BXH</button>
+              <button data-feature="Kênh chat" class="feat-btn px-2 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]">💬 Chat</button>
+              <button data-feature="Bang Hội" class="feat-btn px-2 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]">🛡️ Bang Hội</button>
+              <button data-feature="Danh Hiệu" class="feat-btn px-2 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]">🎖️ Danh Hiệu</button>
+              <button data-feature="Bộ Sưu Tập" class="feat-btn px-2 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]">📘 Sưu Tập</button>
+              <button data-feature="Sự kiện" class="feat-btn px-2 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]">📅 Sự Kiện</button>
+              <button data-feature="Cá" class="feat-btn px-2 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]">🐟 Cá (50)</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Feature Inspector Drawer -->
+        <div id="feature-detail" class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 text-xs sm:text-sm">
+          Chọn bất kỳ nút Menu hoặc Dock ở trên để xem thiết kế chi tiết chức năng đó.
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: GIANT OCEAN MAP -->
+    <section id="tab-map" class="tab-pane hidden space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-8 bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <h2 class="text-sm sm:text-base font-bold">Bản Đồ Cắt Dọc Biển Siêu Rộng (12,000 × 4,000m)</h2>
+            <span class="text-[var(--muted-foreground)]">Nhấn vào biểu tượng <b>1–7</b> (Boss Rương) hoặc <b>H1–H5</b> (Hầm ngục ẩn)</span>
+          </div>
+          <div class="relative w-full h-[460px] sm:h-[520px] rounded-xl overflow-hidden border border-[var(--border)] select-none" id="ocean-map">
+            <!-- 7 Depth Band Backgrounds -->
+            <div class="h-[14%] px-3 flex items-center justify-between text-xs font-medium text-white/95" style="background: linear-gradient(90deg,#0284c7,#0369a1);">
+              <span>Khu 1 • Rạn San Hô Ánh Sáng (B0–B1)</span><span class="mono opacity-80">0–400m</span>
+            </div>
+            <div class="h-[14%] px-3 flex items-center justify-between text-xs font-medium text-white/95 border-t border-white/15" style="background: linear-gradient(90deg,#0f766e,#115e59);">
+              <span>Khu 2 • Rừng Tảo Bẹ Cổ (B1–B2)</span><span class="mono opacity-80">400–800m</span>
+            </div>
+            <div class="h-[14%] px-3 flex items-center justify-between text-xs font-medium text-white/95 border-t border-white/15" style="background: linear-gradient(90deg,#1e40af,#1d4ed8);">
+              <span>Khu 3 • Nghĩa Địa Tàu Đắm (B2–B3)</span><span class="mono opacity-80">800–1,250m</span>
+            </div>
+            <div class="h-[14%] px-3 flex items-center justify-between text-xs font-medium text-white/95 border-t border-white/15" style="background: linear-gradient(90deg,#3730a3,#312e81);">
+              <span>Khu 4 • Hẻm Núi Sứa Sáng (B3–B4)</span><span class="mono opacity-80">1,250–1,800m</span>
+            </div>
+            <div class="h-[14%] px-3 flex items-center justify-between text-xs font-medium text-white/95 border-t border-white/15" style="background: linear-gradient(90deg,#581c87,#4c1d95);">
+              <span>Khu 5 • Đền Đá Pha Lê Chìm (B4–B5)</span><span class="mono opacity-80">1,800–2,400m</span>
+            </div>
+            <div class="h-[15%] px-3 flex items-center justify-between text-xs font-medium text-white/95 border-t border-white/15" style="background: linear-gradient(90deg,#7f1d1d,#450a0a);">
+              <span>Khu 6 • Vực Nhiệt Thủy Nhiệt (B5–B6)</span><span class="mono opacity-80">2,400–3,100m</span>
+            </div>
+            <div class="h-[15%] px-3 flex items-center justify-between text-xs font-medium text-white/95 border-t border-white/15" style="background: linear-gradient(90deg,#0f172a,#020617);">
+              <span>Khu 7 • Vực Thẳm Hắc Ám (B6–B7)</span><span class="mono opacity-80">3,100–4,000m</span>
+            </div>
+            <!-- Interactive Pins populated by JS -->
+          </div>
+          <div class="flex flex-wrap gap-3 text-xs text-[var(--muted-foreground)] pt-1">
+            <span><span class="inline-block w-3 h-3 rounded-full bg-amber-400 align-middle mr-1"></span>Rương Boss Bậc 1–7</span>
+            <span><span class="inline-block w-3 h-3 rounded-full bg-fuchsia-500 align-middle mr-1"></span>Hầm Ngục & Boss Ẩn</span>
+            <span>⭐ Sao biển sưu tầm rải khắp 7 tầng (tổng 120 vị trí định kỳ)</span>
+          </div>
+        </div>
+        <div class="lg:col-span-4 space-y-3">
+          <div id="map-inspector" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2 text-xs sm:text-sm">
+            <h3 class="font-bold text-base">Chi tiết vị trí</h3>
+            <p class="text-[var(--muted-foreground)]">Chạm vào một điểm đánh dấu trên bản đồ để xem chỉ số Boss, thời gian hồi sinh và phần thưởng.</p>
+          </div>
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2 text-xs">
+            <h3 class="font-bold text-sm">Bảng hồi sinh 7 Boss Canh Rương</h3>
+            <div id="boss-respawn-list" class="space-y-1.5"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: COMBAT HITBOX & AUTO-BATTLE -->
+    <section id="tab-combat" class="tab-pane hidden space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-base font-bold">Mô phỏng Góc Cắn 360° (Đầu vs Đầu vs Cắn Thân/Đuôi)</h2>
+            <span id="bite-result-badge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-500">CẮN ĐUÔI — CHỈ ĐỊCH MẤT MÁU</span>
+          </div>
+          <canvas id="bite-canvas" width="600" height="280" class="w-full rounded-xl border border-[var(--border)] bg-[var(--content)]"></canvas>
+          <div class="space-y-1 text-xs">
+            <label class="flex items-center justify-between text-[var(--muted-foreground)]">
+              <span>Điều chỉnh góc tiếp cận của bạn quanh quái (0° = đối đầu trực diện, 180° = cắn đuôi):</span>
+              <b id="bite-angle-label" class="mono text-[var(--foreground)]">160°</b>
+            </label>
+            <input id="bite-angle" type="range" min="0" max="180" value="160" class="w-full accent-[var(--primary)]" />
+          </div>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <div class="p-2.5 rounded-lg border border-[var(--border)] bg-[var(--content)]">
+              <div class="text-[var(--muted-foreground)]">DMG bạn gây ra</div>
+              <div class="text-base font-bold mono text-emerald-500" id="sim-pdmg">—</div>
+            </div>
+            <div class="p-2.5 rounded-lg border border-[var(--border)] bg-[var(--content)]">
+              <div class="text-[var(--muted-foreground)]">DMG bạn phải nhận</div>
+              <div class="text-base font-bold mono text-rose-500" id="sim-mdmg">—</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 text-xs sm:text-sm">
+          <div class="flex items-center justify-between">
+            <h2 class="text-base font-bold">⚙️ Cài đặt Nút Tự Đánh (Auto-Battle)</h2>
+            <label class="flex items-center gap-1.5 text-xs font-semibold cursor-pointer">
+              <input id="auto-master" type="checkbox" checked class="accent-[var(--primary)]" />
+              <span>Bật Auto</span>
+            </label>
+          </div>
+          <div class="space-y-2 text-xs">
+            <label class="flex items-center justify-between p-2 rounded-lg border border-[var(--border)] bg-[var(--content)] cursor-pointer">
+              <span>Tránh cá đi theo bầy đàn</span>
+              <input type="checkbox" checked class="auto-opt accent-[var(--primary)]" data-risk="-18" />
+            </label>
+            <label class="flex items-center justify-between p-2 rounded-lg border border-[var(--border)] bg-[var(--content)] cursor-pointer">
+              <span>Không tự lao vào Boss & Boss Ẩn</span>
+              <input type="checkbox" checked class="auto-opt accent-[var(--primary)]" data-risk="-30" />
+            </label>
+            <label class="flex items-center justify-between p-2 rounded-lg border border-[var(--border)] bg-[var(--content)] cursor-pointer">
+              <span>Ưu tiên nhặt Sao Biển & Rương ẩn mở sẵn</span>
+              <input type="checkbox" checked class="auto-opt accent-[var(--primary)]" data-risk="-5" />
+            </label>
+            <label class="flex items-center justify-between p-2 rounded-lg border border-[var(--border)] bg-[var(--content)] cursor-pointer">
+              <span>Chủ động vòng ra sau cắn đuôi/thân</span>
+              <input type="checkbox" checked class="auto-opt accent-[var(--primary)]" data-risk="-12" />
+            </label>
+            <div class="p-2.5 rounded-lg border border-[var(--border)] bg-[var(--content)] space-y-1">
+              <div class="flex justify-between">
+                <span>Tự rút về nhà bảo toàn điểm khi HP dưới:</span>
+                <b id="auto-hp-val" class="mono">25%</b>
+              </div>
+              <input id="auto-hp" type="range" min="0" max="60" value="25" step="5" class="w-full accent-[var(--primary)]" />
+            </div>
+            <div class="p-2.5 rounded-lg border border-[var(--border)] bg-[var(--content)]">
+              <div class="flex justify-between mb-1">
+                <span>Đánh giá an toàn Auto hiện tại:</span>
+                <b id="auto-safety-text" class="text-emerald-500">Rất an toàn</b>
+              </div>
+              <p class="text-[var(--muted-foreground)]">Lưu ý: Nếu vẫn bị chết trong biển, bạn sẽ quay về nhà và mất 40% điểm chuyến đi (giữ 60% điểm cao nhất + toàn bộ vàng/sao biển đã nhặt).</p>
+            </div>
+          </div>
+          <div class="pt-2 border-t border-[var(--border)] space-y-1 text-xs">
+            <div class="font-semibold">🏆 Bảng Xếp Hạng Map (Async — không gặp người chơi khác)</div>
+            <div class="flex justify-between py-0.5"><span>#1 CáMậpBạcVN</span><span class="mono font-semibold">4,820,500 đ</span></div>
+            <div class="flex justify-between py-0.5"><span>#2 DeepHunter99</span><span class="mono font-semibold">3,190,200 đ</span></div>
+            <div class="flex justify-between py-0.5"><span>#3 LeviathanX</span><span class="mono font-semibold">2,455,800 đ</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: ALL 90 FISH -->
+    <section id="tab-fish" class="tab-pane hidden space-y-3">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 flex flex-wrap items-center gap-2 text-xs">
+        <button data-fkind="player" class="fkind-btn tab-btn active px-3 py-1.5 rounded-lg border border-[var(--border)]">Cá Người Chơi (50)</button>
+        <button data-fkind="monster" class="fkind-btn tab-btn px-3 py-1.5 rounded-lg border border-[var(--border)]">Cá Quái Biển (40)</button>
+        <select id="fish-tier-filter" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)]">
+          <option value="all">Tất cả bậc (B0–B7)</option>
+          <option value="0">Bậc 0</option><option value="1">Bậc 1</option><option value="2">Bậc 2</option><option value="3">Bậc 3</option>
+          <option value="4">Bậc 4</option><option value="5">Bậc 5</option><option value="6">Bậc 6</option><option value="7">Bậc 7</option>
+        </select>
+        <input id="fish-search" type="search" placeholder="Tìm tên cá hoặc nội tại..." class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] flex-1 min-w-[160px]" />
+        <span id="fish-count" class="text-[var(--muted-foreground)] mono">50 kết quả</span>
+      </div>
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden">
+        <div class="scroll-x">
+          <table class="w-full text-xs">
+            <thead id="fish-thead" class="bg-[var(--content)] border-b border-[var(--border)] text-left"></thead>
+            <tbody id="fish-tbody" class="divide-y divide-[var(--border)]"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: 28 EQUIPMENT SETS (168 PIECES) -->
+    <section id="tab-gear" class="tab-pane hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 flex flex-wrap items-center justify-between gap-3 text-xs">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="font-semibold">Chọn Bậc Trang Bị:</span>
+          <div id="gear-tier-btns" class="flex flex-wrap gap-1.5"></div>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-[var(--muted-foreground)]">Xem trước cấp sao (đồng bộ 6 ô):</span>
+          <input id="gear-star-slider" type="range" min="0" max="15" value="0" class="accent-[var(--primary)] w-24" />
+          <b id="gear-star-val" class="mono w-10">0★</b>
+        </div>
+      </div>
+      <div id="gear-resonance-bar" class="text-xs px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)]"></div>
+      <div id="gear-sets-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="font-bold text-sm" id="gear-pieces-title">Chi tiết 6 món của Set đang chọn</h3>
+          <span class="text-xs text-[var(--muted-foreground)]">Nhấn vào bất kỳ thẻ Set nào ở trên để đổi</span>
+        </div>
+        <div class="scroll-x">
+          <table class="w-full text-xs">
+            <thead class="bg-[var(--content)] border-b border-[var(--border)] text-left">
+              <tr>
+                <th class="p-2">Ô Trang Bị</th><th class="p-2">Tên Món</th><th class="p-2">HP</th><th class="p-2">ATK</th>
+                <th class="p-2">DEF</th><th class="p-2">SPD</th><th class="p-2">CRIT</th><th class="p-2">DODGE</th>
+                <th class="p-2">LUCK</th><th class="p-2">Hút máu</th><th class="p-2">Xuyên giáp</th><th class="p-2">PR</th>
+              </tr>
+            </thead>
+            <tbody id="gear-pieces-tbody" class="divide-y divide-[var(--border)]"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 6: FORGE, STONES & 15-STAR SIMULATOR -->
+    <section id="tab-forge" class="tab-pane hidden space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <!-- Star Enhancement Simulator -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="font-bold text-base">⭐ Mô Phỏng Cường Hóa 1 Ô (Mốc an toàn 3, 6, 9, 12)</h2>
+            <button id="sim-reset" class="text-xs px-2.5 py-1 rounded-md border border-[var(--border)] hover:border-[var(--primary)]">Đặt lại</button>
+          </div>
+          <div class="p-4 rounded-xl border border-[var(--border)] bg-[var(--content)] text-center space-y-2">
+            <div class="text-3xl font-extrabold mono" id="sim-star-display">0★</div>
+            <div class="flex justify-center gap-1 flex-wrap" id="sim-star-dots"></div>
+            <div class="text-xs text-[var(--muted-foreground)]" id="sim-next-info"></div>
+            <div id="sim-log" class="text-xs font-medium min-h-[20px]">Sẵn sàng thử vận may!</div>
+            <div class="flex justify-center gap-2 pt-1">
+              <button id="sim-upgrade-1" class="px-4 py-2 rounded-lg font-semibold text-xs bg-[var(--primary)] text-[var(--primary-foreground)]">Cường hóa ×1</button>
+              <button id="sim-upgrade-10" class="px-4 py-2 rounded-lg font-semibold text-xs border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]">Đập ×10</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-3 gap-2 text-center text-xs">
+            <div class="p-2 rounded-lg border border-[var(--border)] bg-[var(--content)]">
+              <div class="text-[var(--muted-foreground)]">Số lượt đập</div>
+              <div class="font-bold mono text-sm" id="sim-tries">0</div>
+            </div>
+            <div class="p-2 rounded-lg border border-[var(--border)] bg-[var(--content)]">
+              <div class="text-[var(--muted-foreground)]">Vàng đã tiêu</div>
+              <div class="font-bold mono text-sm" id="sim-spent">0</div>
+            </div>
+            <div class="p-2 rounded-lg border border-[var(--border)] bg-[var(--content)]">
+              <div class="text-[var(--muted-foreground)]">TB Markov tới sao này</div>
+              <div class="font-bold mono text-sm" id="sim-ev">0</div>
+            </div>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)]">Kế thừa vĩnh viễn: Cấp sao gắn trực tiếp vào <b>Ô Trang Bị</b> nên đổi món hoặc đổi bậc vẫn giữ nguyên sao!</p>
+        </div>
+
+        <!-- Stone Forge Calculator -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <h2 class="font-bold text-base">💎 Máy Tính Ghép Đá & Đúc Trang Bị (10→1, 50 Đá = 1 Món)</h2>
+          <div class="grid grid-cols-2 gap-2.5 text-xs">
+            <label class="space-y-1">
+              <span>Chọn bậc đá mục tiêu</span>
+              <select id="stone-tier" class="w-full px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)]">
+                <option value="1">Bậc 1</option><option value="2">Bậc 2</option><option value="3">Bậc 3</option>
+                <option value="4">Bậc 4</option><option value="5">Bậc 5</option><option value="6">Bậc 6</option><option value="7">Bậc 7</option>
+              </select>
+            </label>
+            <label class="space-y-1">
+              <span>Số đá bậc đó hiện có</span>
+              <input id="stone-have" type="number" min="0" value="35" class="w-full px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] mono" />
+            </label>
+            <label class="space-y-1">
+              <span>Số đá bậc thấp hơn 1 bậc</span>
+              <input id="stone-low" type="number" min="0" value="120" class="w-full px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] mono" />
+            </label>
+            <label class="space-y-1">
+              <span>Số đồ dư cùng bậc muốn tách</span>
+              <input id="stone-salvage" type="number" min="0" value="2" class="w-full px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] mono" />
+            </label>
+          </div>
+          <div id="stone-result" class="p-3 rounded-xl border border-[var(--border)] bg-[var(--content)] text-xs space-y-1.5"></div>
+          <div class="scroll-x">
+            <table class="w-full text-xs">
+              <thead class="bg-[var(--content)] border-b border-[var(--border)] text-left">
+                <tr><th class="p-1.5">Bậc</th><th class="p-1.5">Tách 1 món</th><th class="p-1.5">Đúc 1 món (chọn Set+Ô)</th><th class="p-1.5">Quy đổi Đá B1</th></tr>
+              </thead>
+              <tbody id="stone-table-body" class="divide-y divide-[var(--border)]"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Full 15-star table -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden">
+        <div class="px-4 py-2.5 border-b border-[var(--border)] font-bold text-sm">Bảng Chi Phí Cường Hóa 1★–15★ (Kỳ Vọng Markov Chain Chính Xác)</div>
+        <div class="scroll-x">
+          <table class="w-full text-xs">
+            <thead class="bg-[var(--content)] border-b border-[var(--border)] text-left">
+              <tr>
+                <th class="p-2">Sao</th><th class="p-2">Tỉ lệ</th><th class="p-2">Nếu xịt</th>
+                <th class="p-2">Vàng/lượt</th><th class="p-2">Lượt TB (0→X)</th><th class="p-2">Tổng vàng TB (1 ô)</th>
+                <th class="p-2">Cả 6 ô (TB)</th><th class="p-2">+% Chỉ số ô</th><th class="p-2">Cộng hưởng 6 ô</th>
+              </tr>
+            </thead>
+            <tbody id="star-table-body" class="divide-y divide-[var(--border)]"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 7: ECONOMY, CHESTS & EXP -->
+    <section id="tab-econ" class="tab-pane hidden space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <h2 class="font-bold text-base">Đường Cong EXP (Lv.1 → Lv.100)</h2>
+          <svg id="exp-chart" viewBox="0 0 520 200" class="w-full rounded-lg border border-[var(--border)] bg-[var(--content)]"></svg>
+          <div class="space-y-1 text-xs">
+            <div class="flex justify-between">
+              <span>Tra cứu Level: <b id="exp-lv-label" class="mono">Lv.25</b></span>
+              <span class="mono" id="exp-lv-stats">—</span>
+            </div>
+            <input id="exp-lv-slider" type="range" min="1" max="100" value="25" class="w-full accent-[var(--primary)]" />
+          </div>
+          <div id="exp-lv-detail" class="p-2.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-xs"></div>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <h2 class="font-bold text-base">Bảng 7 Bậc Rương Báu (4 Slot Tại Nhà)</h2>
+          <div class="scroll-x">
+            <table class="w-full text-xs">
+              <thead class="bg-[var(--content)] border-b border-[var(--border)] text-left">
+                <tr><th class="p-1.5">Bậc</th><th class="p-1.5">Mở</th><th class="p-1.5">Điểm gợi ý</th><th class="p-1.5">Vàng TB</th><th class="p-1.5">KC</th><th class="p-1.5">Đá rơi</th><th class="p-1.5">Trang bị</th></tr>
+              </thead>
+              <tbody id="chest-table-body" class="divide-y divide-[var(--border)]"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+<script>
+const fmt = n => Math.round(n).toLocaleString("en-US");
+const TIER_SCALE = {0:1,1:2.2,2:4.5,3:9,4:18,5:36,6:72,7:145};
+const TIER_COLOR = {0:"#94a3b8",1:"#22c55e",2:"#0ea5e9",3:"#14b8a6",4:"#a855f7",5:"#f59e0b",6:"#ef4444",7:"#fbbf24"};
+const STAT_COST = {hp:.22,atk:2.4,df:2.8,spd:1.15,crit:24,dodge:28,luck:18,lifesteal:35,armor_pen:32};
+const calcPR = s => Math.round((s.hp||0)*STAT_COST.hp+(s.atk||0)*STAT_COST.atk+(s.df||0)*STAT_COST.df+(s.spd||0)*STAT_COST.spd+(s.crit||0)*STAT_COST.crit+(s.dodge||0)*STAT_COST.dodge+(s.luck||0)*STAT_COST.luck+(s.lifesteal||0)*STAT_COST.lifesteal+(s.armor_pen||0)*STAT_COST.armor_pen);
+
+// --- 50 Player Fish (exact parity with game_data.json) ---
+const ARCH_P = {
+  "Cân Bằng":{hp:1.06,atk:1.02,df:1.06,spd:1,crit:0,dodge:0,luck:0},
+  "Cuồng Chiến":{hp:.9,atk:1.24,df:.88,spd:1.02,crit:2.5,dodge:0,luck:0},
+  "Thiết Giáp":{hp:1.32,atk:.82,df:1.34,spd:.88,crit:0,dodge:0,luck:0},
+  "Thích Khách":{hp:.84,atk:1.15,df:.8,spd:1.18,crit:4.5,dodge:1,luck:0},
+  "Ảo Ảnh":{hp:.9,atk:.95,df:.92,spd:1.16,crit:1,dodge:5,luck:0},
+  "Tài Lộc":{hp:.96,atk:.94,df:.96,spd:1.06,crit:1,dodge:1.5,luck:8},
+  "Thủ Lĩnh":{hp:1.14,atk:1.12,df:1.12,spd:1.08,crit:2.5,dodge:2,luck:4},
+};
+const PF_RAW = [
+  [0,"P0-01","Cá Hề Mầm Xanh","Cân Bằng","Khởi Đầu Bền Bỉ: +10% EXP/vàng ở 0–150m; hồi 1% HP/s khi ngoài giao tranh."],
+  [1,"P1-01","Cá Cờ Bạc","Cân Bằng","Sóng Lướt Mượt: Sau Dash tăng +10% DEF trong 2.5s."],
+  [1,"P1-02","Cá Nhồng Răng Kim","Cuồng Chiến","Cắn Trộm Chớp Nhoáng: Đòn cắn đầu vào mỗi mục tiêu +18% DMG."],
+  [1,"P1-03","Cá Đĩa Đá Vôi","Thiết Giáp","Vảy San Hô: Giảm 12% sát thương khi đụng trực diện."],
+  [1,"P1-04","Cá Chuồn Gió Xanh","Thích Khách","Bứt Tốc Lướt Sóng: +15% SPD & +6% CRIT khi HP > 70%."],
+  [1,"P1-05","Cá Bướm Sương Mù","Ảo Ảnh","Vũ Điệu Rạn Đá: +8% né; né thành công hồi 3% HP."],
+  [1,"P1-06","Cá Koi Bạc Phát Tài","Tài Lộc","Mũi Đánh Hơi Báu: +15% sao biển hiếm & +12% vàng."],
+  [1,"P1-07","Cá Mập Rạn Nhỏ","Thủ Lĩnh","Bản Năng Săn Mồi: Hạ địch +4% ATK (tối đa 5 tầng, 6s)."],
+  [2,"P2-01","Cá Đuối Cánh Lục","Cân Bằng","Lướt Đáy Tĩnh Lặng: Giảm 30% tầm bị quái phát hiện."],
+  [2,"P2-02","Cá Vược Mỏ Cưa","Cuồng Chiến","Xé Toạc Vây Đuôi: Cắn thân/đuôi gây chảy máu 4% ATK/s (4s)."],
+  [2,"P2-03","Cá Rùa Giáp Đồng","Thiết Giáp","Mai Đồng Phản Chấn: Đối đầu trực diện phản 18% sát thương."],
+  [2,"P2-04","Cá Thu Lưỡi Kiếm","Thích Khách","Xuyên Sóng Cao Tốc: -15% hồi Dash; cắn khi Dash chắc chắn CRIT (hồi 10s)."],
+  [2,"P2-05","Cá Nóc Bóng Ma","Ảo Ảnh","Phồng Gai Tẩu Thoát: HP < 35% tăng +20% né trong 3s (hồi 25s)."],
+  [2,"P2-06","Cá Bảy Màu Ngọc Bích","Tài Lộc","Lộc Biển Dồi Dào: +18% điểm thưởng & +10% rớt thêm đá."],
+  [2,"P2-07","Cá Mập Mũi Nhọn Lam","Thủ Lĩnh","Hàm Răng Khát Máu: Hút 5% HP & +10% ATK lên cá bậc thấp."],
+  [3,"P3-01","Cá Kiếm Bích Hải","Cân Bằng","Mũi Lao Bền Bỉ: Mỗi 4 đòn cắn phóng lao xa 140% ATK."],
+  [3,"P3-02","Cá Mú Răng Sắt","Cuồng Chiến","Nhai Nát Giáp: Bỏ qua 18% DEF; +12% DMG lên Boss."],
+  [3,"P3-03","Cá Thờn Bơn Thành Lũy","Thiết Giáp","Pháo Đài Tầng Sâu: +20% DEF khi ≥3 địch đang truy đuổi."],
+  [3,"P3-04","Cá Ngừ Tia Chớp","Thích Khách","Nhịp Tim Cực Đại: Tăng tốc dần đến +25%; +8% CRIT."],
+  [3,"P3-05","Cá Chim Bạc Ảo Ảnh","Ảo Ảnh","Bóng Nước Phân Thân: Mỗi 12s chặn 1 đòn đầu vs đầu."],
+  [3,"P3-06","Cá Đèn Ngọc Lục","Tài Lộc","Hải Đèn Dẫn Lối: Hiện hầm ngục/rương ẩn rộng hơn +35%."],
+  [3,"P3-07","Cá Mập Đầu Búa Xanh","Thủ Lĩnh","Cảm Biến Sóng Âm: Quét Boss còn sống; +15% DMG lên cá bầy."],
+  [4,"P4-01","Cá Đao Bão Tố","Cân Bằng","Cơn Lốc Răng Cưa: Đòn cắn lan 35% DMG sang cá bên cạnh."],
+  [4,"P4-02","Cá Mập Hổ Tử Tinh","Cuồng Chiến","Cuồng Nộ Đẫm Máu: Mỗi 10% HP mất +5% ATK & +2% hút máu."],
+  [4,"P4-03","Cá Tầm Cổ Giáp","Thiết Giáp","Lớp Giáp Nguyên Thủy: -16% ST CRIT nhận; +200 DEF sâu >1,000m."],
+  [4,"P4-04","Cá Cờ Buồm Tím","Thích Khách","Lưỡi Dao Tốc Biến: +30% DMG cắn thân/đuôi; hạ địch hồi 40% Dash."],
+  [4,"P4-05","Cá Mập Bóng Đêm","Ảo Ảnh","Ẩn Mình Vực Sâu: +10% né vùng tối; né xong đòn kế +25% DMG."],
+  [4,"P4-06","Cá Thần Tài San Hô","Tài Lộc","Vòng Quay Hoàng Đạo: +25% vàng, +18% điểm, -10% phí đá rèn."],
+  [4,"P4-07","Cá Mập Bò Lôi Điện","Thủ Lĩnh","Sốc Điện Tê Liệt: Mỗi 6s giật sét 110% ATK & chậm địch 25%."],
+  [5,"P5-01","Cá Mập Trắng Huyết Kim","Cân Bằng","Huyết Mạch Bá Chủ: Hạ cá B4+ hồi 12% HP & tạo khiên 10% HP."],
+  [5,"P5-02","Cá Chình Rồng Đỏ","Cuồng Chiến","Nọc Hỏa Phá Giáp: Cộng dồn thiêu đốt 5% ATK/s (×5) & -15% DEF địch."],
+  [5,"P5-03","Cá Voi Sát Thủ Giáp Vàng","Thiết Giáp","Bức Tường Sóng Thần: Miễn ST trực diện 1 lần/8s; 8% DEF→ATK."],
+  [5,"P5-04","Cá Mập Mako Siêu Thanh","Thích Khách","Ám Sát Xuyên Không: +22% SPD; cắn đuôi 30% tỉ lệ ×2.2 DMG."],
+  [5,"P5-05","Cá Đuối Ánh Trăng","Ảo Ảnh","Đôi Cánh Huyền Ảo: +12% né; trúng 3 đòn tự lướt lùi vô địch 1s."],
+  [5,"P5-06","Cá Kỳ Lân Biển Châu Báu","Tài Lộc","Sừng Vàng Triệu Phú: +22% may mắn rương & +25% ×2 sao biển."],
+  [5,"P5-07","Cá Mập Yêu Tinh Thép","Thủ Lĩnh","Hàm Bật Tự Động: +25% tầm cắn; 20% choáng địch 0.8s."],
+  [6,"P6-01","Megalodon Hắc Diệu","Cân Bằng","Áp Chế Đại Dương: Quái thấp hơn 2 bậc giảm 20% ST trực diện."],
+  [6,"P6-02","Cá Mập Dung Nham","Cuồng Chiến","Trái Tim Núi Lửa: HP < 50% bật Bạo Viêm (+30% ATK, +20% tốc đánh)."],
+  [6,"P6-03","Rùa Thủy Tinh Cổ Đại","Thiết Giáp","Bất Hoại Vạn Niên: Tránh chết 1 lần (1 HP + bất tử 2.5s + hồi 25% HP)."],
+  [6,"P6-04","Cá Kiếm Bóng Tối Vực Sâu","Thích Khách","Nhát Chém Nhật Thực: Bỏ qua 25% DEF; hạ địch bằng CRIT reset Dash."],
+  [6,"P6-05","Sứa Mập Vô Hình","Ảo Ảnh","Cơ Thể Pha Lê: Né xong thả độc mù 1.5s & gây 90% ATK."],
+  [6,"P6-06","Cá Rồng Vực Vàng","Tài Lộc","Bùa Hộ Vận Cổ: +35% vàng, +30% điểm, +12% đá bậc cao khi mở rương."],
+  [6,"P6-07","Cá Mập Hắc Long","Thủ Lĩnh","Hàm Sắt Huyền Thoại: Va chạm trực diện CHỈ nhận 40% sát thương."],
+  [7,"P7-01","Thủy Hoàng Leviathan","Cân Bằng","Uy Quyền Tối Thượng: Mỗi giây giao tranh +2% mọi chỉ số (×10); hút 2% HP/cắn."],
+  [7,"P7-02","Thần Mập Hỏa Ngục","Cuồng Chiến","Hơi Thở Diệt Thế: Gây thêm ST chuẩn = 3.5% HP tối đa địch."],
+  [7,"P7-03","Huyền Vũ Biển Sâu","Thiết Giáp","Thành Lũy Vĩnh Hằng: Tạo khiên 25% HP/20s; phản 30% ST trực diện."],
+  [7,"P7-04","Lôi Thần Cá Kiếm","Thích Khách","Tia Chớp Vô Ảnh: 25% phóng sét 3 mục tiêu 180% ATK; +15% CRIT."],
+  [7,"P7-05","Ảo Ảnh Hải Vương","Ảo Ảnh","Hư Không Bất Diệt: +16% né vượt trần; sau né đòn kế ×2.5 DMG."],
+  [7,"P7-06","Thiên Lộc Tinh Hải","Tài Lộc","Mưa Báu Vật: +45% vàng/điểm; ×2 điểm khi rút về nhà an toàn."],
+  [7,"P7-07","Chúa Tể Vực Thẳm Kronos","Thủ Lĩnh","Vòng Lặp Thời Gian: -20% hồi chiêu nội tại & +15% mọi chỉ số sâu >2,500m."],
+];
+const playerFish = PF_RAW.map(([t,id,name,arch,passive])=>{
+  const sc=TIER_SCALE[t], p=ARCH_P[arch];
+  const s={hp:Math.round(220*sc*p.hp),atk:Math.round(28*sc*p.atk),df:Math.round(12*sc*p.df),spd:Math.round(170+t*14+(p.spd-1)*90),crit:+(5+t*1.4+p.crit).toFixed(1),dodge:+(3+t*1.1+p.dodge).toFixed(1),luck:+(5+t*2.5+p.luck).toFixed(1)};
+  return {t,id,name,arch,passive,...s,pr:calcPR(s)};
+});
+
+// --- 40 Monster Fish ---
+const MF_RAW = [
+  [0,"M0-01","Cá Cơm Gai Nhỏ","Đơn lẻ",25,0,"Chạy trốn khi mất 30% HP"],
+  [0,"M0-02","Cá Trích Bạc Đàn","Bầy đàn (6–10)",18,0,"Cắn 1 con cả đàn lao lại!"],
+  [0,"M0-03","Cá Bống Bùn Rạn","Đơn lẻ",30,0,"Ẩn dưới cát, phản công yếu"],
+  [0,"M0-04","Cá Lòng Tong Ánh Đỏ","Bầy đàn (5–8)",22,0,"Bơi nhanh theo bầy"],
+  [0,"M0-05","Tôm Tít Gai Nhỏ","Đơn lẻ",38,1,"20% tự tấn công khi lại gần"],
+  [1,"M1-01","Cá Chép Biển Răng Chì","Bầy đàn (4–6)",25,0,"Phản công tập thể"],
+  [1,"M1-02","Cá Lóc Mặn Đốm Nâu","Đơn lẻ",35,1,"30% chủ động truy kích"],
+  [1,"M1-03","Cá Sấu Mõm Ngắn Đá","Đơn lẻ",45,1,"Giáp khá, 40% hung dữ"],
+  [1,"M1-04","Cá Chim Đen Độc Tố","Bầy đàn (4–7)",30,0,"Độc nhẹ khi cắn đầu"],
+  [1,"M1-05","Cua Nhện Rạn San Hô","Đơn lẻ",40,0,"Canh quanh sao biển đáy"],
+  [2,"M2-01","Cá Piranha Răng Lửa","Bầy đàn (5–9)",30,1,"45% cả đàn tự lao vào"],
+  [2,"M2-02","Cá Chình Điện Sọc Vàng","Đơn lẻ",40,1,"Điện làm chậm 15%"],
+  [2,"M2-03","Cá Mập Mèo Gai Lưng","Đơn lẻ",35,0,"DEF cao hơn quái thường"],
+  [2,"M2-04","Cá Đá Độc Địa Trung Hải","Đơn lẻ",50,0,"Giả đá, chạm mới cắn"],
+  [2,"M2-05","Bạch Tuộc Mực Đen","Đơn lẻ",45,0,"Phun mực mờ khi HP<50%"],
+  [3,"M3-01","Cá Nhám Cát Đói Mồi","Đơn lẻ",40,1,"50% tự rượt quanh xác tàu"],
+  [3,"M3-02","Cá Mú Quỷ Sọc Tím","Đơn lẻ",45,0,"Tự hồi 2% HP nếu buông tha"],
+  [3,"M3-03","Sứa Hộp Ánh Lam","Bầy đàn (3–5)",32,1,"Gây tê khi cắn trực diện"],
+  [3,"M3-04","Cá Hố Bạc Sắc Lẹm","Bầy đàn (4–6)",35,0,"Bơi nhanh hình sin"],
+  [3,"M3-05","Mực Ống Gai Sắt","Đơn lẻ",42,1,"Giữ rương ẩn khu tàu đắm"],
+  [4,"M4-01","Cá Lồng Đèn Ma Quái","Đơn lẻ",45,1,"Giả sao biển để dụ mồi"],
+  [4,"M4-02","Cá Nọc Đỏ Hẻm Vực","Bầy đàn (3–6)",38,1,"Đàn rất gắt, rơi nhiều điểm"],
+  [4,"M4-03","Cá Đuối Gai Độc Đêm","Đơn lẻ",48,0,"Đuôi bắn độc ngược"],
+  [4,"M4-04","Cá Mập Miền Tối Mắt Đỏ","Đơn lẻ",45,1,"65% săn chủ động vùng tối"],
+  [4,"M4-05","Bọ Cạp Biển Khổng Lồ","Đơn lẻ",55,0,"Giáp rất dày cửa hầm ngục"],
+  [5,"M5-01","Cá Chình Núi Lửa","Đơn lẻ",45,1,"Gây bỏng khi đối đầu"],
+  [5,"M5-02","Cá Rồng Đen Sâu Thẳm","Đơn lẻ",52,1,"20% chí mạng, rơi đá tốt"],
+  [5,"M5-03","Sứa Mắt Lửa Bầy Đàn","Bầy đàn (3–5)",36,1,"Hợp kích rất nguy hiểm"],
+  [5,"M5-04","Tôm Hùm Giáp Magma","Đơn lẻ",60,0,"Vỏ siêu cứng, nên xuyên giáp"],
+  [5,"M5-05","Cá Mập Sọ Xương","Đơn lẻ",50,1,"75% tự lao vào săn"],
+  [6,"M6-01","Quái Ngư Răng Kiếm Đen","Đơn lẻ",55,1,"Tốc rượt cao, 80% hung hãn"],
+  [6,"M6-02","Sâu Biển Dung Nham","Đơn lẻ",62,0,"Thân dài dễ cắn sườn/đuôi"],
+  [6,"M6-03","Cá Độc Tử Thần Bầy","Bầy đàn (3–4)",45,1,"Điểm thưởng siêu cao"],
+  [6,"M6-04","Mực Khổng Lồ Áo Giáp","Đơn lẻ",58,1,"Tạo khói nóng che mắt"],
+  [6,"M6-05","Cá Mập Dị Dạng Hắc Ám","Đơn lẻ",60,1,"Gần bằng tiểu Boss"],
+  [7,"M7-01","Quái Thú Vực Thẳm Cổ","Đơn lẻ",65,1,"Trấn giữ cổng vực cuối"],
+  [7,"M7-02","Cổ Ngư Giáp Hắc Thiết","Đơn lẻ",72,0,"DEF cao nhất quái thường"],
+  [7,"M7-03","Rồng Nước Đêm Bầy","Bầy đàn (2–3)",55,1,"3 con ≈ 1 Boss Bậc 6!"],
+  [7,"M7-04","Quỷ Đèn Abyssal","Đơn lẻ",62,1,"Xung đẩy lùi đối đầu"],
+  [7,"M7-05","Thủy Quái Chân Gai Vô Danh","Đơn lẻ",70,1,"Điểm số cao nhất quái thường"],
+];
+const monsterFish = MF_RAW.map(([t,id,name,beh,sb,agg,trait])=>{
+  const sc=TIER_SCALE[t], pack=beh.includes("Bầy"), pm=pack?.62:1.05;
+  return {t,id,name,beh,agg:!!agg,trait,hp:Math.round(165*sc*pm*(sb/40+.35)),atk:Math.round(21*sc*pm*(agg?1.05:.9)),def:Math.round(8*sc*pm),score:Math.round(sb*Math.pow(2.6,t)),gold:Math.round((12+t*8)*Math.pow(2.05,t)*(pack?.65:1))};
+});
+
+// --- Bosses & Chests ---
+const BOSSES = [
+  {t:1,name:"Hải Cẩu Thiết Giáp",zone:"Khu 1 • Rạn San Hô",depth:"180m",resp:"5 phút",x:28,y:8,skill:"Húc đầu tạo sóng 180°",color:"#22c55e"},
+  {t:2,name:"Chình Khổng Lồ Độc Lục",zone:"Khu 2 • Rừng Tảo Bẹ",depth:"520m",resp:"15 phút",x:44,y:21,skill:"Sương độc rộng + lao xoắn",color:"#0ea5e9"},
+  {t:3,name:"Cua Vua Xác Tàu",zone:"Khu 3 • Tàu Đắm",depth:"980m",resp:"30 phút",x:62,y:35,skill:"Càng khóa hướng + mai phản đòn",color:"#14b8a6"},
+  {t:4,name:"Đuối Quỷ Chạng Vạng",zone:"Khu 4 • Hẻm Sứa Sáng",depth:"1,480m",resp:"1 tiếng",x:74,y:49,skill:"Sét hình quạt + lẩn bóng",color:"#a855f7"},
+  {t:5,name:"Khổng Tước Biển Atlantis",zone:"Khu 5 • Đền Pha Lê",depth:"2,050m",resp:"2 tiếng",x:46,y:63,skill:"Triệu hồi đàn cá + khiên kính",color:"#f59e0b"},
+  {t:6,name:"Núi Lửa Ángler Titan",zone:"Khu 6 • Thủy Nhiệt",depth:"2,720m",resp:"4 tiếng",x:26,y:77,skill:"Mồi hút vào + phun dung nham",color:"#ef4444"},
+  {t:7,name:"Cổ Thần Kraken-Leviathan",zone:"Khu 7 • Vực Thẳm",depth:"3,550m",resp:"8 tiếng",x:64,y:92,skill:"3 pha xúc tu, bão xoáy, Hắc Kim",color:"#fbbf24"},
+];
+const HIDDEN = [
+  {id:"H1",name:"Hải Mã Bạch Ngọc",dungeon:"Hang San Hô Bí Mật",depth:"480m",resp:"45 phút",x:16,y:22,rew:"Rương ẩn + 15 Đá B2 + 3 Sao biển hiếm"},
+  {id:"H2",name:"Thuyền Trưởng Xương Cá",dungeon:"Khoang Tàu Ma",depth:"1,050m",resp:"1.5 tiếng",x:84,y:36,rew:"Rương ẩn B3–B4 + 20 Đá B3"},
+  {id:"H3",name:"Tinh Linh Pha Lê Vỡ",dungeon:"Mê Cung Pha Lê",depth:"2,180m",resp:"3 tiếng",x:19,y:64,rew:"Rương ẩn B5–B6 + 18 Đá B5 + Mảnh cá ẩn"},
+  {id:"H4",name:"Hỏa Long Biển Đáy",dungeon:"Lò Hỏa Hải Cổ",depth:"2,860m",resp:"5 tiếng",x:86,y:78,rew:"Rương ẩn B6 + 20 Đá B6 + Danh hiệu"},
+  {id:"H5",name:"Thần Canh Giữ Hư Không",dungeon:"Thánh Điện Vô Cực",depth:"3,900m",resp:"12 tiếng",x:24,y:93,rew:"Rương B7 ×1 + 25 Đá B7 + Hào quang"},
+];
+const CHESTS = [
+  [1,"Rương Gỗ Rạn Đá","30 phút",1800,900,4,"6–12 Đá B1","1 món B1"],
+  [2,"Rương Đồng Tảo Bẹ","1 tiếng",12000,3200,8,"10–18 Đá B2","1 món B2/B1"],
+  [3,"Rương Bích Tàu Đắm","3 tiếng",65000,12000,16,"12–22 Đá B3","1–2 món B3/B4"],
+  [4,"Rương Tử Tinh Hẻm","6 tiếng",320000,48000,28,"15–28 Đá B4","2 món B4/B5"],
+  [5,"Rương Huyết Kim","12 tiếng",1500000,185000,50,"18–32 Đá B5","2 món B5/B6"],
+  [6,"Rương Hắc Diệu","1 ngày",7000000,720000,90,"22–40 Đá B6","2–3 món B6/B7"],
+  [7,"Rương Thần Thoại","3 ngày",32000000,2800000,180,"30–50 Đá B7","3 món B7 Set"],
+];
+
+// --- Equipment Sets (exact parity algorithm) ---
+const SLOTS = [["weapon","Hàm Nanh"],["armor","Vảy Giáp"],["tail","Vây Đuôi"],["head","Mão Sừng"],["eye","Mắt Ngọc"],["relic","Hải Châu"]];
+const SET_ARCH = [
+  {key:"berserker",label:"Cuồng Sát",color:"#ef4444",names:["Răng Cá Hổ","Cuồng Lang Biển","Huyết Kiếm Hải","Bạo Tẩu Tử Tinh","Viêm Long Huyết Kim","Diệt Thế Hắc Diệu","Vô Thượng Hỏa Ngục"],shares:{hp:.14,atk:.36,df:.08,spd:.08,crit:.18,dodge:.02,luck:.02,lifesteal:.06,armor_pen:.06}},
+  {key:"aegis",label:"Hải Thuẫn",color:"#22c55e",names:["Vảy San Hô","Mai Đồng Rạn","Thành Lũy Bích","Giáp Cổ Tử Tinh","Bất Hoại Huyết Kim","Pha Lê Hắc Diệu","Thần Thuẫn Huyền Vũ"],shares:{hp:.36,atk:.12,df:.34,spd:.04,crit:.02,dodge:.06,luck:.02,lifesteal:.04,armor_pen:0}},
+  {key:"phantom",label:"Phong Ảnh",color:"#06b6d4",names:["Lướt Gió","Tia Chớp Lam","Bóng Nước Bích","Ảo Ảnh Tử Tinh","Siêu Thanh Huyết Kim","Vô Ảnh Hắc Diệu","Thần Phong Hải Vương"],shares:{hp:.14,atk:.18,df:.08,spd:.24,crit:.1,dodge:.2,luck:.02,lifesteal:0,armor_pen:.04}},
+  {key:"fortune",label:"Thiên Lộc",color:"#a855f7",names:["Ngọc Bạc Biển","Tài Lộc San Hô","Hải Bảo Bích","Tinh Tú Tử Tinh","Hoàng Kim Phú Quý","Thần Bảo Hắc Diệu","Thiên Lộc Tinh Hải"],shares:{hp:.2,atk:.2,df:.16,spd:.1,crit:.06,dodge:.06,luck:.18,lifesteal:.02,armor_pen:.02}},
+];
+const SLOT_W = {
+  weapon:{hp:.05,atk:.42,df:0,spd:.05,crit:.3,dodge:0,luck:.05,lifesteal:.1,armor_pen:.45},
+  armor:{hp:.38,atk:0,df:.48,spd:0,crit:0,dodge:.15,luck:.05,lifesteal:.1,armor_pen:0},
+  tail:{hp:.15,atk:.08,df:.1,spd:.6,crit:.1,dodge:.45,luck:.05,lifesteal:0,armor_pen:0},
+  head:{hp:.22,atk:.28,df:.24,spd:.05,crit:.15,dodge:.1,luck:.1,lifesteal:0,armor_pen:.15},
+  eye:{hp:.05,atk:.12,df:.06,spd:.15,crit:.35,dodge:.15,luck:.35,lifesteal:.15,armor_pen:.3},
+  relic:{hp:.15,atk:.1,df:.12,spd:.15,crit:.1,dodge:.15,luck:.4,lifesteal:.65,armor_pen:.1},
+};
+const SET_PR = {1:900,2:1850,3:3700,4:7400,5:14800,6:29600,7:59500};
+const KEYS = ["hp","atk","df","spd","crit","dodge","luck","lifesteal","armor_pen"];
+function makeSetTotals(t, sh, target) {
+  const caps={spd:16+t*14,crit:4+t*3,dodge:3+t*2.5,luck:8+t*5,lifesteal:2+t*1.4,armor_pen:3+t*2.2};
+  const s={}; let used=0;
+  for(const k of ["spd","crit","dodge","luck","lifesteal","armor_pen"]){
+    const v=Math.min((target*sh[k])/STAT_COST[k],caps[k]);
+    s[k]=k==="spd"?Math.round(v):+v.toFixed(1); used+=s[k]*STAT_COST[k];
+  }
+  const rem=Math.max(0,target-used), cs=sh.hp+sh.atk+sh.df;
+  for(const k of ["hp","atk","df"]) s[k]=Math.round((rem*(sh[k]/cs))/STAT_COST[k]);
+  s.hp=Math.max(1,s.hp+Math.round((target-calcPR(s))/STAT_COST.hp));
+  let g=0; while(calcPR(s)!==target && g++<20) s.hp += calcPR(s)<target?1:-1;
+  return s;
+}
+function getBonuses(key, t) {
+  if(key==="berserker") return [`2: ATK +${6+t*2}%`,`4: CRIT +${4+t}% & ST CRIT +${12+t*4}%`,`6: Đòn thứ 5 xuyên ${12+t*4}% giáp & hút ${4+t}% HP`];
+  if(key==="aegis") return [`2: HP & DEF +${6+t*2}%`,`4: -${10+t*3}% ST trực diện`,`6: Khiên ${10+t*2}% HP/15s; phản ${10+t*3}% ST`];
+  if(key==="phantom") return [`2: SPD +${5+t*2}% & Né +${3+t}%`,`4: Cắn thân/đuôi +${10+t*3}% DMG & -${12+t*4}% hồi Dash`,`6: Né xong +${4+t}% ATK & SPD (×3 tầng, 3s)`];
+  return [`2: LUCK +${10+t*3}% & Vàng/Điểm +${8+t*3}%`,`4: Rớt đá/rương +${6+t*2}% & +${3+t}% mọi chỉ số`,`6: Sao biển hồi ${4+t}% HP & cộng dồn +${3+Math.floor(t/2)}% ST (tối đa +${16+t*4}%)`];
+}
+
+// --- Stars & Markov (exact from balance_report) ---
+const SAFE = [0,3,6,9,12];
+const STARS = [
+  [1,100,1000,6,1,1000,2],[2,95,2000,12,2.1,3158,4],[3,88,3800,20,3.4,7770,8],
+  [4,78,6500,28,4.7,16104,11],[5,68,10000,37,6.7,34731,14],[6,58,15000,48,10,74082,20],
+  [7,50,24000,60,12,122082,24],[8,44,38000,73,16.8,269537,28],[9,38,58000,88,27.3,662752,35],
+  [10,34,85000,105,30.2,912752,40],[11,30,125000,124,40.4,1912752,45],[12,27,180000,146,71.7,5283122,55],
+  [13,24,280000,170,75.9,6449789,63],[14,20,420000,198,97.5,13216456,72],[15,16,650000,230,217.5,52803956,90],
+];
+
+// ================= TAB SWITCHING =================
+document.querySelectorAll("#tabs .tab-btn").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    document.querySelectorAll("#tabs .tab-btn").forEach(b=>b.classList.remove("active"));
+    btn.classList.add("active");
+    document.querySelectorAll(".tab-pane").forEach(p=>p.classList.add("hidden"));
+    document.getElementById("tab-"+btn.dataset.tab).classList.remove("hidden");
+    if(btn.dataset.tab==="combat") drawBite();
+    if(btn.dataset.tab==="econ") drawExpChart();
+  });
+});
+
+// ================= TAB 1: HOME =================
+const FEATURES = {
+  "Cửa hàng": "Bán gói Vàng, Kim cương, Rương Bậc 1–5 (giới hạn ngày để chống P2W), Vé x2 điểm, và Ngoại hình hồ cá / hiệu ứng bơi.",
+  "Rèn": "3 tab: (1) Cường hóa Sao 1★–15★ gắn vào ô (mốc an toàn 3/6/9/12), (2) Ghép Đá 10→1 & Đúc 50 đá cùng bậc chọn đúng món + set, (3) Tách đồ dư thành đá.",
+  "Trang bị": "6 ô gắn quanh cá: Hàm Nanh, Vảy Giáp, Vây Đuôi, Mão Sừng, Mắt Ngọc, Hải Châu. Tự hiển thị Cộng Hưởng 6 ô cùng cấp sao & so sánh trực quan Set 2/4/6.",
+  "Nhiệm vụ": "4 nhánh: Hằng ngày (săn cá, nhặt sao biển, mở rương), Hằng tuần (hạ Boss, vượt độ sâu), Thành tựu, và Chuỗi hướng dẫn tân thủ.",
+  "Thư": "Nhận thưởng Bảng xếp hạng tuần, Quà Bang hội, Bù lỗi bảo trì, Thông báo sự kiện (tự xóa sau 30 ngày, nút Nhận Tất Cả).",
+  "Cài đặt": "Âm thanh, Đồ họa (Thấp/Trung/Cao cho mobile), Điều khiển PC (Chuột/WASD/Space) & Joystick mobile, Chế độ tiết kiệm pin, Đổi ngôn ngữ, Liên kết tài khoản.",
+  "Bảng xếp hạng": "Top Điểm cao nhất mọi thời đại, Top Điểm tuần theo từng vùng biển, Top Lực chiến cá nhân, Top Bang Hội, Top Bộ Sưu Tập Sao Biển.",
+  "Kênh chat": "4 kênh: Thế Giới, Bang Hội, Hệ Thống (khoe rương B6–B7 / cường hóa 12★–15★!), và Tin nhắn riêng. Có lọc từ xấu & chống spam.",
+  "Bang Hội": "Tối đa 40 thành viên. Có Boss Bang Hội hằng tuần, Cống hiến vàng lấy Xu Bang mua Đá Hải Tinh, Buff +5% vàng/EXP cho thành viên.",
+  "Danh Hiệu": "Hơn 30 danh hiệu mở từ Boss Ẩn, Leo Top, Sưu tập đủ 90 cá, Đạt 15★... mỗi danh hiệu cộng 1–5% chỉ số nhỏ & khung tên đẹp.",
+  "Bộ Sưu Tập": "Theo dõi 50 cá sở hữu, 40 cá quái đã gặp, 7 Boss rương, 5 Boss ẩn, 28 Set trang bị & 120 Sao Biển — đủ mốc nhận Kim cương & Danh hiệu.",
+  "Sự kiện": "Vòng quay Hải Tinh, Săn Boss x2 Rương cuối tuần, Đua Top độ sâu mùa (Season 30 ngày), Sự kiện lễ hội.",
+  "Cá": "Quản lý toàn bộ 50 loài cá người chơi (B0–B7), lọc theo nhánh, xem nội tại, mở khóa bằng Vàng/Kim cương/Sự kiện, bấm Trang bị ra bơi ở hồ chính.",
+};
+document.querySelectorAll(".feat-btn").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    const k=btn.dataset.feature;
+    document.getElementById("feature-detail").innerHTML = `<div class="font-bold text-[var(--primary)] mb-1">📌 ${k}</div><div>${FEATURES[k]}</div>`;
+  });
+});
+
+let homeFishIdx = 25;
+function renderHomeFish(){
+  const f = playerFish[homeFishIdx];
+  document.getElementById("home-fish-tier").textContent = `Bậc ${f.t} • ${f.arch}`;
+  document.getElementById("home-fish-tier").style.color = TIER_COLOR[f.t];
+  document.getElementById("home-fish-pr").textContent = fmt(f.pr);
+  document.getElementById("home-fish-name").textContent = f.name;
+  document.getElementById("home-fish-passive").textContent = f.passive;
+  document.getElementById("home-fish-icon").textContent = f.t>=6?"🐲":f.t>=4?"🦈":f.t>=2?"🐡":"🐠";
+}
+document.getElementById("btn-switch-home-fish").addEventListener("click",()=>{ homeFishIdx=(homeFishIdx+7)%playerFish.length; renderHomeFish(); });
+document.getElementById("btn-go-battle").addEventListener("click",()=>{ document.querySelector('[data-tab="combat"]').click(); });
+renderHomeFish();
+
+const demoSlots = [
+  {slot:1,tier:1,status:"Sẵn sàng!",sec:0},
+  {slot:2,tier:3,status:"Đang mở...",sec:5142},
+  {slot:3,tier:5,status:"Đang chờ (12 tiếng)",sec:43200},
+  {slot:4,tier:7,status:"Đang chờ (3 ngày)",sec:259200},
+];
+function fmtTime(sec){
+  const d=Math.floor(sec/86400), h=Math.floor((sec%86400)/3600), m=Math.floor((sec%3600)/60), s=sec%60;
+  return d>0?`${d}n ${h}g ${m}p`:h>0?`${h}g ${m}p ${s}s`:`${m}p ${s}s`;
+}
+function renderChestSlots(){
+  document.getElementById("chest-slots-demo").innerHTML = demoSlots.map((c,i)=>`
+    <div class="p-2.5 rounded-lg border border-[var(--border)] bg-[var(--card)] flex items-center justify-between gap-2 text-xs">
+      <div class="min-w-0">
+        <div class="font-bold" style="color:${TIER_COLOR[c.tier]}">Slot ${c.slot} • Rương Bậc ${c.tier}</div>
+        <div class="text-[var(--muted-foreground)] mono">${c.sec===0?"Đã mở xong — nhấn nhận!":(i===1?`Còn ${fmtTime(c.sec)}`:c.status)}</div>
+      </div>
+      <button onclick="openDemoChest(${i})" class="px-2.5 py-1 rounded-md font-semibold shrink-0 ${c.sec===0?'bg-amber-500 text-slate-950':'border border-[var(--border)] bg-[var(--content)]'}">${c.sec===0?"NHẬN":i===1?"⏩ KC":"MỞ"}</button>
+    </div>`).join("");
+}
+window.openDemoChest = i => {
+  const c=demoSlots[i];
+  if(c.sec===0){ c.tier=(c.tier%7)+1; c.sec=[1800,3600,10800,21600,43200,86400,259200][c.tier-1]; c.status=`Đang chờ (${CHESTS[c.tier-1][2]})`; }
+  else { c.sec=0; c.status="Sẵn sàng!"; }
+  renderChestSlots();
+};
+setInterval(()=>{ if(demoSlots[1].sec>0){ demoSlots[1].sec--; renderChestSlots(); } },1000);
+renderChestSlots();
+
+// ================= TAB 2: MAP =================
+const mapEl = document.getElementById("ocean-map");
+BOSSES.forEach(b=>{
+  const el = document.createElement("button");
+  el.className = "pin w-8 h-8 rounded-full font-extrabold text-xs text-slate-950 border-2 border-white shadow-lg flex items-center justify-center";
+  el.style.cssText += `left:${b.x}%;top:${b.y}%;background:${b.color};`;
+  el.textContent = b.t;
+  el.title = `Boss Bậc ${b.t}: ${b.name}`;
+  el.onclick = () => {
+    document.getElementById("map-inspector").innerHTML = `
+      <div class="flex items-center justify-between"><span class="px-2 py-0.5 rounded-full text-xs font-bold text-slate-950" style="background:${b.color}">BOSS RƯƠNG BẬC ${b.t}</span><span class="mono text-xs text-[var(--muted-foreground)]">${b.depth}</span></div>
+      <h3 class="font-bold text-base">${b.name}</h3>
+      <div class="text-xs text-[var(--muted-foreground)]">${b.zone}</div>
+      <div class="space-y-1 text-xs pt-1 border-t border-[var(--border)]">
+        <div>⏱️ <b>Hồi sinh:</b> ${b.resp}</div>
+        <div>⚔️ <b>Kỹ năng Boss:</b> ${b.skill}</div>
+        <div>🎁 <b>Thưởng hạ gục:</b> 100% mở khóa Rương Bậc ${b.t} + Đá B${b.t}</div>
+      </div>`;
+  };
+  mapEl.appendChild(el);
+});
+HIDDEN.forEach(h=>{
+  const el = document.createElement("button");
+  el.className = "pin px-1.5 h-6 rounded-md font-bold text-[11px] text-white border border-white/80 bg-fuchsia-600 shadow-lg";
+  el.style.cssText += `left:${h.x}%;top:${h.y}%;`;
+  el.textContent = h.id;
+  el.onclick = () => {
+    document.getElementById("map-inspector").innerHTML = `
+      <div class="flex items-center justify-between"><span class="px-2 py-0.5 rounded-full text-xs font-bold bg-fuchsia-600 text-white">HẦM NGỤC & BOSS ẨN</span><span class="mono text-xs text-[var(--muted-foreground)]">${h.depth}</span></div>
+      <h3 class="font-bold text-base">${h.name}</h3>
+      <div class="text-xs text-[var(--muted-foreground)]">${h.dungeon}</div>
+      <div class="space-y-1 text-xs pt-1 border-t border-[var(--border)]">
+        <div>⏱️ <b>Hồi sinh:</b> ${h.resp}</div>
+        <div>🎁 <b>Phần thưởng:</b> ${h.rew}</div>
+      </div>`;
+  };
+  mapEl.appendChild(el);
+});
+document.getElementById("boss-respawn-list").innerHTML = BOSSES.map(b=>`
+  <div class="flex items-center justify-between py-1 border-b border-[var(--border)] last:border-0">
+    <span><b style="color:${b.color}">B${b.t}</b> ${b.name}</span>
+    <span class="mono font-semibold">${b.resp}</span>
+  </div>`).join("");
+
+// ================= TAB 3: COMBAT HITBOX SIM =================
+const biteAngle = document.getElementById("bite-angle");
+function drawBite(){
+  const canvas = document.getElementById("bite-canvas");
+  const ctx = canvas.getContext("2d");
+  const isLight = document.documentElement.classList.contains("light");
+  const fg = isLight ? "#0f172a" : "#e2e8f0";
+  const muted = isLight ? "#64748b" : "#94a3b8";
+  const ang = Number(biteAngle.value);
+  document.getElementById("bite-angle-label").textContent = `${ang}°`;
+  const isHeadOn = ang <= 55;
+  ctx.clearRect(0,0,600,280);
+  // Enemy fish centered facing LEFT
+  const ex=340, ey=140;
+  ctx.save();
+  ctx.translate(ex,ey);
+  // Draw cone danger zone on enemy head (left side)
+  ctx.beginPath(); ctx.moveTo(-60,0); ctx.arc(-60,0,85,Math.PI-0.96,Math.PI+0.96); ctx.closePath();
+  ctx.fillStyle = "rgba(239,68,68,0.18)"; ctx.fill();
+  ctx.strokeStyle = "rgba(239,68,68,0.5)"; ctx.setLineDash([4,4]); ctx.stroke(); ctx.setLineDash([]);
+  // Enemy body
+  ctx.fillStyle="#ef4444";
+  ctx.beginPath(); ctx.ellipse(0,0,65,28,0,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(60,0); ctx.lineTo(95,-26); ctx.lineTo(84,0); ctx.lineTo(95,26); ctx.closePath(); ctx.fill();
+  ctx.fillStyle="#fff"; ctx.beginPath(); ctx.arc(-38,-8,6,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle="#111"; ctx.beginPath(); ctx.arc(-40,-8,3,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle=fg; ctx.font="bold 12px sans-serif"; ctx.textAlign="center"; ctx.fillText("QUÁI BIỂN (đầu ←)",0,52);
+  ctx.restore();
+
+  // Player fish placed at polar angle around enemy
+  const rad = Math.PI - (ang * Math.PI / 180);
+  const px = ex + Math.cos(rad)*155, py = ey - Math.sin(rad)*82;
+  const aim = Math.atan2(ey-py, ex-px);
+  ctx.save();
+  ctx.translate(px,py); ctx.rotate(aim);
+  ctx.fillStyle="#06b6d4";
+  ctx.beginPath(); ctx.ellipse(0,0,46,20,0,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(-42,0); ctx.lineTo(-68,-18); ctx.lineTo(-60,0); ctx.lineTo(-68,18); ctx.closePath(); ctx.fill();
+  ctx.fillStyle="#fff"; ctx.beginPath(); ctx.arc(26,-5,5,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle="#000"; ctx.beginPath(); ctx.arc(28,-5,2.5,0,Math.PI*2); ctx.fill();
+  ctx.restore();
+  // Label
+  ctx.fillStyle=muted; ctx.font="12px sans-serif"; ctx.textAlign="left";
+  ctx.fillText(isHeadOn?"⚠️ Vùng đầu-đối-đầu (≤55°): cả 2 cùng mất máu":"✅ Vùng sườn/đuôi (>55°): chỉ địch mất máu, bạn an toàn",16,262);
+  // Impact line
+  ctx.beginPath(); ctx.moveTo(px,py); ctx.lineTo(ex,ey);
+  ctx.strokeStyle = isHeadOn?"#ef4444":"#22c55e"; ctx.lineWidth=2; ctx.setLineDash([6,4]); ctx.stroke(); ctx.setLineDash([]);
+  // Update badges
+  const badge=document.getElementById("bite-result-badge");
+  if(isHeadOn){
+    badge.className="px-2.5 py-1 rounded-full text-xs font-bold bg-rose-500/20 text-rose-500";
+    badge.textContent="ĐỐI ĐẦU — CẢ 2 CÙNG MẤT MÁU";
+    document.getElementById("sim-pdmg").textContent="-1,921 HP";
+    document.getElementById("sim-mdmg").textContent="-171 HP (trúng đòn)";
+  } else {
+    badge.className="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-500";
+    badge.textContent="CẮN THÂN/ĐUÔI — CHỈ ĐỊCH MẤT MÁU";
+    document.getElementById("sim-pdmg").textContent="-2,305 HP (+20% flank)";
+    document.getElementById("sim-mdmg").textContent="0 HP (an toàn 100%)";
+  }
+}
+biteAngle.addEventListener("input",drawBite);
+window.addEventListener("themechange",drawBite);
+
+function updateAutoSafety(){
+  let risk=70;
+  document.querySelectorAll(".auto-opt").forEach(cb=>{ if(cb.checked) risk += Number(cb.dataset.risk); });
+  const hp=Number(document.getElementById("auto-hp").value);
+  document.getElementById("auto-hp-val").textContent=hp+"%";
+  risk -= hp*0.4;
+  const el=document.getElementById("auto-safety-text");
+  if(risk<=15){ el.textContent="Rất an toàn (ít chết)"; el.className="text-emerald-500"; }
+  else if(risk<=35){ el.textContent="Cân bằng farm / rủi ro"; el.className="text-amber-500"; }
+  else { el.textContent="Rủi ro cao (dễ tử trận)"; el.className="text-rose-500"; }
+}
+document.querySelectorAll(".auto-opt, #auto-hp").forEach(el=>el.addEventListener("input",updateAutoSafety));
+updateAutoSafety();
+
+// ================= TAB 4: 90 FISH TABLE =================
+let fKind="player";
+function renderFish(){
+  const tier=document.getElementById("fish-tier-filter").value;
+  const q=document.getElementById("fish-search").value.trim().toLowerCase();
+  const list=(fKind==="player"?playerFish:monsterFish).filter(f=>{
+    if(tier!=="all" && String(f.t)!==tier) return false;
+    if(q && !(f.name.toLowerCase().includes(q)||(f.passive||f.trait||"").toLowerCase().includes(q))) return false;
+    return true;
+  });
+  document.getElementById("fish-count").textContent=`${list.length} kết quả`;
+  const thead=document.getElementById("fish-thead"), tbody=document.getElementById("fish-tbody");
+  if(fKind==="player"){
+    thead.innerHTML=`<tr><th class="p-2">Mã</th><th class="p-2">Bậc</th><th class="p-2">Tên Cá</th><th class="p-2">Nhánh</th><th class="p-2">HP</th><th class="p-2">ATK</th><th class="p-2">DEF</th><th class="p-2">SPD</th><th class="p-2">PR</th><th class="p-2">Nội Tại Riêng</th></tr>`;
+    tbody.innerHTML=list.map(f=>`<tr class="hover:bg-[var(--content)]"><td class="p-2 mono text-[var(--muted-foreground)]">${f.id}</td><td class="p-2 font-bold" style="color:${TIER_COLOR[f.t]}">B${f.t}</td><td class="p-2 font-semibold">${f.name}</td><td class="p-2">${f.arch}</td><td class="p-2 mono">${fmt(f.hp)}</td><td class="p-2 mono">${fmt(f.atk)}</td><td class="p-2 mono">${fmt(f.def)}</td><td class="p-2 mono">${f.spd}</td><td class="p-2 mono font-bold">${fmt(f.pr)}</td><td class="p-2 wrap text-[var(--muted-foreground)]">${f.passive}</td></tr>`).join("");
+  } else {
+    thead.innerHTML=`<tr><th class="p-2">Mã</th><th class="p-2">Bậc</th><th class="p-2">Tên Quái</th><th class="p-2">Tập tính</th><th class="p-2">Tự đánh</th><th class="p-2">HP</th><th class="p-2">ATK</th><th class="p-2">DEF</th><th class="p-2">Điểm</th><th class="p-2">Vàng</th><th class="p-2">Đặc tính</th></tr>`;
+    tbody.innerHTML=list.map(m=>`<tr class="hover:bg-[var(--content)]"><td class="p-2 mono text-[var(--muted-foreground)]">${m.id}</td><td class="p-2 font-bold" style="color:${TIER_COLOR[m.t]}">B${m.t}</td><td class="p-2 font-semibold">${m.name}</td><td class="p-2">${m.beh}</td><td class="p-2">${m.agg?'<span class="text-rose-500 font-semibold">Có</span>':'Không'}</td><td class="p-2 mono">${fmt(m.hp)}</td><td class="p-2 mono">${fmt(m.atk)}</td><td class="p-2 mono">${fmt(m.def)}</td><td class="p-2 mono font-bold">${fmt(m.score)}</td><td class="p-2 mono">${fmt(m.gold)}</td><td class="p-2 wrap text-[var(--muted-foreground)]">${m.trait}</td></tr>`).join("");
+  }
+}
+document.querySelectorAll(".fkind-btn").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll(".fkind-btn").forEach(x=>x.classList.remove("active"));
+  b.classList.add("active"); fKind=b.dataset.fkind; renderFish();
+}));
+document.getElementById("fish-tier-filter").addEventListener("change",renderFish);
+document.getElementById("fish-search").addEventListener("input",renderFish);
+renderFish();
+
+// ================= TAB 5: 28 SETS & 168 PIECES =================
+let gTier=1, gSetIdx=0;
+function renderGearTierBtns(){
+  document.getElementById("gear-tier-btns").innerHTML=[1,2,3,4,5,6,7].map(t=>`<button onclick="selectGearTier(${t})" class="px-2.5 py-1 rounded-md border text-xs font-bold ${gTier===t?'border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]':'border-[var(--border)] bg-[var(--content)]'}">B${t}</button>`).join("");
+}
+window.selectGearTier=t=>{ gTier=t; renderGearTierBtns(); renderGearSets(); };
+window.selectGearSet=i=>{ gSetIdx=i; renderGearSets(); };
+function renderGearSets(){
+  const star=Number(document.getElementById("gear-star-slider").value);
+  document.getElementById("gear-star-val").textContent=star+"★";
+  const slotMult = star===0?1:(1+STARS[star-1][3]/100);
+  const resPct = star===0?0:STARS[star-1][6];
+  document.getElementById("gear-resonance-bar").innerHTML = star===0
+    ? `Mức 0★ (gốc) — Lực chiến tổng 4 set cùng Bậc <b>${gTier}</b> đều bằng chính xác <b class="mono">${fmt(SET_PR[gTier])} PR</b> (chênh lệch = 0).`
+    : `✨ Cộng hưởng 6 ô <b>${star}★</b>: Chỉ số từng ô <b>×${slotMult.toFixed(2)}</b> (+${STARS[star-1][3]}%) • Bonus tổng sức mạnh toàn bộ cá: <b class="text-amber-500">+${resPct}%</b>!`;
+
+  const sets=SET_ARCH.map((a,i)=>{
+    const totals=makeSetTotals(gTier,a.shares,SET_PR[gTier]);
+    return {a,i,name:`Bộ ${a.names[gTier-1]}`,totals,pr:calcPR(totals),bonuses:getBonuses(a.key,gTier)};
+  });
+  document.getElementById("gear-sets-grid").innerHTML=sets.map(s=>`
+    <div onclick="selectGearSet(${s.i})" class="cursor-pointer bg-[var(--card)] border-2 ${gSetIdx===s.i?'border-[var(--primary)]':'border-[var(--border)]'} rounded-xl p-3.5 space-y-2 transition">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <span class="text-xs font-bold px-2 py-0.5 rounded-full text-white" style="background:${s.a.color}">${s.a.label}</span>
+          <span class="font-bold text-sm ml-1.5">${s.name}</span>
+        </div>
+        <span class="mono text-xs font-extrabold">${fmt(Math.round(s.pr*slotMult))} PR</span>
+      </div>
+      <div class="grid grid-cols-3 sm:grid-cols-5 gap-1.5 text-[11px] mono">
+        <div>HP: <b>${fmt(Math.round(s.totals.hp*slotMult))}</b></div>
+        <div>ATK: <b>${fmt(Math.round(s.totals.atk*slotMult))}</b></div>
+        <div>DEF: <b>${fmt(Math.round(s.totals.df*slotMult))}</b></div>
+        <div>SPD: <b>${Math.round(s.totals.spd*slotMult)}</b></div>
+        <div>CRIT: <b>${(s.totals.crit*slotMult).toFixed(1)}%</b></div>
+        <div>Né: <b>${(s.totals.dodge*slotMult).toFixed(1)}%</b></div>
+        <div>May: <b>${(s.totals.luck*slotMult).toFixed(1)}%</b></div>
+        <div>Hút: <b>${(s.totals.lifesteal*slotMult).toFixed(1)}%</b></div>
+        <div>Xuyên: <b>${(s.totals.armor_pen*slotMult).toFixed(1)}%</b></div>
+      </div>
+      <div class="text-[11px] text-[var(--muted-foreground)] pt-1.5 border-t border-[var(--border)] space-y-0.5">
+        ${s.bonuses.map(b=>`<div>• ${b}</div>`).join("")}
+      </div>
+    </div>`).join("");
+
+  // 6 pieces breakdown
+  const sel=sets[gSetIdx];
+  document.getElementById("gear-pieces-title").textContent=`Chi tiết 6 món của ${sel.name} (Bậc ${gTier} • ${star}★)`;
+  const run=Object.fromEntries(KEYS.map(k=>[k,0]));
+  document.getElementById("gear-pieces-tbody").innerHTML=SLOTS.map(([sk,sl],idx)=>{
+    const w=SLOT_W[sk], ps={}, isLast=idx===5;
+    for(const k of KEYS){
+      const fl=["crit","dodge","luck","lifesteal","armor_pen"].includes(k);
+      if(isLast) ps[k]=fl?+Math.max(0,sel.totals[k]-run[k]).toFixed(1):Math.max(0,sel.totals[k]-run[k]);
+      else { ps[k]=fl?+(sel.totals[k]*w[k]).toFixed(1):Math.round(sel.totals[k]*w[k]); run[k]+=ps[k]; }
+    }
+    const sc=k=>["crit","dodge","luck","lifesteal","armor_pen"].includes(k)?(ps[k]*slotMult).toFixed(1)+"%":fmt(Math.round(ps[k]*slotMult));
+    return `<tr><td class="p-2 font-semibold">${sl}</td><td class="p-2">${sl} ${sel.a.names[gTier-1]}</td>
+      <td class="p-2 mono">${sc("hp")}</td><td class="p-2 mono">${sc("atk")}</td><td class="p-2 mono">${sc("df")}</td>
+      <td class="p-2 mono">${sc("spd")}</td><td class="p-2 mono">${sc("crit")}</td><td class="p-2 mono">${sc("dodge")}</td>
+      <td class="p-2 mono">${sc("luck")}</td><td class="p-2 mono">${sc("lifesteal")}</td><td class="p-2 mono">${sc("armor_pen")}</td>
+      <td class="p-2 mono font-bold">${fmt(Math.round(calcPR(ps)*slotMult))}</td></tr>`;
+  }).join("");
+}
+document.getElementById("gear-star-slider").addEventListener("input",renderGearSets);
+renderGearTierBtns(); renderGearSets();
+
+// ================= TAB 6: FORGE & 15-STAR SIM =================
+let simStar=0, simTries=0, simSpent=0;
+function safeFloor(s){ return Math.max(...SAFE.filter(f=>f<=s)); }
+function renderSim(){
+  document.getElementById("sim-star-display").textContent=`${simStar}★`;
+  document.getElementById("sim-star-dots").innerHTML=Array.from({length:15},(_,i)=>{
+    const k=i+1, safe=SAFE.includes(k);
+    return `<span class="w-5 h-5 rounded-full text-[10px] font-bold flex items-center justify-center border ${k<=simStar?'bg-amber-400 text-slate-950 border-amber-300':'bg-[var(--card)] border-[var(--border)] text-[var(--muted-foreground)]'} ${safe?'ring-2 ring-emerald-400':''}">${safe?'🔒':k}</span>`;
+  }).join("");
+  const ni=document.getElementById("sim-next-info");
+  if(simStar===15) ni.textContent="ĐÃ ĐẠT TỐI ĐÃ 15★ (+230% chỉ số ô)!";
+  else {
+    const r=STARS[simStar];
+    ni.textContent=`Lên ${r[0]}★: Tỉ lệ ${r[1]}% • Phí ${fmt(r[2])} Vàng • Xịt: ${SAFE.includes(simStar)||r[1]===100?`Giữ nguyên ${simStar}★`:`Rớt về ${simStar-1}★`}`;
+  }
+  document.getElementById("sim-tries").textContent=simTries;
+  document.getElementById("sim-spent").textContent=fmt(simSpent);
+  document.getElementById("sim-ev").textContent=simStar===0?"0":fmt(STARS[simStar-1][5]);
+}
+function doUpgrade(times){
+  for(let i=0;i<times;i++){
+    if(simStar>=15) break;
+    const r=STARS[simStar];
+    simTries++; simSpent+=r[2];
+    if(Math.random()*100<r[1]){
+      simStar++;
+      document.getElementById("sim-log").innerHTML=`<span class="text-emerald-500">✅ THÀNH CÔNG! Lên ${simStar}★${SAFE.includes(simStar)?" (MỐC AN TOÀN 🔒)":""}</span>`;
+    } else {
+      const fl=safeFloor(simStar), next=Math.max(fl,simStar-1);
+      document.getElementById("sim-log").innerHTML=next===simStar
+        ?`<span class="text-amber-500">🛡️ THẤT BẠI nhưng mốc an toàn giữ nguyên ${simStar}★!</span>`
+        :`<span class="text-rose-500">❌ THẤT BẠI — rớt về ${next}★</span>`;
+      simStar=next;
+    }
+  }
+  renderSim();
+}
+document.getElementById("sim-upgrade-1").onclick=()=>doUpgrade(1);
+document.getElementById("sim-upgrade-10").onclick=()=>doUpgrade(10);
+document.getElementById("sim-reset").onclick=()=>{ simStar=0; simTries=0; simSpent=0; document.getElementById("sim-log").textContent="Đã đặt lại 0★."; renderSim(); };
+renderSim();
+
+document.getElementById("star-table-body").innerHTML=STARS.map(r=>`
+  <tr class="${SAFE.includes(r[0])?'bg-emerald-500/10':''}">
+    <td class="p-2 font-bold mono">${r[0]}★ ${SAFE.includes(r[0])?'🔒':''}</td>
+    <td class="p-2 mono">${r[1]}%</td>
+    <td class="p-2">${SAFE.includes(r[0]-1)||r[1]===100?`Giữ ${r[0]-1}★`:`Rớt ${r[0]-2}★`}</td>
+    <td class="p-2 mono">${fmt(r[2])}</td>
+    <td class="p-2 mono">${r[4]}</td>
+    <td class="p-2 mono font-semibold">${fmt(r[5])}</td>
+    <td class="p-2 mono">${fmt(r[5]*6)}</td>
+    <td class="p-2 mono text-emerald-500">+${r[3]}%</td>
+    <td class="p-2 mono text-amber-500">+${r[6]}%</td>
+  </tr>`).join("");
+
+function calcStones(){
+  const t=Number(document.getElementById("stone-tier").value);
+  const have=Math.max(0,Number(document.getElementById("stone-have").value)||0);
+  const low=Math.max(0,Number(document.getElementById("stone-low").value)||0);
+  const salv=Math.max(0,Number(document.getElementById("stone-salvage").value)||0);
+  const perSalv=[0,5,6,7,8,9,9,10][t];
+  const fromLow=t===1?0:Math.floor(low/10);
+  const total=have+fromLow+salv*perSalv;
+  const craftable=Math.floor(total/50), rem=total%50;
+  document.getElementById("stone-result").innerHTML=`
+    <div>• Từ đá bậc thấp ghép lên (10→1): <b class="mono">+${fromLow} Đá B${t}</b></div>
+    <div>• Từ tách ${salv} món B${t} (${perSalv} đá/món): <b class="mono">+${salv*perSalv} Đá B${t}</b></div>
+    <div class="pt-1 border-t border-[var(--border)]">Tổng đá B${t}: <b class="mono text-sm">${total} viên</b> → Đúc được <b class="text-emerald-500 text-sm">${craftable} món B${t}</b> (tự chọn Set + Ô), dư <b class="mono">${rem} đá</b>.</div>`;
+}
+["stone-tier","stone-have","stone-low","stone-salvage"].forEach(id=>document.getElementById(id).addEventListener("input",calcStones));
+calcStones();
+document.getElementById("stone-table-body").innerHTML=[1,2,3,4,5,6,7].map(t=>`<tr><td class="p-1.5 font-bold" style="color:${TIER_COLOR[t]}">Đá B${t}</td><td class="p-1.5 mono">${[0,5,6,7,8,9,9,10][t]} viên/món</td><td class="p-1.5 mono">50 Đá B${t}</td><td class="p-1.5 mono">${fmt(Math.pow(10,t-1))}</td></tr>`).join("");
+
+// ================= TAB 7: EXP & CHESTS =================
+const EXP=[]; let cExp=0;
+for(let lv=1;lv<=100;lv++){
+  const req=lv===100?0:Math.round((120+65*lv+18*lv*lv+0.55*Math.pow(lv,3.15))/10)*10;
+  EXP.push({lv,req,cum:cExp,hp:+((lv-1)*2.2).toFixed(1),atk:+((lv-1)*1.8).toFixed(1),df:+((lv-1)*1.5).toFixed(1)});
+  cExp+=req;
+}
+function drawExpChart(){
+  const svg=document.getElementById("exp-chart"), maxR=EXP[98].req;
+  const pts=EXP.slice(0,99).map((e,i)=>`${(30+i*4.8).toFixed(1)},${(172-(e.req/maxR)*145).toFixed(1)}`).join(" ");
+  const isLight=document.documentElement.classList.contains("light"), tc=isLight?"#475569":"#94a3b8";
+  svg.innerHTML=`
+    <line x1="30" y1="27" x2="30" y2="172" stroke="${tc}" stroke-opacity="0.35"/>
+    <line x1="30" y1="172" x2="505" y2="172" stroke="${tc}" stroke-opacity="0.35"/>
+    <polyline fill="none" stroke="var(--primary)" stroke-width="2.5" points="${pts}"/>
+    <text x="32" y="20" fill="${tc}" font-size="11">EXP cần lên cấp (${fmt(maxR)} tại Lv.99)</text>
+    <text x="30" y="190" fill="${tc}" font-size="11">Lv.1</text>
+    <text x="255" y="190" fill="${tc}" font-size="11">Lv.50</text>
+    <text x="480" y="190" fill="${tc}" font-size="11">Lv.99</text>`;
+}
+function updateExpSlider(){
+  const lv=Number(document.getElementById("exp-lv-slider").value), e=EXP[lv-1];
+  document.getElementById("exp-lv-label").textContent=`Lv.${lv}`;
+  document.getElementById("exp-lv-stats").textContent=`HP +${e.hp}% | ATK +${e.atk}% | DEF +${e.df}%`;
+  document.getElementById("exp-lv-detail").innerHTML=`EXP lên Lv.${Math.min(100,lv+1)}: <b class="mono">${fmt(e.req)}</b> • Tổng EXP cộng dồn tới Lv.${lv}: <b class="mono">${fmt(e.cum)}</b>`;
+}
+document.getElementById("exp-lv-slider").addEventListener("input",updateExpSlider);
+updateExpSlider();
+document.getElementById("chest-table-body").innerHTML=CHESTS.map(c=>`<tr><td class="p-1.5 font-bold" style="color:${TIER_COLOR[c[0]]}">B${c[0]}</td><td class="p-1.5 mono">${c[2]}</td><td class="p-1.5 mono">${fmt(c[3])}</td><td class="p-1.5 mono">${fmt(c[4])}</td><td class="p-1.5 mono">${c[5]}</td><td class="p-1.5">${c[6]}</td><td class="p-1.5">${c[7]}</td></tr>`).join("");
+window.addEventListener("themechange",drawExpChart);
+</script>
+</body>
+</html>

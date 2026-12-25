@@ -1,0 +1,275 @@
+=== BATCH IMAGE PROMPTS: 90 UNIQUE OCEAN FISH ASSETS ===
+Art style baseline: Clean 2D stylized chibi cartoon, bold dark-navy outlines, crisp cel-shading, transparent PNG.
+Tip: Use Image 1 (Player concept sheet) as style reference for all P_T* entries, and Image 2 (Monster concept sheet) for all M_T* entries.
+
+--- PLAYER FISH (50) [Facing RIGHT] ---
+[P_T0_01] (Cá Bảy Màu Xanh / Azure Starter Guppy) -> assets/fish/player/t0/p_t0_01_blue_guppy.png (128x128px)
+PROMPT: 2D stylized chibi cartoon game sprite, clean approachable vector-like shading, bold dark-navy outlines, crisp cel-shading, not overly pink or glittery, single fish facing right in side-view profile, centered with generous padding, isolated on a transparent background. Do not render any text. Subject: tiny cheerful sky-blue guppy with translucent fan tail and bright round eyes, color palette accents #4BA3E3 / #9CE0FF.
+
+[P_T1_01] (Cá Ngựa Đốm / Spotted Reef Seahorse) -> assets/fish/player/t1/p_t1_01_spotted_seahorse.png (128x128px)
+PROMPT: 2D stylized chibi cartoon game sprite, clean approachable vector-like shading, bold dark-navy outlines, crisp cel-shading, not overly pink or glittery, single fish facing right in side-view profile, centered with generous padding, isolated on a transparent background. Do not render any text. Subject: cute petite golden-brown spotted seahorse with curled tail and small dorsal crest, color palette accents #E6B84C / #5E4326.
+
+[P_T1_02] (Cá Sọc Ngựa Vằn / Swift Zebra Danio) -> assets/fish/player/t1/p_t1_02_zebra_danio.png (128x128px)
+PROMPT: 2D stylized chibi cartoon game sprite, clean approachable vector-like shading, bold dark-navy outlines, crisp cel-shading, not overly pink or glittery, single fish facing right in side-view profile, centered with generous padding, isolated on a transparent background. Do not render any text. Subject: sleek streamlined striped silver-and-navy danio fish with twin narrow fins, color palette accents #C7D8E8 / #2C4663.
+
+[P_T1_03] (Cá Bống Ngọc / Jade Pebble Goby) -> assets/fish/player/t1/p_t1_03_jade_goblet_goby.png (128x128px)
+PROMPT: 2D stylized chibi cartoon game sprite, clean approachable vector-like shading, bold dark-navy outlines, crisp cel-shading, not overly pink or glittery, single fish facing right in side-view profile, centered with generous padding, isolated on a transparent background. Do not render any text. Subject: compact jade-green pebble goby with wide pectoral fins and expressive calm eyes, color palette accents #47B89A / #C6F0DF.
+
+[P_T1_04] (Cá Mòi Bạc / Silver Flash Sardine) -> assets/fish/player/t1/p_t1_04_silver_sardine.png (128x128px)
+PROMPT: 2D stylized chibi cartoon game sprite, clean approachable vector-like shading, bold dark-navy outlines, crisp cel-shading, not overly pink or glittery, single fish facing right in side-view profile, centered with generous padding, isolated on a transparent background. Do not render any text. Subject: agile metallic silver-blue sardine with sharp forked tail and crisp shimmer scales, color palette accents #99B8D4 / #E6F2FA.
+
+[P_T1_05] (Cá Hề Cam / Coral Clownfish) -> assets/fish/player/t1/p_t1_05_clown_anemone.png (128x128px)
+PROMPT: 2D stylized chibi cartoon game sprite, clean approachable vector-like shading, bold dark-navy outlines, crisp cel-shading, not overly pink or glittery, single fish facing right in side-view profile, centered with generous padding, isolated on a transparent background. Do not render any text. Subject: plump bright orange clownfish with crisp white stripes and dark-navy rounded fin rims, color palette accents #F27127 / #FFF3E0.
+
+[P_T1_06] (Cá Bướm Vàng / Sunlit Butterflyfish) -> assets/fish/player/t1/p_t1_06_amber_butterfly.png (128x128px)
+PROMPT: 2D stylized chibi cartoon game sprite, clean approachable vector-like shading, bold dark-navy outlines, crisp cel-shading, not overly pink or glittery, single fish facing right in side-view profile, centered with generous padding, isolated on a transparent background. Do not render any text. Subject: disc-shaped sunny yellow butterflyfish with clean navy vertical eye band and trim fins, color palette accents #F2C94C / #2F3E4E.
+
+[P_T1_07] (Cá Rô San Hô / Crimson Reef Perch) -> assets/fish/player/t1/p_t1_07_coral_perch.png (128x128px)
+PROMPT: 2D stylized chibi cartoon game sprite, clean approachable vector-like shading, bold dark-navy outlines, crisp cel-shading, not overly pink or glittery, single fish facing right in side-view profile, centered with generous padding, isolated on a transparent background. Do not render any text. Subject: sturdy coral-red reef perch with neat fan spines and golden amber highlights, color palette accents #D9665B / #F2D2B6.
+
+[P_T2_01] (Cá Chuồn Xanh / Gliding Wingfish) -> assets/fish/player/t2/p_t2_01_flying_bluefish.png (160x160px)
+PROMPT: 2D stylized chibi cartoon game sprite, clean approachable vector-like shading, bold dark-navy outlines, crisp cel-shading, not overly pink or glittery, single fish facing right in side-view profile, centered with generous padding, isolated on a transparent background. Do not render any text. Subject: slim cobalt-blue flying fish with oversized wing-like translucent pectoral fins, color palette accents #2E8BC0 / #A8E1FF.
+
+[P_T2_02] (Cá Phèn Đỏ / Ruby Whisker Goatfish) -> assets/fish/player/t2/p_t2_02_red_goatfish.png (160x160px)
+PROMPT: 2D stylized chibi cartoon game sprite, clean approachable vector-like shading, bold dark-navy outlines, crisp cel-shading, not overly pink or glittery, single fish facing right in side-view profile, centered with generous padding, isolated on a transparent background. Do not render any text. Subject: warm vermilion goatfish with twin tactile barbels under its chin and neat pale stripes, color palette accents #D1495B / #F7B267.
+
+[P_T2_03] (Cá Dìa Trăng / Silver Moonfish) -> assets/fish/player/t2/p_t2_03_moon_butterfish.png (160x160px)
+PROMPT: 2D stylized chibi cartoon game sprite, clean approachable vector-like shading, bold dark-navy outlines, crisp cel-shading, not overly pink or glittery, single fish facing right in side-view profile, centered with generous padding, isolated on a transparent background. Do not render any text. Subject: tall crescent-shaped moon-silver fish with pearlescent edge highlight and calm expression, color palette accents #B8D0E6 / #536B88.
+
+[P_T2_04] (Cá Nóc Gai Nhỏ / Pebble Guard Puffer) -> assets/fish/player/t2/p_t2_04_tiny_puffer_guardian.png (160x160px)
+PROMPT: 2D stylized chibi cartoon game sprite, clean approachable vector-like shading, bold dark-navy outlines, crisp cel-shading, not overly pink or glittery, single fish facing right in side-view profile, centered with generous padding, isolated on a transparent background. Do not render any text. Subject: round chubby sand-beige mini pufferfish with tidy short protective spines and big eyes, color palette accents #E5C17B / #7A5C38.
+
+[P_T2_05] (Cá Koi Ngọc Bích / Emerald Lantern Koi) -> assets/fish/player/t2/p_t2_05_jade_koi.png (160x160px)
+PROMPT: 2D stylized chibi cartoon game sprite, clean approachable vector-like shading, bold dark-navy outlines, crisp cel-shading, not overly pink or glittery, single fish facing right in side-view profile, centered with generous padding, isolated on a transparent background. Do not render any text. Subject: graceful emerald-green scaled koi with creamy tail fins and short flowing whiskers, color palette accents #389C7A / #E8F5EC.
+
+[P_T2_06] (Cá Thu Bạc / Blade Silver Mackerel) -> assets/fish/player/t2/p_t2_06_silver_mackerel.png (160x160px)
+PROMPT: 2D stylized chibi cartoon game sprite, clean approachable vector-like shading, bold dark-navy outlines, crisp cel-shading, not overly pink or glittery, single fish facing right in side-view profile, centered with generous padding, isolated on a transparent background. Do not render any text. Subject: torpedo-shaped steel-blue mackerel with sharp dorsal finlets and metallic tiger sheen, color palette accents #5B7C99 / #DCEAF5.
+
+[P_T2_07] (Cá Bè Chớp / Sparktail Jack) -> assets/fish/player/t2/p_t2_07_flash_jack.png (160x160px)
+PROMPT: 2D stylized chibi cartoon game sprite, clean approachable vector-like shading, bold dark-navy outlines, crisp cel-shading, not overly pink or glittery, single fish facing right in side-view profile, centered with generous padding, isolated on a transparent background. Do not render any text. Subject: muscular navy-teal jack fish with bold golden-yellow forked tail and determined eyes, color palette accents #2F6F8F / #F4D35E.
+
+[P_T3_01] (Cá Bò Vẽ / Mosaic Triggerfish) -> assets/fish/player/t3/p_t3_01_painted_trigger.png (160x160px)
+PROMPT: 2D stylized chibi cartoon game sprite, clean approachable vector-like shading, bold dark-navy outlines, crisp cel-shading, not overly pink or glittery, single fish facing right in side-view profile, centered with generous padding, isolated on a transparent background. Do not render any text. Subject: angular geometric mosaic triggerfish in muted teal and warm ochre with sturdy spine, color palette accents #3D6E70 / #E39D5C.
+
+[P_T3_02] (Cá Kim Tốc / Sky Needlefish) -> assets/fish/player/t3/p_t3_02_needle_dart.png (160x160px)
+PROMPT: 2D stylized chibi cartoon game sprite, clean approachable vector-like shading, bold dark-navy outlines, crisp cel-shading, not overly pink or glittery, single fish facing right in side-view profile, centered with generous padding, isolated on a transparent background. Do not render any text. Subject: elongated sleek aquamarine needlefish with slender pointed beak and razor tail, color palette accents #46A0B8 / #E8F9FD.
+
+[P_T3_03] (Cá Đuối Lưỡi Liềm / Azure Crescent Ray) -> assets/fish/player/t3/p_t3_03_crescent_ray.png (160x160px)
+PROMPT: 2D stylized chibi cartoon game sprite, clean approachable vector-like shading, bold dark-navy outlines, crisp cel-shading, not overly pink or glittery, single fish facing right in side-view profile, centered with generous padding, isolated on a transparent background. Do not render any text. Subject: compact graceful azure stingray shaped like a crescent glider with slim sweeping tail, color palette accents #3B7AA6 / #BCE0F5.
+
+[P_T3_04] (Cá Mú Đá / Granite Reef Grouper) -> assets/fish/player/t3/p_t3_04_stone_grouper.png (160x160px)
+PROMPT: 2D stylized chibi cartoon game sprite, clean approachable vector-like shading, bold dark-navy outlines, crisp cel-shading, not overly pink or glittery, single fish facing right in side-view profile, centered with generous padding, isolated on a transparent background. Do not render any text. Subject: heavy sturdy slate-olive grouper with broad jaw, thick rounded fins and stone markings, color palette accents #5E6D6E / #A9B8B0.
+
+[P_T3_05] (Cá Chim Bạc / Mirror Fin Pomfret) -> assets/fish/player/t3/p_t3_05_silver_pomfret.png (160x160px)
+PROMPT: 2D stylized chibi cartoon game sprite, clean approachable vector-like shading, bold dark-navy outlines, crisp cel-shading, not overly pink or glittery, single fish facing right in side-view profile, centered with generous padding, isolated on a transparent background. Do not render any text. Subject: tall diamond-shaped mirror-silver pomfret with clean steel-blue fin edges, color palette accents #CFDCE6 / #6A8099.
+
+[P_T3_06] (Cá Mào Gà San Hô / Plume Crest Wrasse) -> assets/fish/player/t3/p_t3_06_reef_cockatoo.png (160x160px)
+PROMPT: 2D stylized chibi cartoon game sprite, clean approachable vector-like shading, bold dark-navy outlines, crisp cel-shading, not overly pink or glittery, single fish facing right in side-view profile, centered with generous padding, isolated on a transparent background. Do not render any text. Subject: vibrant rust-orange and teal reef wrasse with distinctive fanned crest-like dorsal fin, color palette accents #D97F4A / #367E8A.
+
+[P_T3_07] (Cá Chẽm Giáp / Bronze Plate Barramundi) -> assets/fish/player/t3/p_t3_07_armored_barramundi.png (160x160px)
+PROMPT: 2D stylized chibi cartoon game sprite, clean approachable vector-like shading, bold dark-navy outlines, crisp cel-shading, not overly pink or glittery, single fish facing right in side-view profile, centered with generous padding, isolated on a transparent background. Do not render any text. Subject: powerful bronze-scaled barramundi fitted with sleek natural overlapping armor plates, color palette accents #8C734B / #D4B483.
+
+[P_T4_01] (Cá Hồng Nhung / Velvet Crimson Snapper) -> assets/fish/player/t4/p_t4_01_crimson_snapper.png (192x192px)
+PROMPT: 2D stylized chibi cartoon game sprite, clean approachable vector-like shading, bold dark-navy outlines, crisp cel-shading, not overly pink or glittery, single fish facing right in side-view profile, centered with generous padding, isolated on a transparent background. Do not render any text. Subject: noble deep-crimson snapper with velvety dark scales and neat pearl-tipped fins, color palette accents #B83B48 / #F0988A.
+
+[P_T4_02] (Cá Buồm Xanh / Gale Blue Sailfish) -> assets/fish/player/t4/p_t4_02_blue_sailfish.png (192x192px)
+PROMPT: 2D stylized chibi cartoon game sprite, clean approachable vector-like shading, bold dark-navy outlines, crisp cel-shading, not overly pink or glittery, single fish facing right in side-view profile, centered with generous padding, isolated on a transparent background. Do not render any text. Subject: heroic indigo sailfish with huge streamlined cobalt sail-fin and sleek spear nose, color palette accents #245E99 / #72C5F2.
+
+[P_T4_03] (Cá Nhám Cát / Dune Hunter Shark) -> assets/fish/player/t4/p_t4_03_sand_shark_scout.png (192x192px)
+PROMPT: 2D stylized chibi cartoon game sprite, clean approachable vector-like shading, bold dark-navy outlines, crisp cel-shading, not overly pink or glittery, single fish facing right in side-view profile, centered with generous padding, isolated on a transparent background. Do not render any text. Subject: compact agile sandy-tan shark with neat dark fin tips and determined side profile, color palette accents #B09673 / #4F4537.
+
+[P_T4_04] (Cá Vược Bão / Tempest Sea Bass) -> assets/fish/player/t4/p_t4_04_storm_bass.png (192x192px)
+PROMPT: 2D stylized chibi cartoon game sprite, clean approachable vector-like shading, bold dark-navy outlines, crisp cel-shading, not overly pink or glittery, single fish facing right in side-view profile, centered with generous padding, isolated on a transparent background. Do not render any text. Subject: fierce storm-blue sea bass with crisp jagged gill armor and swirling foam tail motif, color palette accents #355C7D / #8FC1D4.
+
+[P_T4_05] (Cá Đuối Điện Lam / Volt Teal Stingray) -> assets/fish/player/t4/p_t4_05_electric_teal_ray.png (192x192px)
+PROMPT: 2D stylized chibi cartoon game sprite, clean approachable vector-like shading, bold dark-navy outlines, crisp cel-shading, not overly pink or glittery, single fish facing right in side-view profile, centered with generous padding, isolated on a transparent background. Do not render any text. Subject: sleek electric-teal storm ray with subtle glowing cyan lightning markings on wings and glowing yellow eyes, color palette accents #1C8A99 / #87F5FF.
+
+[P_T4_06] (Cá Ngừ Sóng Ngầm / Deepcurrent Bluefin) -> assets/fish/player/t4/p_t4_06_wave_tuna.png (192x192px)
+PROMPT: 2D stylized chibi cartoon game sprite, clean approachable vector-like shading, bold dark-navy outlines, crisp cel-shading, not overly pink or glittery, single fish facing right in side-view profile, centered with generous padding, isolated on a transparent background. Do not render any text. Subject: muscular navy-blue bluefin tuna with metallic gold side finlets and powerful crescent tail, color palette accents #1E3F66 / #D4AF37.
+
+[P_T4_07] (Cá Kiếm Đồng / Gilded Vanguard Sword) -> assets/fish/player/t4/p_t4_07_bronze_swordfish.png (192x192px)
+PROMPT: 2D stylized chibi cartoon game sprite, clean approachable vector-like shading, bold dark-navy outlines, crisp cel-shading, not overly pink or glittery, single fish facing right in side-view profile, centered with generous padding, isolated on a transparent background. Do not render any text. Subject: noble bronze-gold armored swordfish with riveted plate scales and sharp spear bill, color palette accents #B8863B / #F2D078.
+
+[P_T5_01] (Cá Mái Chèo Bạc / Ribbon Tide Oarfish) -> assets/fish/player/t5/p_t5_01_silver_oarfish.png (224x224px)
+PROMPT: 2D stylized chibi cartoon game sprite, clean approachable vector-like shading, bold dark-navy outlines, crisp cel-shading, not overly pink or glittery, single fish facing right in side-view profile, centered with generous padding, isolated on a transparent background. Do not render any text. Subject: regal elongated silver ribbon oarfish with clean crimson crest fin and flowing tail, color palette accents #C7D8E8 / #E05252.
+
+[P_T5_02] (Cá Mặt Trăng Khổng Lồ / Bastion Ocean Sunfish) -> assets/fish/player/t5/p_t5_02_giant_sunfish.png (224x224px)
+PROMPT: 2D stylized chibi cartoon game sprite, clean approachable vector-like shading, bold dark-navy outlines, crisp cel-shading, not overly pink or glittery, single fish facing right in side-view profile, centered with generous padding, isolated on a transparent background. Do not render any text. Subject: massive gentle slate-blue ocean sunfish with thick rounded body armor and sturdy short tail, color palette accents #7597B0 / #DCE6ED.
+
+[P_T5_03] (Cá Rồng Biển Lục / Verdant Reef Seadragon) -> assets/fish/player/t5/p_t5_03_jade_seadragon.png (224x224px)
+PROMPT: 2D stylized chibi cartoon game sprite, clean approachable vector-like shading, bold dark-navy outlines, crisp cel-shading, not overly pink or glittery, single fish facing right in side-view profile, centered with generous padding, isolated on a transparent background. Do not render any text. Subject: ornate sea-green leafy seadragon with streamlined ribbon fins and dignified noble eye, color palette accents #2E8F6E / #A8E09B.
+
+[P_T5_04] (Cá Chình Điện Hoàng Kim / Sunspark Reef Eel) -> assets/fish/player/t5/p_t5_04_golden_eel.png (224x224px)
+PROMPT: 2D stylized chibi cartoon game sprite, clean approachable vector-like shading, bold dark-navy outlines, crisp cel-shading, not overly pink or glittery, single fish facing right in side-view profile, centered with generous padding, isolated on a transparent background. Do not render any text. Subject: sleek armored gold-and-navy electric eel emitting subtle crisp yellow arc lines, color palette accents #D9A42B / #FFF2A6.
+
+[P_T5_05] (Cá Nhám Búa Sấm / Stormcrest Hammerhead) -> assets/fish/player/t5/p_t5_05_thunder_hammerhead.png (224x224px)
+PROMPT: 2D stylized chibi cartoon game sprite, clean approachable vector-like shading, bold dark-navy outlines, crisp cel-shading, not overly pink or glittery, single fish facing right in side-view profile, centered with generous padding, isolated on a transparent background. Do not render any text. Subject: bold steel-blue hammerhead shark with sleek storm-crest dorsal fin and crisp cyan trim, color palette accents #496989 / #8FE0FF.
+
+[P_T5_06] (Cá Kiếm Giáp Vàng / Aegis Gold Swordfish) -> assets/fish/player/t5/p_t5_06_golden_swordfish.png (224x224px)
+PROMPT: 2D stylized chibi cartoon game sprite, clean approachable vector-like shading, bold dark-navy outlines, crisp cel-shading, not overly pink or glittery, single fish facing right in side-view profile, centered with generous padding, isolated on a transparent background. Do not render any text. Subject: polished golden-plate armored swordfish with sharp long blade-snout and majestic tall fin, color palette accents #D6A83A / #FFE9A1.
+
+[P_T5_07] (Cá Mập San Hô Đỏ / Crimson Ridge Shark) -> assets/fish/player/t5/p_t5_07_crimson_coral_shark.png (224x224px)
+PROMPT: 2D stylized chibi cartoon game sprite, clean approachable vector-like shading, bold dark-navy outlines, crisp cel-shading, not overly pink or glittery, single fish facing right in side-view profile, centered with generous padding, isolated on a transparent background. Do not render any text. Subject: fierce crimson-red shark ridged with angular coral armor plates along its back and keen fierce eyes, color palette accents #C94442 / #F4B9B2.
+
+[P_T6_01] (Cá Hồi Thần Sông Băng / Glacier Rune Salmon) -> assets/fish/player/t6/p_t6_01_frost_salmon.png (256x256px)
+PROMPT: 2D stylized chibi cartoon game sprite, clean approachable vector-like shading, bold dark-navy outlines, crisp cel-shading, not overly pink or glittery, single fish facing right in side-view profile, centered with generous padding, isolated on a transparent background. Do not render any text. Subject: noble frosty-teal mythical salmon with crystalline ice-tipped fins and subtle silver rune stripes, color palette accents #5DA9C7 / #DFF6FF.
+
+[P_T6_02] (Cá Giáp Ngọc Hoàng Gia / Imperial Jade Carp) -> assets/fish/player/t6/p_t6_02_jade_royal_armored.png (256x256px)
+PROMPT: 2D stylized chibi cartoon game sprite, clean approachable vector-like shading, bold dark-navy outlines, crisp cel-shading, not overly pink or glittery, single fish facing right in side-view profile, centered with generous padding, isolated on a transparent background. Do not render any text. Subject: regal imperial jade fish draped in sleek gold-trimmed overlapping jade shell armor, color palette accents #2E7D6F / #E6C567.
+
+[P_T6_03] (Cá Voi Xanh Mini / Baby Titan Blue Whale) -> assets/fish/player/t6/p_t6_03_mini_blue_whale.png (256x256px)
+PROMPT: 2D stylized chibi cartoon game sprite, clean approachable vector-like shading, bold dark-navy outlines, crisp cel-shading, not overly pink or glittery, single fish facing right in side-view profile, centered with generous padding, isolated on a transparent background. Do not render any text. Subject: charming compact mighty blue whale with clean ribbed ivory belly and majestic wide tail fluke, color palette accents #3772A8 / #BCE0FD.
+
+[P_T6_04] (Cá Đuối Manta Tinh Tú / Starlight Manta Ray) -> assets/fish/player/t6/p_t6_04_astral_manta.png (256x256px)
+PROMPT: 2D stylized chibi cartoon game sprite, clean approachable vector-like shading, bold dark-navy outlines, crisp cel-shading, not overly pink or glittery, single fish facing right in side-view profile, centered with generous padding, isolated on a transparent background. Do not render any text. Subject: graceful deep-indigo manta ray patterned with crisp constellation dots and luminous cyan wing rims, color palette accents #264673 / #7CE8FF.
+
+[P_T6_05] (Kỳ Lân Biển Bắc Cực / Frosthorn Narwhal) -> assets/fish/player/t6/p_t6_05_arctic_narwhal.png (256x256px)
+PROMPT: 2D stylized chibi cartoon game sprite, clean approachable vector-like shading, bold dark-navy outlines, crisp cel-shading, not overly pink or glittery, single fish facing right in side-view profile, centered with generous padding, isolated on a transparent background. Do not render any text. Subject: noble arctic-blue narwhal bearing a crisp spiraled ivory-gold horn and calm determined eyes, color palette accents #7AA8C2 / #F2F9FC.
+
+[P_T6_06] (Cá Cờ Hỏa Diễm / Cinder Flare Marlin) -> assets/fish/player/t6/p_t6_06_flame_marlin.png (256x256px)
+PROMPT: 2D stylized chibi cartoon game sprite, clean approachable vector-like shading, bold dark-navy outlines, crisp cel-shading, not overly pink or glittery, single fish facing right in side-view profile, centered with generous padding, isolated on a transparent background. Do not render any text. Subject: sleek volcanic-orange marlin with blazing amber-gold dorsal sail and tempered obsidian trim, color palette accents #D9572B / #FFD166.
+
+[P_T6_07] (Cá Mập Búa Bão Tố / Cyclone Apex Hammer) -> assets/fish/player/t6/p_t6_07_tempest_hammerhead.png (256x256px)
+PROMPT: 2D stylized chibi cartoon game sprite, clean approachable vector-like shading, bold dark-navy outlines, crisp cel-shading, not overly pink or glittery, single fish facing right in side-view profile, centered with generous padding, isolated on a transparent background. Do not render any text. Subject: commanding storm-slate armored hammerhead with crackling cyan ridge arcs and razor tail, color palette accents #2B4C7E / #76E4F7.
+
+[P_T7_01] (Hải Mã Ngọc Bích / Celestial Jade Hippocamp) -> assets/fish/player/t7/p_t7_01_jade_hippocampus.png (320x320px)
+PROMPT: 2D stylized chibi cartoon game sprite, clean approachable vector-like shading, bold dark-navy outlines, crisp cel-shading, not overly pink or glittery, single fish facing right in side-view profile, centered with generous padding, isolated on a transparent background. Do not render any text. Subject: majestic divine jade-and-gold hippocampus fish with flowing teal fin mane and regal poise, color palette accents #249E82 / #F5D77A.
+
+[P_T7_02] (Cự Kình Ánh Trăng / Lunar Sovereign Whale) -> assets/fish/player/t7/p_t7_02_moonlight_leviathan.png (320x320px)
+PROMPT: 2D stylized chibi cartoon game sprite, clean approachable vector-like shading, bold dark-navy outlines, crisp cel-shading, not overly pink or glittery, single fish facing right in side-view profile, centered with generous padding, isolated on a transparent background. Do not render any text. Subject: colossal serene lunar-blue mythic whale adorned with subtle silver crescent fin armor, color palette accents #3A548C / #D7EBFF.
+
+[P_T7_03] (Linh Ngư Thiên Hà / Astral Veil Spiritfish) -> assets/fish/player/t7/p_t7_03_galaxy_spirit_fish.png (320x320px)
+PROMPT: 2D stylized chibi cartoon game sprite, clean approachable vector-like shading, bold dark-navy outlines, crisp cel-shading, not overly pink or glittery, single fish facing right in side-view profile, centered with generous padding, isolated on a transparent background. Do not render any text. Subject: ethereal deep-sapphire cosmic fish with gracefully streaming constellation ribbon fins, color palette accents #2C356E / #82D9FF.
+
+[P_T7_04] (Đuối Sét Lôi Đình / Tempest Sovereign Ray) -> assets/fish/player/t7/p_t7_04_thunder_manta_king.png (320x320px)
+PROMPT: 2D stylized chibi cartoon game sprite, clean approachable vector-like shading, bold dark-navy outlines, crisp cel-shading, not overly pink or glittery, single fish facing right in side-view profile, centered with generous padding, isolated on a transparent background. Do not render any text. Subject: imposing royal teal-and-gold storm manta king crackling with sharp cyan bolt fins, color palette accents #1A5F7A / #9BF6FF.
+
+[P_T7_05] (Cá Kiếm Thái Dương / Helios Solar Bladefish) -> assets/fish/player/t7/p_t7_05_solar_swordfish.png (320x320px)
+PROMPT: 2D stylized chibi cartoon game sprite, clean approachable vector-like shading, bold dark-navy outlines, crisp cel-shading, not overly pink or glittery, single fish facing right in side-view profile, centered with generous padding, isolated on a transparent background. Do not render any text. Subject: radiant burnished-gold and amber solar swordfish with sun-ray crest fins and blazing lance snout, color palette accents #E08E2B / #FFF0A6.
+
+[P_T7_06] (Cá Mập Hoàng Kim / Gilded Titan Shark) -> assets/fish/player/t7/p_t7_06_golden_apex_shark.png (320x320px)
+PROMPT: 2D stylized chibi cartoon game sprite, clean approachable vector-like shading, bold dark-navy outlines, crisp cel-shading, not overly pink or glittery, single fish facing right in side-view profile, centered with generous padding, isolated on a transparent background. Do not render any text. Subject: royal golden-armored apex shark with obsidian trim plates, sculpted crown dorsal fin and fierce glare, color palette accents #D4A024 / #4F3A14.
+
+[P_T7_07] (Cá Rồng Hải Vương / Sovereign Azure Dragonfish) -> assets/fish/player/t7/p_t7_07_sapphire_sea_dragon.png (320x320px)
+PROMPT: 2D stylized chibi cartoon game sprite, clean approachable vector-like shading, bold dark-navy outlines, crisp cel-shading, not overly pink or glittery, single fish facing right in side-view profile, centered with generous padding, isolated on a transparent background. Do not render any text. Subject: regal sapphire-blue sea dragon fish with antler-like coral horns, flowing glowing aquamarine fins and noble whiskers, color palette accents #1F64B8 / #7CE8FF.
+
+--- SEA MONSTER FISH (40) [Facing LEFT] ---
+[M_T0_01] (Cá Chạch Bùn / Olive Mud Minnow) -> assets/fish/monster/t0/m_t0_01_mud_minnow.png (128x128px)
+PROMPT: 2D stylized cartoon game sprite matching player fish line weight and cel-shading, bold dark-navy outlines, menacing predatory sea monster silhouette, single fish facing left in side-view profile, centered with generous padding, isolated on a transparent background. Do not render any text. Subject: scruffy drab olive-green mud minnow with small whiskers and mottled swamp spots, color palette accents #6E7345 / #3E4226.
+
+[M_T0_02] (Cá Lòng Tong Đục / Murk Bottom Loach) -> assets/fish/monster/t0/m_t0_02_drain_loach.png (128x128px)
+PROMPT: 2D stylized cartoon game sprite matching player fish line weight and cel-shading, bold dark-navy outlines, menacing predatory sea monster silhouette, single fish facing left in side-view profile, centered with generous padding, isolated on a transparent background. Do not render any text. Subject: dingy brownish-gray bottom loach with crooked tiny fins and wary yellow eyes, color palette accents #7D7265 / #453F37.
+
+[M_T0_03] (Cá Hầm Tối Mù / Blind Pale Cavefish) -> assets/fish/monster/t0/m_t0_03_blind_cavefish.png (128x128px)
+PROMPT: 2D stylized cartoon game sprite matching player fish line weight and cel-shading, bold dark-navy outlines, menacing predatory sea monster silhouette, single fish facing left in side-view profile, centered with generous padding, isolated on a transparent background. Do not render any text. Subject: pale translucent pinkish-white eyeless cave fish with faintly visible ribcage and tiny fangs, color palette accents #E3CFD1 / #A89498.
+
+[M_T0_04] (Cá Trê Bùn Xám / Soot Whisker Catlet) -> assets/fish/monster/t0/m_t0_04_mud_catlet.png (128x128px)
+PROMPT: 2D stylized cartoon game sprite matching player fish line weight and cel-shading, bold dark-navy outlines, menacing predatory sea monster silhouette, single fish facing left in side-view profile, centered with generous padding, isolated on a transparent background. Do not render any text. Subject: muddy slate-gray miniature catfish scavenger with droopy barbels and grumpy scowl, color palette accents #525B63 / #2E343B.
+
+[M_T0_05] (Cá Mũi Nhọn Đục / Rusty Snout Darter) -> assets/fish/monster/t0/m_t0_05_snout_darter.png (128x128px)
+PROMPT: 2D stylized cartoon game sprite matching player fish line weight and cel-shading, bold dark-navy outlines, menacing predatory sea monster silhouette, single fish facing left in side-view profile, centered with generous padding, isolated on a transparent background. Do not render any text. Subject: grumpy rusty-brown narrow darter fish with prickly snout and tattered tail fin, color palette accents #8A654C / #4D3628.
+
+[M_T1_01] (Cá Nóc Nhím Xám / Iron Urchin Puffer) -> assets/fish/monster/t1/m_t1_01_urchin_puffer.png (128x128px)
+PROMPT: 2D stylized cartoon game sprite matching player fish line weight and cel-shading, bold dark-navy outlines, menacing predatory sea monster silhouette, single fish facing left in side-view profile, centered with generous padding, isolated on a transparent background. Do not render any text. Subject: round charcoal-gray spiky sea-urchin puffer monster bristling with sharp dark spines, color palette accents #5B6470 / #2D323A.
+
+[M_T1_02] (Cá Đá Rêu Xanh / Mossy Ambush Rockfish) -> assets/fish/monster/t1/m_t1_02_moss_rockfish.png (128x128px)
+PROMPT: 2D stylized cartoon game sprite matching player fish line weight and cel-shading, bold dark-navy outlines, menacing predatory sea monster silhouette, single fish facing left in side-view profile, centered with generous padding, isolated on a transparent background. Do not render any text. Subject: lumpy jagged moss-green stone rockfish camouflaged with rugged barnacle bumps, color palette accents #4F6347 / #859E6E.
+
+[M_T1_03] (Cá Nhái Răng Cưa / Snapping Sawtooth Pike) -> assets/fish/monster/t1/m_t1_03_sawtooth_pike.png (128x128px)
+PROMPT: 2D stylized cartoon game sprite matching player fish line weight and cel-shading, bold dark-navy outlines, menacing predatory sea monster silhouette, single fish facing left in side-view profile, centered with generous padding, isolated on a transparent background. Do not render any text. Subject: mean lean olive-slate pike with protruding jagged needle teeth and fierce angled eye, color palette accents #5A6F5E / #D6DEC8.
+
+[M_T1_04] (Cá Dị Hình Xương / Pale Bone Scavenger) -> assets/fish/monster/t1/m_t1_04_bone_sardine_mutant.png (128x128px)
+PROMPT: 2D stylized cartoon game sprite matching player fish line weight and cel-shading, bold dark-navy outlines, menacing predatory sea monster silhouette, single fish facing left in side-view profile, centered with generous padding, isolated on a transparent background. Do not render any text. Subject: eerie half-skeletal ivory-gray mutant fish with exposed spine ridge and cold glowing eye, color palette accents #D4CFC4 / #59554E.
+
+[M_T1_05] (Cá Gai Độc Tím / Violet Venom Spinefish) -> assets/fish/monster/t1/m_t1_05_violet_venom_spine.png (128x128px)
+PROMPT: 2D stylized cartoon game sprite matching player fish line weight and cel-shading, bold dark-navy outlines, menacing predatory sea monster silhouette, single fish facing left in side-view profile, centered with generous padding, isolated on a transparent background. Do not render any text. Subject: spiny sinister violet-purple reef monster fish with drooping venomous purple needles, color palette accents #6E4A8C / #C392EB.
+
+[M_T2_01] (Cá Rương Giáp Sắt / Rivet Boxfish Brute) -> assets/fish/monster/t2/m_t2_01_iron_boxfish.png (160x160px)
+PROMPT: 2D stylized cartoon game sprite matching player fish line weight and cel-shading, bold dark-navy outlines, menacing predatory sea monster silhouette, single fish facing left in side-view profile, centered with generous padding, isolated on a transparent background. Do not render any text. Subject: blocky iron-plated dark steel boxfish studded with rusty bronze rivets and stern scowl, color palette accents #4B525A / #8C7B65.
+
+[M_T2_02] (Cá Lóc Độc Nâu / Swamp Venom Blenny) -> assets/fish/monster/t2/m_t2_02_brown_venom_cod.png (160x160px)
+PROMPT: 2D stylized cartoon game sprite matching player fish line weight and cel-shading, bold dark-navy outlines, menacing predatory sea monster silhouette, single fish facing left in side-view profile, centered with generous padding, isolated on a transparent background. Do not render any text. Subject: ugly mottled brown swamp blenny dripping subtle dull-green slime from flared dorsal spines, color palette accents #694D38 / #98B84E.
+
+[M_T2_03] (Lươn Đá Hang Sâu / Crag Jaw Moray) -> assets/fish/monster/t2/m_t2_03_crag_moray.png (160x160px)
+PROMPT: 2D stylized cartoon game sprite matching player fish line weight and cel-shading, bold dark-navy outlines, menacing predatory sea monster silhouette, single fish facing left in side-view profile, centered with generous padding, isolated on a transparent background. Do not render any text. Subject: sinister twisting dark-green rock moray eel with gaping white fangs and sunken glare, color palette accents #3F544E / #82A89C.
+
+[M_T2_04] (Cá Vây Lưỡi Cưa / Sawfin Raider) -> assets/fish/monster/t2/m_t2_04_sawfin_marauder.png (160x160px)
+PROMPT: 2D stylized cartoon game sprite matching player fish line weight and cel-shading, bold dark-navy outlines, menacing predatory sea monster silhouette, single fish facing left in side-view profile, centered with generous padding, isolated on a transparent background. Do not render any text. Subject: aggressive shark-snouted slate raider fish featuring jagged rust-stained sawblade dorsal fin, color palette accents #6E7F91 / #C95B48.
+
+[M_T2_05] (Cá Hàm Cua Tím / Purple Crabjaw Blenny) -> assets/fish/monster/t2/m_t2_05_crabjaw_blenny.png (160x160px)
+PROMPT: 2D stylized cartoon game sprite matching player fish line weight and cel-shading, bold dark-navy outlines, menacing predatory sea monster silhouette, single fish facing left in side-view profile, centered with generous padding, isolated on a transparent background. Do not render any text. Subject: menacing dark-purple snapping blenny monster with oversized pincer-like curved lower jaws and amber eyes, color palette accents #593B78 / #9C78C4.
+
+[M_T3_01] (Cá Răng Lược Xám / Razor Combtooth) -> assets/fish/monster/t3/m_t3_01_combtooth_fiend.png (160x160px)
+PROMPT: 2D stylized cartoon game sprite matching player fish line weight and cel-shading, bold dark-navy outlines, menacing predatory sea monster silhouette, single fish facing left in side-view profile, centered with generous padding, isolated on a transparent background. Do not render any text. Subject: ferocious gaunt ash-gray deep fiend with overlapping rows of translucent comb-like fangs, color palette accents #4F5B66 / #D4DAE0.
+
+[M_T3_02] (Cá Mút Máu Nham / Cinder Leechfish) -> assets/fish/monster/t3/m_t3_02_lava_leechfish.png (160x160px)
+PROMPT: 2D stylized cartoon game sprite matching player fish line weight and cel-shading, bold dark-navy outlines, menacing predatory sea monster silhouette, single fish facing left in side-view profile, centered with generous padding, isolated on a transparent background. Do not render any text. Subject: writhing dark-crimson leech fish with circular ringed tooth mouth and ember vein stripes, color palette accents #7A2D26 / #F06C3A.
+
+[M_T3_03] (Cá Gai Lưỡi Búa / Hammer-Spike Brute) -> assets/fish/monster/t3/m_t3_03_hammer_spine_brute.png (160x160px)
+PROMPT: 2D stylized cartoon game sprite matching player fish line weight and cel-shading, bold dark-navy outlines, menacing predatory sea monster silhouette, single fish facing left in side-view profile, centered with generous padding, isolated on a transparent background. Do not render any text. Subject: heavy brutal spiked fish with thick anvil-shaped bony forehead plate and jagged back thorns, color palette accents #544C4A / #B5A194.
+
+[M_T3_04] (Quái Đuối Hắc Độc / Dread Venom Ray) -> assets/fish/monster/t3/m_t3_04_black_venom_ray.png (160x160px)
+PROMPT: 2D stylized cartoon game sprite matching player fish line weight and cel-shading, bold dark-navy outlines, menacing predatory sea monster silhouette, single fish facing left in side-view profile, centered with generous padding, isolated on a transparent background. Do not render any text. Subject: menacing obsidian-indigo wild stingray monster with barbed venomous tail and eerie cold eyes, color palette accents #2B2D42 / #64DFDF.
+
+[M_T3_05] (Thuồng Luồng Kìm Sắt / Ironjaw Gulper Eel) -> assets/fish/monster/t3/m_t3_05_ironjaw_gulper.png (160x160px)
+PROMPT: 2D stylized cartoon game sprite matching player fish line weight and cel-shading, bold dark-navy outlines, menacing predatory sea monster silhouette, single fish facing left in side-view profile, centered with generous padding, isolated on a transparent background. Do not render any text. Subject: terrifying riveted iron-plated gulper eel with glowing toxic-green jaws and sharp coiled body, color palette accents #4A4E44 / #7DF263.
+
+[M_T4_01] (Cá Nhám Hổ Sẹo / Scarred Tiger Hound) -> assets/fish/monster/t4/m_t4_01_scar_tiger_hound.png (192x192px)
+PROMPT: 2D stylized cartoon game sprite matching player fish line weight and cel-shading, bold dark-navy outlines, menacing predatory sea monster silhouette, single fish facing left in side-view profile, centered with generous padding, isolated on a transparent background. Do not render any text. Subject: brutal scarred dark-amber tiger shark monster with jagged torn dorsal fin and glowing glare, color palette accents #6E5544 / #26201D.
+
+[M_T4_02] (Cá Mỏ Vẹt Thiết Giáp / Crusher Steel Beak) -> assets/fish/monster/t4/m_t4_02_iron_beak_breaker.png (192x192px)
+PROMPT: 2D stylized cartoon game sprite matching player fish line weight and cel-shading, bold dark-navy outlines, menacing predatory sea monster silhouette, single fish facing left in side-view profile, centered with generous padding, isolated on a transparent background. Do not render any text. Subject: armored bulky steel-plated monster fish boasting a massive cracked iron crusher beak, color palette accents #424D5C / #A8B0BA.
+
+[M_T4_03] (Cá Hố Xương Thép / Steelbone Scabbardfish) -> assets/fish/monster/t4/m_t4_03_bone_steel_scabbard.png (192x192px)
+PROMPT: 2D stylized cartoon game sprite matching player fish line weight and cel-shading, bold dark-navy outlines, menacing predatory sea monster silhouette, single fish facing left in side-view profile, centered with generous padding, isolated on a transparent background. Do not render any text. Subject: long razor-edged skeletal steel scabbardfish monster with gleaming metallic rib plates, color palette accents #8A9AA8 / #242E38.
+
+[M_T4_04] (Hắc Long Vực Tối / Shadow Abyssal Dragonet) -> assets/fish/monster/t4/m_t4_04_abyss_black_wyrm.png (192x192px)
+PROMPT: 2D stylized cartoon game sprite matching player fish line weight and cel-shading, bold dark-navy outlines, menacing predatory sea monster silhouette, single fish facing left in side-view profile, centered with generous padding, isolated on a transparent background. Do not render any text. Subject: menacing twisted dark-violet deep dragonet monster with jagged obsidian horns and tattered smoke fins, color palette accents #242136 / #8946A6.
+
+[M_T4_05] (Cá Đèn Lồng Nham Thạch / Obsidian Magma Angler) -> assets/fish/monster/t4/m_t4_05_volcanic_angler.png (192x192px)
+PROMPT: 2D stylized cartoon game sprite matching player fish line weight and cel-shading, bold dark-navy outlines, menacing predatory sea monster silhouette, single fish facing left in side-view profile, centered with generous padding, isolated on a transparent background. Do not render any text. Subject: terrifying volcanic obsidian anglerfish monster with glowing magma cracks and bright amber forehead lure, color palette accents #262326 / #FF8C24.
+
+[M_T5_01] (Quái Ngư Bão Đỏ / Crimson Storm Gorefish) -> assets/fish/monster/t5/m_t5_01_storm_red_boxer.png (224x224px)
+PROMPT: 2D stylized cartoon game sprite matching player fish line weight and cel-shading, bold dark-navy outlines, menacing predatory sea monster silhouette, single fish facing left in side-view profile, centered with generous padding, isolated on a transparent background. Do not render any text. Subject: ferocious crimson-red storm monster fish bristling with sharp jagged dorsal spikes, color palette accents #8F2429 / #D96B43.
+
+[M_T5_02] (Hắc Ngư Hủy Diệt / Obsidian Dreadshark) -> assets/fish/monster/t5/m_t5_02_shadow_destroyer.png (224x224px)
+PROMPT: 2D stylized cartoon game sprite matching player fish line weight and cel-shading, bold dark-navy outlines, menacing predatory sea monster silhouette, single fish facing left in side-view profile, centered with generous padding, isolated on a transparent background. Do not render any text. Subject: fearsome pitch-slate deep-sea predator shark with glowing crimson slit eyes and scarred armor fins, color palette accents #1E222B / #B5172E.
+
+[M_T5_03] (Cá Quỷ Vực Thẳm / Abyssal Fang Demon) -> assets/fish/monster/t5/m_t5_03_abyss_demon_maw.png (224x224px)
+PROMPT: 2D stylized cartoon game sprite matching player fish line weight and cel-shading, bold dark-navy outlines, menacing predatory sea monster silhouette, single fish facing left in side-view profile, centered with generous padding, isolated on a transparent background. Do not render any text. Subject: grotesque horned abyssal demon fish with oversized jaw lined with crooked glowing white fangs, color palette accents #382842 / #E63956.
+
+[M_T5_04] (Lươn Vực Nuốt Chửng / Chasm Devourer Eel) -> assets/fish/monster/t5/m_t5_04_chasm_gulper.png (224x224px)
+PROMPT: 2D stylized cartoon game sprite matching player fish line weight and cel-shading, bold dark-navy outlines, menacing predatory sea monster silhouette, single fish facing left in side-view profile, centered with generous padding, isolated on a transparent background. Do not render any text. Subject: gigantic coiling moss-black chasm eel with huge gaping jaw and eerie lime bioluminescent spots, color palette accents #2C3D38 / #9EF01A.
+
+[M_T5_05] (Cá Vây Tay Ma Xương / Phantom Bone Coelacanth) -> assets/fish/monster/t5/m_t5_05_phantom_coelacanth.png (224x224px)
+PROMPT: 2D stylized cartoon game sprite matching player fish line weight and cel-shading, bold dark-navy outlines, menacing predatory sea monster silhouette, single fish facing left in side-view profile, centered with generous padding, isolated on a transparent background. Do not render any text. Subject: ghostly bone-armored ancient coelacanth phantom with exposed teal-glowing ribcage and hollow sockets, color palette accents #365B6B / #E0EAE8.
+
+[M_T6_01] (Trăn Biển Axit / Acidic Trench Serpent) -> assets/fish/monster/t6/m_t6_01_acid_sea_serpent.png (256x256px)
+PROMPT: 2D stylized cartoon game sprite matching player fish line weight and cel-shading, bold dark-navy outlines, menacing predatory sea monster silhouette, single fish facing left in side-view profile, centered with generous padding, isolated on a transparent background. Do not render any text. Subject: sinister armored green-black acid sea serpent with glowing neon-lime venom sacs along its neck, color palette accents #2E4F33 / #B5FF38.
+
+[M_T6_02] (Bạo Ngư Nham Thạch / Molten Tyrant Maw) -> assets/fish/monster/t6/m_t6_02_magma_tyrant.png (256x256px)
+PROMPT: 2D stylized cartoon game sprite matching player fish line weight and cel-shading, bold dark-navy outlines, menacing predatory sea monster silhouette, single fish facing left in side-view profile, centered with generous padding, isolated on a transparent background. Do not render any text. Subject: massive jagged basalt-armored tyrant fish spilling bright molten orange lava veins from its armored jaws, color palette accents #331F1E / #FF5714.
+
+[M_T6_03] (Hắc Đuối Bóng Đêm / Nightshade Void Ray) -> assets/fish/monster/t6/m_t6_03_nightshade_manta.png (256x256px)
+PROMPT: 2D stylized cartoon game sprite matching player fish line weight and cel-shading, bold dark-navy outlines, menacing predatory sea monster silhouette, single fish facing left in side-view profile, centered with generous padding, isolated on a transparent background. Do not render any text. Subject: ominous tattered midnight-indigo void manta monster trailing violet shadow-energy wing edges, color palette accents #1D1B2E / #A855F7.
+
+[M_T6_04] (Cá Sấu Đáy Biển / Dreadjaw Abyss Gatorfish) -> assets/fish/monster/t6/m_t6_04_abyssal_croc_fish.png (256x256px)
+PROMPT: 2D stylized cartoon game sprite matching player fish line weight and cel-shading, bold dark-navy outlines, menacing predatory sea monster silhouette, single fish facing left in side-view profile, centered with generous padding, isolated on a transparent background. Do not render any text. Subject: colossal armored crocodile-jawed deep-sea fish covered in horned dark scales and battle scars, color palette accents #3D423A / #D9822B.
+
+[M_T6_05] (Oan Hồn Cổ Ngư / Dread Wraith Relicfish) -> assets/fish/monster/t6/m_t6_05_wraith_coelacanth_king.png (256x256px)
+PROMPT: 2D stylized cartoon game sprite matching player fish line weight and cel-shading, bold dark-navy outlines, menacing predatory sea monster silhouette, single fish facing left in side-view profile, centered with generous padding, isolated on a transparent background. Do not render any text. Subject: floating spectral fossilized relicfish king wrapped in pale bone plates and eerie cyan soul flame, color palette accents #213640 / #7CF7D4.
+
+[M_T7_01] (Hải Thần Cốt Long / Skeletal Sea-Dragon Boss) -> assets/fish/monster/t7/m_t7_01_bone_dragon_lord.png (320x320px)
+PROMPT: 2D stylized cartoon game sprite matching player fish line weight and cel-shading, bold dark-navy outlines, menacing predatory sea monster silhouette, single fish facing left in side-view profile, centered with generous padding, isolated on a transparent background. Do not render any text. Subject: terrifying giant skeletal sea-dragon boss with curved skull armor, ribcage fins and cold cyan spirit eyes, color palette accents #475559 / #E8F3F1.
+
+[M_T7_02] (Hắc Kình Nuốt Sao / Star-Eater Void Whale) -> assets/fish/monster/t7/m_t7_02_void_whale_devourer.png (320x320px)
+PROMPT: 2D stylized cartoon game sprite matching player fish line weight and cel-shading, bold dark-navy outlines, menacing predatory sea monster silhouette, single fish facing left in side-view profile, centered with generous padding, isolated on a transparent background. Do not render any text. Subject: monstrous abyssal dark-violet colossal whale boss with gaping starry maw and jagged obsidian armor plates, color palette accents #19182E / #7C3AED.
+
+[M_T7_03] (Thủy Quái Xúc Tu Đỏ / Crimson Kraken-Jaw Fiend) -> assets/fish/monster/t7/m_t7_03_crimson_tentacle_fiend.png (320x320px)
+PROMPT: 2D stylized cartoon game sprite matching player fish line weight and cel-shading, bold dark-navy outlines, menacing predatory sea monster silhouette, single fish facing left in side-view profile, centered with generous padding, isolated on a transparent background. Do not render any text. Subject: colossal crimson-and-violet kraken-jaw leviathan fish with glowing purple eyes and writhing bearded tentacles, color palette accents #6E1D2F / #D946EF.
+
+[M_T7_04] (Leviathan Răng Quỷ / Demonfang Leviathan) -> assets/fish/monster/t7/m_t7_04_leviathan_demon_fang.png (320x320px)
+PROMPT: 2D stylized cartoon game sprite matching player fish line weight and cel-shading, bold dark-navy outlines, menacing predatory sea monster silhouette, single fish facing left in side-view profile, centered with generous padding, isolated on a transparent background. Do not render any text. Subject: nightmarish apex leviathan fish with layered obsidian spikes, glowing ember scars and triple-row demon fangs, color palette accents #2B1E2E / #EF4444.
+
+[M_T7_05] (Bá Chủ Vực Mariana / Sovereign of the Mariana) -> assets/fish/monster/t7/m_t7_05_mariana_sovereign.png (320x320px)
+PROMPT: 2D stylized cartoon game sprite matching player fish line weight and cel-shading, bold dark-navy outlines, menacing predatory sea monster silhouette, single fish facing left in side-view profile, centered with generous padding, isolated on a transparent background. Do not render any text. Subject: supreme colossal abyssal monarch fish armored in dark volcanic trench plates, glowing crimson-violet runes and crown horns, color palette accents #17202E / #F43F5E.

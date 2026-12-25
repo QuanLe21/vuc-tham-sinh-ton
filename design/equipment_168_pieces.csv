@@ -1,0 +1,169 @@
+﻿PieceID,SetID,Tier,Archetype,Slot,SlotLabel,Name,HP,ATK,DEF,SPD,CRIT,DODGE,LUCK,Lifesteal,ArmorPen,Power
+S1-1-WE,S1-1,1,berserker,weapon,Hàm Nanh,"Hàm Nanh Răng Cá Hổ",31,61,0,2,2,0,0.1,0.2,0.8,238
+S1-1-AR,S1-1,1,berserker,armor,Vảy Giáp,"Vảy Giáp Răng Cá Hổ",232,0,13,0,0,0.1,0.1,0.2,0,99
+S1-1-TA,S1-1,1,berserker,tail,Vây Đuôi,"Vây Đuôi Răng Cá Hổ",92,12,3,18,0.7,0.3,0.1,0,0,105
+S1-1-HE,S1-1,1,berserker,head,Mão Sừng,"Mão Sừng Răng Cá Hổ",134,41,7,2,1,0.1,0.1,0,0.3,188
+S1-1-EY,S1-1,1,berserker,eye,Mắt Ngọc,"Mắt Ngọc Răng Cá Hổ",31,17,2,5,2.4,0.1,0.3,0.2,0.5,148
+S1-1-RE,S1-1,1,berserker,relic,Hải Châu,"Hải Châu Răng Cá Hổ",90,14,3,3,0.7,0,0.3,0.9,0.1,122
+S1-2-WE,S1-2,1,aegis,weapon,Hàm Nanh,"Hàm Nanh Vảy San Hô",74,19,0,2,0.2,0,0.1,0.1,0,74
+S1-2-AR,S1-2,1,aegis,armor,Vảy Giáp,"Vảy Giáp Vảy San Hô",559,0,53,0,0,0.3,0.1,0.1,0,285
+S1-2-TA,S1-2,1,aegis,tail,Vây Đuôi,"Vây Đuôi Vảy San Hô",221,4,11,18,0.1,0.9,0.1,0,0,139
+S1-2-HE,S1-2,1,aegis,head,Mão Sừng,"Mão Sừng Vảy San Hô",324,13,26,2,0.1,0.2,0.1,0,0,187
+S1-2-EY,S1-2,1,aegis,eye,Mắt Ngọc,"Mắt Ngọc Vảy San Hô",74,5,7,5,0.3,0.3,0.3,0.1,0,78
+S1-2-RE,S1-2,1,aegis,relic,Hải Châu,"Hải Châu Vảy San Hô",220,4,13,3,0.1,0.2,0.3,0.7,0,136
+S1-3-WE,S1-3,1,phantom,weapon,Hàm Nanh,"Hàm Nanh Lướt Gió",45,45,0,2,1.1,0,0.1,0,0.5,164
+S1-3-AR,S1-3,1,phantom,armor,Vảy Giáp,"Vảy Giáp Lướt Gió",341,0,20,0,0,0.8,0.1,0,0,155
+S1-3-TA,S1-3,1,phantom,tail,Vây Đuôi,"Vây Đuôi Lướt Gió",135,8,4,18,0.4,2.5,0.1,0,0,162
+S1-3-HE,S1-3,1,phantom,head,Mão Sừng,"Mão Sừng Lướt Gió",198,30,10,2,0.6,0.6,0.1,0,0.2,185
+S1-3-EY,S1-3,1,phantom,eye,Mắt Ngọc,"Mắt Ngọc Lướt Gió",45,13,2,5,1.3,0.8,0.3,0,0.3,121
+S1-3-RE,S1-3,1,phantom,relic,Hải Châu,"Hải Châu Lướt Gió",134,10,5,3,0.4,0.8,0.3,0,0.1,112
+S1-4-WE,S1-4,1,fortune,weapon,Hàm Nanh,"Hàm Nanh Ngọc Bạc Biển",45,35,0,2,0.7,0,0.5,0.1,0.3,135
+S1-4-AR,S1-4,1,fortune,armor,Vảy Giáp,"Vảy Giáp Ngọc Bạc Biển",344,0,27,0,0,0.3,0.5,0.1,0,172
+S1-4-TA,S1-4,1,fortune,tail,Vây Đuôi,"Vây Đuôi Ngọc Bạc Biển",136,7,6,18,0.2,0.9,0.5,0,0,123
+S1-4-HE,S1-4,1,fortune,head,Mão Sừng,"Mão Sừng Ngọc Bạc Biển",199,23,14,2,0.3,0.2,0.9,0,0.1,173
+S1-4-EY,S1-4,1,fortune,eye,Mắt Ngọc,"Mắt Ngọc Ngọc Bạc Biển",45,10,3,5,0.8,0.3,3.1,0.1,0.2,141
+S1-4-RE,S1-4,1,fortune,relic,Hải Châu,"Hải Châu Ngọc Bạc Biển",137,8,7,3,0.3,0.2,3.5,0.2,0,155
+S2-1-WE,S2-1,2,berserker,weapon,Hàm Nanh,"Hàm Nanh Cuồng Lang Biển",69,137,0,2,3,0,0.1,0.3,1.6,482
+S2-1-AR,S2-1,2,berserker,armor,Vảy Giáp,"Vảy Giáp Cuồng Lang Biển",528,0,30,0,0,0.2,0.1,0.3,0,218
+S2-1-TA,S2-1,2,berserker,tail,Vây Đuôi,"Vây Đuôi Cuồng Lang Biển",208,26,6,26,1,0.6,0.1,0,0,197
+S2-1-HE,S2-1,2,berserker,head,Mão Sừng,"Mão Sừng Cuồng Lang Biển",306,91,15,2,1.5,0.1,0.2,0,0.5,388
+S2-1-EY,S2-1,2,berserker,eye,Mắt Ngọc,"Mắt Ngọc Cuồng Lang Biển",69,39,4,7,3.5,0.2,0.7,0.5,1.1,283
+S2-1-RE,S2-1,2,berserker,relic,Hải Châu,"Hải Châu Cuồng Lang Biển",209,33,7,7,1,0.2,0.9,2.1,0.3,282
+S2-2-WE,S2-2,2,aegis,weapon,Hàm Nanh,"Hàm Nanh Mai Đồng Rạn",154,39,0,2,0.4,0,0.1,0.2,0,148
+S2-2-AR,S2-2,2,aegis,armor,Vảy Giáp,"Vảy Giáp Mai Đồng Rạn",1168,0,109,0,0,0.6,0.1,0.2,0,588
+S2-2-TA,S2-2,2,aegis,tail,Vây Đuôi,"Vây Đuôi Mai Đồng Rạn",461,8,23,26,0.2,1.8,0.1,0,0,272
+S2-2-HE,S2-2,2,aegis,head,Mão Sừng,"Mão Sừng Mai Đồng Rạn",676,26,55,2,0.2,0.4,0.2,0,0,387
+S2-2-EY,S2-2,2,aegis,eye,Mắt Ngọc,"Mắt Ngọc Mai Đồng Rạn",154,11,14,7,0.5,0.6,0.7,0.3,0,159
+S2-2-RE,S2-2,2,aegis,relic,Hải Châu,"Hải Châu Mai Đồng Rạn",460,10,27,7,0.2,0.6,0.9,1.4,0,296
+S2-3-WE,S2-3,2,phantom,weapon,Hàm Nanh,"Hàm Nanh Tia Chớp Lam",102,101,0,2,2.3,0,0.1,0,1,356
+S2-3-AR,S2-3,2,phantom,armor,Vảy Giáp,"Vảy Giáp Tia Chớp Lam",775,0,44,0,0,1.2,0.1,0,0,329
+S2-3-TA,S2-3,2,phantom,tail,Vây Đuôi,"Vây Đuôi Tia Chớp Lam",306,19,9,26,0.8,3.6,0.1,0,0,290
+S2-3-HE,S2-3,2,phantom,head,Mão Sừng,"Mão Sừng Tia Chớp Lam",449,67,22,2,1.2,0.8,0.2,0,0.3,388
+S2-3-EY,S2-3,2,phantom,eye,Mắt Ngọc,"Mắt Ngọc Tia Chớp Lam",102,29,5,7,2.7,1.2,0.7,0,0.7,247
+S2-3-RE,S2-3,2,phantom,relic,Hải Châu,"Hải Châu Tia Chớp Lam",306,24,11,7,0.7,1.2,0.9,0,0.3,240
+S2-4-WE,S2-4,2,fortune,weapon,Hàm Nanh,"Hàm Nanh Tài Lộc San Hô",95,74,0,2,1.4,0,0.9,0.1,0.5,270
+S2-4-AR,S2-4,2,fortune,armor,Vảy Giáp,"Vảy Giáp Tài Lộc San Hô",725,0,58,0,0,0.6,0.9,0.1,0,358
+S2-4-TA,S2-4,2,fortune,tail,Vây Đuôi,"Vây Đuôi Tài Lộc San Hô",286,14,12,26,0.5,1.8,0.9,0,0,239
+S2-4-HE,S2-4,2,fortune,head,Mão Sừng,"Mão Sừng Tài Lộc San Hô",420,49,29,2,0.7,0.4,1.8,0,0.2,360
+S2-4-EY,S2-4,2,fortune,eye,Mắt Ngọc,"Mắt Ngọc Tài Lộc San Hô",95,21,7,7,1.6,0.6,6.3,0.2,0.4,287
+S2-4-RE,S2-4,2,fortune,relic,Hải Châu,"Hải Châu Tài Lộc San Hô",288,17,14,7,0.4,0.6,7.2,0.7,0.1,335
+S3-1-WE,S3-1,3,berserker,weapon,Hàm Nanh,"Hàm Nanh Huyết Kiếm Hải",150,297,0,3,3.9,0,0.2,0.6,3.1,967
+S3-1-AR,S3-1,3,berserker,armor,Vảy Giáp,"Vảy Giáp Huyết Kiếm Hải",1139,0,65,0,0,0.4,0.2,0.6,0,468
+S3-1-TA,S3-1,3,berserker,tail,Vây Đuôi,"Vây Đuôi Huyết Kiếm Hải",450,57,14,35,1.3,1.2,0.2,0,0,384
+S3-1-HE,S3-1,3,berserker,head,Mão Sừng,"Mão Sừng Huyết Kiếm Hải",660,198,32,3,1.9,0.3,0.4,0,1,807
+S3-1-EY,S3-1,3,berserker,eye,Mắt Ngọc,"Mắt Ngọc Huyết Kiếm Hải",150,85,8,9,4.5,0.4,1.4,0.9,2.1,513
+S3-1-RE,S3-1,3,berserker,relic,Hải Châu,"Hải Châu Huyết Kiếm Hải",449,71,16,8,1.4,0.3,1.7,4.1,0.7,562
+S3-2-WE,S3-2,3,aegis,weapon,Hàm Nanh,"Hàm Nanh Thành Lũy Bích",311,80,0,3,0.9,0,0.2,0.4,0,303
+S3-2-AR,S3-2,3,aegis,armor,Vảy Giáp,"Vảy Giáp Thành Lũy Bích",2362,0,222,0,0,1.2,0.2,0.4,0,1192
+S3-2-TA,S3-2,3,aegis,tail,Vây Đuôi,"Vây Đuôi Thành Lũy Bích",932,15,46,35,0.3,3.6,0.2,0,0,522
+S3-2-HE,S3-2,3,aegis,head,Mão Sừng,"Mão Sừng Thành Lũy Bích",1367,53,111,3,0.5,0.8,0.4,0,0,784
+S3-2-EY,S3-2,3,aegis,eye,Mắt Ngọc,"Mắt Ngọc Thành Lũy Bích",311,23,28,9,1.1,1.2,1.4,0.6,0,319
+S3-2-RE,S3-2,3,aegis,relic,Hải Châu,"Hải Châu Thành Lũy Bích",932,19,55,8,0.3,1.1,1.7,2.8,0,580
+S3-3-WE,S3-3,3,phantom,weapon,Hàm Nanh,"Hàm Nanh Bóng Nước Bích",224,221,0,3,3.9,0,0.2,0,2.1,748
+S3-3-AR,S3-3,3,phantom,armor,Vảy Giáp,"Vảy Giáp Bóng Nước Bích",1700,0,96,0,0,1.6,0.2,0,0,691
+S3-3-TA,S3-3,3,phantom,tail,Vây Đuôi,"Vây Đuôi Bóng Nước Bích",671,42,20,35,1.3,4.7,0.2,0,0,511
+S3-3-HE,S3-3,3,phantom,head,Mão Sừng,"Mão Sừng Bóng Nước Bích",984,147,48,3,1.9,1.1,0.4,0,0.7,813
+S3-3-EY,S3-3,3,phantom,eye,Mắt Ngọc,"Mắt Ngọc Bóng Nước Bích",224,63,12,9,4.5,1.6,1.4,0,1.4,467
+S3-3-RE,S3-3,3,phantom,relic,Hải Châu,"Hải Châu Bóng Nước Bích",671,53,24,8,1.4,1.5,1.7,0,0.4,470
+S3-4-WE,S3-4,3,fortune,weapon,Hàm Nanh,"Hàm Nanh Hải Bảo Bích",213,164,0,3,2.8,0,1.2,0.2,1,572
+S3-4-AR,S3-4,3,fortune,armor,Vảy Giáp,"Vảy Giáp Hải Bảo Bích",1621,0,129,0,0,1.2,1.2,0.2,0,780
+S3-4-TA,S3-4,3,fortune,tail,Vây Đuôi,"Vây Đuôi Hải Bảo Bích",640,31,27,35,0.9,3.6,1.2,0,0,475
+S3-4-HE,S3-4,3,fortune,head,Mão Sừng,"Mão Sừng Hải Bảo Bích",939,109,64,3,1.4,0.8,2.3,0,0.3,758
+S3-4-EY,S3-4,3,fortune,eye,Mắt Ngọc,"Mắt Ngọc Hải Bảo Bích",213,47,16,9,3.3,1.2,8,0.3,0.7,505
+S3-4-RE,S3-4,3,fortune,relic,Hải Châu,"Hải Châu Hải Bảo Bích",640,40,32,8,0.9,1.1,9.1,1.4,0.3,610
+S4-1-WE,S4-1,4,berserker,weapon,Hàm Nanh,"Hàm Nanh Bạo Tẩu Tử Tinh",329,651,0,4,4.8,0,0.4,0.8,5.3,1959
+S4-1-AR,S4-1,4,berserker,armor,Vảy Giáp,"Vảy Giáp Bạo Tẩu Tử Tinh",2501,0,142,0,0,0.8,0.4,0.8,0,1005
+S4-1-TA,S4-1,4,berserker,tail,Vây Đuôi,"Vây Đuôi Bạo Tẩu Tử Tinh",987,124,30,43,1.6,2.4,0.4,0,0,761
+S4-1-HE,S4-1,4,berserker,head,Mão Sừng,"Mão Sừng Bạo Tẩu Tử Tinh",1448,434,71,4,2.4,0.5,0.8,0,1.8,1707
+S4-1-EY,S4-1,4,berserker,eye,Mắt Ngọc,"Mắt Ngọc Bạo Tẩu Tử Tinh",329,186,18,11,5.6,0.8,2.9,1.1,3.5,941
+S4-1-RE,S4-1,4,berserker,relic,Hải Châu,"Hải Châu Bạo Tẩu Tử Tinh",987,155,34,10,1.6,0.8,3.3,4.9,1.2,1026
+S4-2-WE,S4-2,4,aegis,weapon,Hàm Nanh,"Hàm Nanh Giáp Cổ Tử Tinh",638,164,0,4,1.9,0,0.4,0.8,0,619
+S4-2-AR,S4-2,4,aegis,armor,Vảy Giáp,"Vảy Giáp Giáp Cổ Tử Tinh",4846,0,454,0,0,1.9,0.4,0.8,0,2426
+S4-2-TA,S4-2,4,aegis,tail,Vây Đuôi,"Vây Đuôi Giáp Cổ Tử Tinh",1913,31,95,43,0.6,5.9,0.4,0,0,998
+S4-2-HE,S4-2,4,aegis,head,Mão Sừng,"Mão Sừng Giáp Cổ Tử Tinh",2806,109,227,4,0.9,1.3,0.8,0,0,1592
+S4-2-EY,S4-2,4,aegis,eye,Mắt Ngọc,"Mắt Ngọc Giáp Cổ Tử Tinh",638,47,57,11,2.2,1.9,2.9,1.1,0,622
+S4-2-RE,S4-2,4,aegis,relic,Hải Châu,"Hải Châu Giáp Cổ Tử Tinh",1912,39,113,10,0.6,2,3.3,4.9,0,1143
+S4-3-WE,S4-3,4,phantom,weapon,Hàm Nanh,"Hàm Nanh Ảo Ảnh Tử Tinh",488,482,0,4,4.8,0,0.4,0,4.2,1526
+S4-3-AR,S4-3,4,phantom,armor,Vảy Giáp,"Vảy Giáp Ảo Ảnh Tử Tinh",3706,0,210,0,0,1.9,0.4,0,0,1464
+S4-3-TA,S4-3,4,phantom,tail,Vây Đuôi,"Vây Đuôi Ảo Ảnh Tử Tinh",1463,92,44,43,1.6,5.9,0.4,0,0,926
+S4-3-HE,S4-3,4,phantom,head,Mão Sừng,"Mão Sừng Ảo Ảnh Tử Tinh",2145,321,105,4,2.4,1.3,0.8,0,1.4,1694
+S4-3-EY,S4-3,4,phantom,eye,Mắt Ngọc,"Mắt Ngọc Ảo Ảnh Tử Tinh",488,138,26,11,5.6,1.9,2.9,0,2.8,853
+S4-3-RE,S4-3,4,phantom,relic,Hải Châu,"Hải Châu Ảo Ảnh Tử Tinh",1462,115,52,10,1.6,2,3.3,0,0.9,937
+S4-4-WE,S4-4,4,fortune,weapon,Hàm Nanh,"Hàm Nanh Tinh Tú Tử Tinh",468,361,0,4,4.8,0,1.4,0.4,2.1,1196
+S4-4-AR,S4-4,4,fortune,armor,Vảy Giáp,"Vảy Giáp Tinh Tú Tử Tinh",3558,0,283,0,0,1.9,1.4,0.4,0,1668
+S4-4-TA,S4-4,4,fortune,tail,Vây Đuôi,"Vây Đuôi Tinh Tú Tử Tinh",1405,69,59,43,1.6,5.9,1.4,0,0,918
+S4-4-HE,S4-4,4,fortune,head,Mão Sừng,"Mão Sừng Tinh Tú Tử Tinh",2060,241,141,4,2.4,1.3,2.8,0,0.7,1598
+S4-4-EY,S4-4,4,fortune,eye,Mắt Ngọc,"Mắt Ngọc Tinh Tú Tử Tinh",468,103,35,11,5.6,1.9,9.8,0.6,1.4,891
+S4-4-RE,S4-4,4,fortune,relic,Hải Châu,"Hải Châu Tinh Tú Tử Tinh",1405,85,71,10,1.6,2,11.2,2.8,0.4,1130
+S5-1-WE,S5-1,5,berserker,weapon,Hàm Nanh,"Hàm Nanh Viêm Long Huyết Kim",707,1400,0,4,5.7,0,0.8,0.9,6.3,3904
+S5-1-AR,S5-1,5,berserker,armor,Vảy Giáp,"Vảy Giáp Viêm Long Huyết Kim",5372,0,305,0,0,1.6,0.8,0.9,0,2127
+S5-1-TA,S5-1,5,berserker,tail,Vây Đuôi,"Vây Đuôi Viêm Long Huyết Kim",2121,267,64,52,1.9,4.8,0.8,0,0,1541
+S5-1-HE,S5-1,5,berserker,head,Mão Sừng,"Mão Sừng Viêm Long Huyết Kim",3110,934,152,4,2.9,1.1,1.6,0,2.1,3552
+S5-1-EY,S5-1,5,berserker,eye,Mắt Ngọc,"Mắt Ngọc Viêm Long Huyết Kim",707,400,38,13,6.6,1.6,5.7,1.3,4.2,1723
+S5-1-RE,S5-1,5,berserker,relic,Hải Châu,"Hải Châu Viêm Long Huyết Kim",2121,333,76,13,1.9,1.5,6.7,5.9,1.4,1953
+S5-2-WE,S5-2,5,aegis,weapon,Hàm Nanh,"Hàm Nanh Bất Hoại Huyết Kim",1333,342,0,4,3.7,0,0.8,0.9,0,1253
+S5-2-AR,S5-2,5,aegis,armor,Vảy Giáp,"Vảy Giáp Bất Hoại Huyết Kim",10129,0,950,0,0,2.3,0.8,0.9,0,4999
+S5-2-TA,S5-2,5,aegis,tail,Vây Đuôi,"Vây Đuôi Bất Hoại Huyết Kim",3998,65,198,52,1.2,7,0.8,0,0,1889
+S5-2-HE,S5-2,5,aegis,head,Mão Sừng,"Mão Sừng Bất Hoại Huyết Kim",5864,228,475,4,1.8,1.6,1.6,0,0,3289
+S5-2-EY,S5-2,5,aegis,eye,Mắt Ngọc,"Mắt Ngọc Bất Hoại Huyết Kim",1333,98,119,13,4.3,2.3,5.7,1.3,0,1192
+S5-2-RE,S5-2,5,aegis,relic,Hải Châu,"Hải Châu Bất Hoại Huyết Kim",3998,82,237,13,1.3,2.3,6.7,5.9,0,2178
+S5-3-WE,S5-3,5,phantom,weapon,Hàm Nanh,"Hàm Nanh Siêu Thanh Huyết Kim",1040,1029,0,4,5.7,0,0.8,0,6.3,3056
+S5-3-AR,S5-3,5,phantom,armor,Vảy Giáp,"Vảy Giáp Siêu Thanh Huyết Kim",7904,0,448,0,0,2.3,0.8,0,0,3072
+S5-3-TA,S5-3,5,phantom,tail,Vây Đuôi,"Vây Đuôi Siêu Thanh Huyết Kim",3120,196,93,52,1.9,7,0.8,0,0,1733
+S5-3-HE,S5-3,5,phantom,head,Mão Sừng,"Mão Sừng Siêu Thanh Huyết Kim",4576,686,224,4,2.9,1.6,1.6,0,2.1,3495
+S5-3-EY,S5-3,5,phantom,eye,Mắt Ngọc,"Mắt Ngọc Siêu Thanh Huyết Kim",1040,294,56,13,6.6,2.3,5.7,0,4.2,1566
+S5-3-RE,S5-3,5,phantom,relic,Hải Châu,"Hải Châu Siêu Thanh Huyết Kim",3119,245,112,13,1.9,2.3,6.7,0,1.4,1878
+S5-4-WE,S5-4,5,fortune,weapon,Hàm Nanh,"Hàm Nanh Hoàng Kim Phú Quý",1025,789,0,4,5.7,0,1.7,0.9,4.2,2457
+S5-4-AR,S5-4,5,fortune,armor,Vảy Giáp,"Vảy Giáp Hoàng Kim Phú Quý",7788,0,618,0,0,2.3,1.7,0.9,0,3570
+S5-4-TA,S5-4,5,fortune,tail,Vây Đuôi,"Vây Đuôi Hoàng Kim Phú Quý",3074,150,129,52,1.9,7,1.7,0,0,1729
+S5-4-HE,S5-4,5,fortune,head,Mão Sừng,"Mão Sừng Hoàng Kim Phú Quý",4509,526,309,4,2.9,1.6,3.3,0,1.4,3343
+S5-4-EY,S5-4,5,fortune,eye,Mắt Ngọc,"Mắt Ngọc Hoàng Kim Phú Quý",1025,225,77,13,6.6,2.3,11.5,1.3,2.8,1561
+S5-4-RE,S5-4,5,fortune,relic,Hải Châu,"Hải Châu Hoàng Kim Phú Quý",3074,188,155,13,1.9,2.3,13.1,5.4,0.9,2140
+S6-1-WE,S6-1,6,berserker,weapon,Hàm Nanh,"Hàm Nanh Diệt Thế Hắc Diệu",1480,2930,0,5,6.6,0,1.6,1,7.3,7819
+S6-1-AR,S6-1,6,berserker,armor,Vảy Giáp,"Vảy Giáp Diệt Thế Hắc Diệu",11248,0,638,0,0,2.7,1.6,1,0,4400
+S6-1-TA,S6-1,6,berserker,tail,Vây Đuôi,"Vây Đuôi Diệt Thế Hắc Diệu",4440,558,133,60,2.2,8.1,1.6,0,0,3066
+S6-1-HE,S6-1,6,berserker,head,Mão Sừng,"Mão Sừng Diệt Thế Hắc Diệu",6512,1954,319,5,3.3,1.8,3.3,0,2.4,7287
+S6-1-EY,S6-1,6,berserker,eye,Mắt Ngọc,"Mắt Ngọc Diệt Thế Hắc Diệu",1480,837,80,15,7.7,2.7,11.5,1.6,4.9,3256
+S6-1-RE,S6-1,6,berserker,relic,Hải Châu,"Hải Châu Diệt Thế Hắc Diệu",4440,698,159,15,2.2,2.7,13.3,6.8,1.6,3771
+S6-2-WE,S6-2,6,aegis,weapon,Hàm Nanh,"Hàm Nanh Pha Lê Hắc Diệu",2743,704,0,5,6.6,0,1.6,1,0,2521
+S6-2-AR,S6-2,6,aegis,armor,Vảy Giáp,"Vảy Giáp Pha Lê Hắc Diệu",20849,0,1955,0,0,2.7,1.6,1,0,10200
+S6-2-TA,S6-2,6,aegis,tail,Vây Đuôi,"Vây Đuôi Pha Lê Hắc Diệu",8230,134,407,60,2.2,8.1,1.6,0,0,3649
+S6-2-HE,S6-2,6,aegis,head,Mão Sừng,"Mão Sừng Pha Lê Hắc Diệu",12071,470,977,5,3.3,1.8,3.3,0,0,6714
+S6-2-EY,S6-2,6,aegis,eye,Mắt Ngọc,"Mắt Ngọc Pha Lê Hắc Diệu",2743,201,244,15,7.7,2.7,11.5,1.6,0,2310
+S6-2-RE,S6-2,6,aegis,relic,Hải Châu,"Hải Châu Pha Lê Hắc Diệu",8231,168,489,15,2.2,2.7,13.3,6.8,0,4206
+S6-3-WE,S6-3,6,phantom,weapon,Hàm Nanh,"Hàm Nanh Vô Ảnh Hắc Diệu",2175,2153,0,5,6.6,0,1.6,0,7.3,6072
+S6-3-AR,S6-3,6,phantom,armor,Vảy Giáp,"Vảy Giáp Vô Ảnh Hắc Diệu",16528,0,937,0,0,2.7,1.6,0,0,6364
+S6-3-TA,S6-3,6,phantom,tail,Vây Đuôi,"Vây Đuôi Vô Ảnh Hắc Diệu",6524,410,195,60,2.2,8.1,1.6,0,0,3343
+S6-3-HE,S6-3,6,phantom,head,Mão Sừng,"Mão Sừng Vô Ảnh Hắc Diệu",9569,1436,469,5,3.3,1.8,3.3,0,2.4,7136
+S6-3-EY,S6-3,6,phantom,eye,Mắt Ngọc,"Mắt Ngọc Vô Ảnh Hắc Diệu",2175,615,117,15,7.7,2.7,11.5,0,4.9,2924
+S6-3-RE,S6-3,6,phantom,relic,Hải Châu,"Hải Châu Vô Ảnh Hắc Diệu",6524,513,235,15,2.2,2.7,13.3,0,1.6,3761
+S6-4-WE,S6-4,6,fortune,weapon,Hàm Nanh,"Hàm Nanh Thần Bảo Hắc Diệu",2182,1680,0,5,6.6,0,1.9,1,7.3,4979
+S6-4-AR,S6-4,6,fortune,armor,Vảy Giáp,"Vảy Giáp Thần Bảo Hắc Diệu",16584,0,1317,0,0,2.7,1.9,1,0,7481
+S6-4-TA,S6-4,6,fortune,tail,Vây Đuôi,"Vây Đuôi Thần Bảo Hắc Diệu",6546,320,274,60,2.2,8.1,1.9,0,0,3358
+S6-4-HE,S6-4,6,fortune,head,Mão Sừng,"Mão Sừng Thần Bảo Hắc Diệu",9601,1120,659,5,3.3,1.8,3.8,0,2.4,6926
+S6-4-EY,S6-4,6,fortune,eye,Mắt Ngọc,"Mắt Ngọc Thần Bảo Hắc Diệu",2182,480,165,15,7.7,2.7,13.3,1.6,4.9,2824
+S6-4-RE,S6-4,6,fortune,relic,Hải Châu,"Hải Châu Thần Bảo Hắc Diệu",6547,401,329,15,2.2,2.7,15.2,6.8,1.6,4032
+S7-1-WE,S7-1,7,berserker,weapon,Hàm Nanh,"Hàm Nanh Vô Thượng Hỏa Ngục",3095,6128,0,6,7.5,0,2.1,1.2,8.3,15920
+S7-1-AR,S7-1,7,berserker,armor,Vảy Giáp,"Vảy Giáp Vô Thượng Hỏa Ngục",23525,0,1334,0,0,3.1,2.1,1.2,0,9077
+S7-1-TA,S7-1,7,berserker,tail,Vây Đuôi,"Vây Đuôi Vô Thượng Hỏa Ngục",9286,1167,278,68,2.5,9.2,2.1,0,0,6056
+S7-1-HE,S7-1,7,berserker,head,Mão Sừng,"Mão Sừng Vô Thượng Hỏa Ngục",13620,4085,667,6,3.8,2.1,4.3,0,2.8,14992
+S7-1-EY,S7-1,7,berserker,eye,Mắt Ngọc,"Mắt Ngọc Vô Thượng Hỏa Ngục",3095,1751,167,17,8.8,3.1,15,1.8,5.5,6177
+S7-1-RE,S7-1,7,berserker,relic,Hải Châu,"Hải Châu Vô Thượng Hỏa Ngục",9286,1460,333,17,2.4,3,17.4,7.6,1.8,7277
+S7-2-WE,S7-2,7,aegis,weapon,Hàm Nanh,"Hàm Nanh Thần Thuẫn Huyền Vũ",5688,1460,0,6,7.5,0,2.1,1.2,0,5022
+S7-2-AR,S7-2,7,aegis,armor,Vảy Giáp,"Vảy Giáp Thần Thuẫn Huyền Vũ",43230,0,4052,0,0,3.1,2.1,1.2,0,21023
+S7-2-TA,S7-2,7,aegis,tail,Vây Đuôi,"Vây Đuôi Thần Thuẫn Huyền Vũ",17064,278,844,68,2.5,9.2,2.1,0,0,7218
+S7-2-HE,S7-2,7,aegis,head,Mão Sừng,"Mão Sừng Thần Thuẫn Huyền Vũ",25028,973,2026,6,3.8,2.1,4.3,0,0,13748
+S7-2-EY,S7-2,7,aegis,eye,Mắt Ngọc,"Mắt Ngọc Thần Thuẫn Huyền Vũ",5688,417,507,17,8.8,3.1,15,1.8,0,4322
+S7-2-RE,S7-2,7,aegis,relic,Hải Châu,"Hải Châu Thần Thuẫn Huyền Vũ",17065,348,1013,17,2.4,3,17.4,7.6,0,8166
+S7-3-WE,S7-3,7,phantom,weapon,Hàm Nanh,"Hàm Nanh Thần Phong Hải Vương",4521,4476,0,6,7.5,0,2.1,0,8.3,12227
+S7-3-AR,S7-3,7,phantom,armor,Vảy Giáp,"Vảy Giáp Thần Phong Hải Vương",34360,0,1948,0,0,3.1,2.1,0,0,13138
+S7-3-TA,S7-3,7,phantom,tail,Vây Đuôi,"Vây Đuôi Thần Phong Hải Vương",13563,852,406,68,2.5,9.2,2.1,0,0,6599
+S7-3-HE,S7-3,7,phantom,head,Mão Sừng,"Mão Sừng Thần Phong Hải Vương",19892,2984,974,6,3.8,2.1,4.3,0,2.8,14589
+S7-3-EY,S7-3,7,phantom,eye,Mắt Ngọc,"Mắt Ngọc Thần Phong Hải Vương",4521,1279,244,17,8.8,3.1,15,0,5.5,5511
+S7-3-RE,S7-3,7,phantom,relic,Hải Châu,"Hải Châu Thần Phong Hải Vương",13563,1065,487,17,2.4,3,17.4,0,1.8,7435
+S7-4-WE,S7-4,7,fortune,weapon,Hàm Nanh,"Hàm Nanh Thiên Lộc Tinh Hải",4579,3526,0,6,7.5,0,2.1,1.2,8.3,10002
+S7-4-AR,S7-4,7,fortune,armor,Vảy Giáp,"Vảy Giáp Thiên Lộc Tinh Hải",34804,0,2763,0,0,3.1,2.1,1.2,0,15560
+S7-4-TA,S7-4,7,fortune,tail,Vây Đuôi,"Vây Đuôi Thiên Lộc Tinh Hải",13738,672,576,68,2.5,9.2,2.1,0,0,6682
+S7-4-HE,S7-4,7,fortune,head,Mão Sừng,"Mão Sừng Thiên Lộc Tinh Hải",20150,2351,1382,6,3.8,2.1,4.3,0,2.8,14269
+S7-4-EY,S7-4,7,fortune,eye,Mắt Ngọc,"Mắt Ngọc Thiên Lộc Tinh Hải",4579,1008,345,17,8.8,3.1,15,1.8,5.5,5219
+S7-4-RE,S7-4,7,fortune,relic,Hải Châu,"Hải Châu Thiên Lộc Tinh Hải",13739,839,691,17,2.4,3,17.4,7.6,1.8,7769

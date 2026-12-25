@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="76" viewBox="0 0 320 76">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffed96"/>
+      <stop offset="28%" stop-color="#f2bf49"/>
+      <stop offset="72%" stop-color="#cc8d24"/>
+      <stop offset="100%" stop-color="#965e11"/>
+    </linearGradient>
+    <linearGradient id="br" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f7dca1"/>
+      <stop offset="50%" stop-color="#9c7036"/>
+      <stop offset="100%" stop-color="#5e4019"/>
+    </linearGradient>
+  </defs>
+  <!-- Outer dark ink + beveled bronze octagon -->
+  <polygon points="22,3 298,3 317,22 317,54 298,73 22,73 3,54 3,22" fill="#231405"/>
+  <polygon points="24,6 296,6 313,23 313,53 296,70 24,70 7,53 7,23" fill="url(#br)"/>
+  <polygon points="27,10 293,10 307,25 307,51 293,66 27,66 13,51 13,25" fill="url(#bg)"/>
+  <polygon points="29,12 291,12 303,26 303,36 17,36 17,26" fill="#ffffff" opacity="0.22"/>
+  <polygon points="29,13 291,13 304,26 304,50 291,63 29,63 16,50 16,26" fill="none" stroke="#fff3c4" stroke-width="1.5" opacity="0.65"/>
+  <!-- Left sword emblem pointing right -->
+  <g transform="translate(36,38)" stroke="#3d2206" stroke-width="2" stroke-linejoin="round">
+    <path d="M0,0 L12,0" stroke="#7d4c14" stroke-width="4" stroke-linecap="round"/>
+    <path d="M12,-8 L12,8" stroke="#6f430d" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M14,-3 L44,-3 L52,0 L44,3 L14,3 Z" fill="#b57a28"/>
+  </g>
+  <!-- Right sword emblem pointing left -->
+  <g transform="translate(284,38) scale(-1,1)" stroke="#3d2206" stroke-width="2" stroke-linejoin="round">
+    <path d="M0,0 L12,0" stroke="#7d4c14" stroke-width="4" stroke-linecap="round"/>
+    <path d="M12,-8 L12,8" stroke="#6f430d" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M14,-3 L44,-3 L52,0 L44,3 L14,3 Z" fill="#b57a28"/>
+  </g>
+</svg>

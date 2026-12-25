@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Vực Thẳm Sinh Tồn</title>
+  <link rel="icon" type="image/png" href="assets/fish/player/P7-03.png" />
+  <link rel="stylesheet" href="css/style.css?v=19" />
+</head>
+<body>
+  <div id="viewport">
+    <div id="stage">
+      <!-- ==================== AUTH SCREEN (LOGIN / REGISTER) ==================== -->
+      <div id="auth-screen" class="screen auth-screen active">
+        <div class="auth-backdrop"></div>
+        <div class="ornate-card auth-card">
+          <div class="auth-logo-row">
+            <img src="assets/fish/player/P7-03.png" alt="Vực Thẳm Sinh Tồn" class="auth-fish-logo" />
+            <div>
+              <h1 class="auth-title">VỰC THẲM SINH TỒN</h1>
+              <div class="auth-subtitle">ĐẠI DƯƠNG SINH TỒN • SĂN BOSS • ĐÚC TRANG BỊ 15 SAO</div>
+            </div>
+          </div>
+
+          <div class="tab-bar" style="margin:4px 0 8px 0">
+            <button class="btn-tab active-gold" id="auth-tab-login" type="button" style="min-width:160px;height:38px">ĐĂNG NHẬP</button>
+            <button class="btn-tab" id="auth-tab-reg" type="button" style="min-width:160px;height:38px">ĐĂNG KÝ</button>
+          </div>
+
+          <form id="auth-form" class="auth-form" autocomplete="off">
+            <div class="auth-field">
+              <label for="auth-user">Tên tài khoản</label>
+              <input class="text-input" id="auth-user" type="text" maxlength="20" placeholder="Ví dụ: thosanbien (3–20 ký tự không dấu)" required />
+            </div>
+            <div class="auth-field hidden" id="auth-disp-wrap">
+              <label for="auth-disp">Tên hiển thị trong game</label>
+              <input class="text-input" id="auth-disp" type="text" maxlength="24" placeholder="Ví dụ: Thợ Săn Biển" />
+            </div>
+            <div class="auth-field">
+              <label for="auth-pass">Mật khẩu</label>
+              <input class="text-input" id="auth-pass" type="password" maxlength="40" placeholder="Nhập mật khẩu (tối thiểu 6 ký tự)" required />
+            </div>
+            <div class="auth-field hidden" id="auth-pass2-wrap">
+              <label for="auth-pass2">Nhập lại mật khẩu</label>
+              <input class="text-input" id="auth-pass2" type="password" maxlength="40" placeholder="Xác nhận lại mật khẩu" />
+            </div>
+
+            <div class="auth-error hidden" id="auth-error"></div>
+            <button class="btn-gold full" id="auth-submit" type="submit" style="height:46px;font-size:16px;margin-top:4px">ĐĂNG NHẬP VÀO GAME</button>
+          </form>
+
+          <div class="auth-foot-hint">
+            Đồng bộ dữ liệu tài khoản trực tuyến • BXH Đại Dương • Bể Cá 3D Sinh Động
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== HOME AQUARIUM SCREEN ==================== -->
+      <div id="home-screen" class="screen">
+        <!-- TOP BAR -->
+        <header class="top-bar">
+          <!-- Left: Clickable Avatar + LV Badge + EXP Bar + Admin GM Button -->
+          <div class="top-left-group">
+            <div class="profile-cluster" id="btn-open-profile" role="button" tabindex="0" title="Nhấn để mở Hồ Sơ Nhân Vật & Đổi Avatar">
+              <div class="avatar-ring frame-default" id="hud-avatar-wrap">
+                <img src="assets/ui/avatars/av_01.png" alt="Avatar" class="avatar-img" id="hud-avatar-img" />
+                <div class="lv-ribbon" id="hud-lv">LV.1</div>
+              </div>
+              <div class="exp-wrap">
+                <div class="exp-track"><div class="exp-fill" id="hud-exp-fill" style="width: 30%"></div></div>
+                <div class="exp-sub" id="hud-player-name">Thợ Săn Biển</div>
+              </div>
+            </div>
+            <button class="btn-gm-badge hidden" id="btn-open-gm" type="button" title="Mở bảng Quản Trị Viên (GM Panel)">GM</button>
+          </div>
+
+          <!-- Center: Beveled Trapezoid Menu Tray (6 NEW Circular-Gem Icons) -->
+          <nav class="top-tray" aria-label="Menu chính">
+            <div class="top-tray-inner">
+              <button class="nav-tile" data-modal="Cửa hàng"><img src="assets/ui/icons/nav_shop.png?v=9" alt="" /><span>CỬA HÀNG</span></button>
+              <button class="nav-tile" data-modal="Rèn"><img src="assets/ui/icons/nav_forge.png?v=9" alt="" /><span>RÈN</span></button>
+              <button class="nav-tile" data-modal="Trang bị"><img src="assets/ui/icons/nav_equipment.png?v=9" alt="" /><span>TRANG BỊ</span></button>
+              <button class="nav-tile" data-modal="Nhiệm vụ"><img src="assets/ui/icons/nav_quests.png?v=9" alt="" /><span>NHIỆM VỤ</span></button>
+              <button class="nav-tile" data-modal="Thư"><img src="assets/ui/icons/nav_mail.png?v=9" alt="" /><span>THƯ</span></button>
+              <button class="nav-tile" data-modal="Cài đặt"><img src="assets/ui/icons/nav_settings.png?v=9" alt="" /><span>CÀI ĐẶT</span></button>
+            </div>
+          </nav>
+
+          <!-- Right: Gold & Diamond Currency Pills -->
+          <div class="currency-cluster">
+            <div class="currency-pill" title="Vàng">
+              <img src="assets/ui/cur_gold_coin.svg" alt="Vàng" />
+              <span id="hud-gold">12,450</span>
+            </div>
+            <div class="currency-pill" title="Kim Cương">
+              <img src="assets/ui/cur_diamond_gem.svg" alt="Kim Cương" />
+              <span id="hud-gems">320</span>
+            </div>
+          </div>
+        </header>
+
+        <!-- MIDDLE SPLIT: 2x2 CHESTS LEFT | AQUARIUM VIEWPORT + CHIẾN RIGHT -->
+        <main class="home-main">
+          <!-- Left: Ornate Chest Panel (clean 2x2 grid, no logo, no subtitle) -->
+          <section class="chest-panel">
+            <span class="corner-rivet tl"></span>
+            <span class="corner-rivet tr"></span>
+            <span class="corner-rivet bl"></span>
+            <span class="corner-rivet br"></span>
+            <span class="corner-pearl tl"></span>
+            <span class="corner-pearl tr"></span>
+            <span class="corner-pearl bl"></span>
+            <span class="corner-pearl br"></span>
+            <div class="chest-grid" id="chest-grid"></div>
+          </section>
+
+          <!-- Right: Framed Sunlit Aquarium + Overlapping Octagon Gold CHIẾN Button -->
+          <section class="aquarium-wrap">
+            <div class="aquarium-frame">
+              <canvas id="home-tank-canvas"></canvas>
+              <div class="aq-inner-glow"></div>
+              <span class="aq-bracket tl"></span>
+              <span class="aq-bracket tr"></span>
+              <span class="aq-bracket bl"></span>
+              <span class="aq-bracket br"></span>
+
+              <div class="aq-fish-pill">
+                <div class="aq-fish-name" id="hud-fish-name">Cá Bảy Màu Xanh (Bậc 0)</div>
+                <div class="aq-fish-stats" id="hud-fish-stats">Lực chiến 650 • HP 233 • ATK 29 • DEF 13</div>
+                <div class="aq-care-meters">
+                  <div class="aq-meter">
+                    <span class="aq-m-lbl">❤️ Độ vui <b id="hud-tank-happy">85%</b></span>
+                    <div class="aq-m-track"><div class="aq-m-fill happy" id="hud-tank-happy-bar" style="width:85%"></div></div>
+                  </div>
+                  <div class="aq-meter">
+                    <span class="aq-m-lbl">🍤 Độ no <b id="hud-tank-hunger">70%</b></span>
+                    <div class="aq-m-track"><div class="aq-m-fill hunger" id="hud-tank-hunger-bar" style="width:70%"></div></div>
+                  </div>
+                  <div class="aq-meter">
+                    <span class="aq-m-lbl">✨ Độ sạch <b id="hud-tank-clean">92%</b></span>
+                    <div class="aq-m-track"><div class="aq-m-fill clean" id="hud-tank-clean-bar" style="width:92%"></div></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Left Floating Tank Slots Dock (Max 3 Fish!) -->
+              <aside class="tank-slots-dock" id="tank-slots-dock" aria-label="Bể cá tối đa 3 con">
+                <div class="tank-dock-title" id="tank-dock-title">BỂ CÁ 1/3</div>
+                <div class="tank-slot-list" id="tank-slot-list"></div>
+              </aside>
+
+              <!-- Right Floating Interactive Care Action Dock (4 Painted Buttons) -->
+              <aside class="tank-actions-dock" aria-label="Tương tác với cá">
+                <button class="tank-act-btn" id="btn-tank-feed" type="button" title="Cho cá ăn (+Độ no, +Vàng, +EXP)">
+                  <span class="tank-food-badge" id="tank-food-badge">x12</span>
+                  <img src="assets/ui/tank/tank_feed.png?v=13" alt="" />
+                  <span>CHO ĂN</span>
+                </button>
+                <button class="tank-act-btn" id="btn-tank-poke" type="button" title="Chọc cá trong bể (+Độ vui)">
+                  <img src="assets/ui/tank/tank_poke.png?v=13" alt="" />
+                  <span>CHỌC</span>
+                </button>
+                <button class="tank-act-btn" id="btn-tank-pet" type="button" title="Vuốt ve cá (+Độ vui, +Vàng)">
+                  <img src="assets/ui/tank/tank_pet.png?v=13" alt="" />
+                  <span>VUỐT VE</span>
+                </button>
+                <button class="tank-act-btn" id="btn-tank-clean" type="button" title="Dọn sạch vết ố vàng bể cá (+Độ vui, +Vàng)">
+                  <span class="tank-dirty-badge hidden" id="tank-dirty-badge">Ố VÀNG!</span>
+                  <img src="assets/ui/tank/tank_clean.png?v=13" alt="" />
+                  <span>DỌN BỂ</span>
+                </button>
+              </aside>
+
+              <!-- Inline Companion Fish Picker Popup -->
+              <div class="tank-picker-pop hidden" id="tank-picker-pop">
+                <div class="ornate-card tank-picker-card">
+                  <div class="tank-picker-head">
+                    <span>THẢ THÊM CÁ VÀO BỂ (TỐI ĐA 3 CON)</span>
+                    <button class="btn-close-red" id="tank-picker-close" type="button" style="width:28px;height:26px;font-size:13px">✕</button>
+                  </div>
+                  <div class="tank-picker-grid" id="tank-picker-grid"></div>
+                </div>
+              </div>
+
+              <div class="aq-fish-passive" id="hud-fish-passive"></div>
+            </div>
+
+            <button class="btn-battle-hex" id="btn-play-ocean" type="button">
+              <span class="sword-l" aria-hidden="true"></span>
+              <span class="battle-txt">CHIẾN</span>
+              <span class="sword-r" aria-hidden="true"></span>
+            </button>
+          </section>
+        </main>
+
+        <!-- BOTTOM BAR (8 Circular-Gem Icons including Bạn Bè!) -->
+        <footer class="bottom-bar">
+          <button class="nav-tile" data-modal="Bảng xếp hạng"><img src="assets/ui/icons/nav_rank.png?v=11" alt="" /><span>XẾP HẠNG</span></button>
+          <button class="nav-tile" data-modal="Kênh chat"><img src="assets/ui/icons/nav_chat.png?v=11" alt="" /><span>CHAT</span></button>
+          <button class="nav-tile" data-modal="Bạn bè"><img src="assets/ui/icons/nav_friends.png?v=11" alt="" /><span>BẠN BÈ</span></button>
+          <button class="nav-tile" data-modal="Bang Hội"><img src="assets/ui/icons/nav_guild.png?v=11" alt="" /><span>BANG HỘI</span></button>
+          <button class="nav-tile" data-modal="Danh Hiệu"><img src="assets/ui/icons/nav_titles.png?v=11" alt="" /><span>DANH HIỆU</span></button>
+          <button class="nav-tile" data-modal="Bộ Sưu Tập"><img src="assets/ui/icons/nav_collection.png?v=11" alt="" /><span>SƯU TẬP</span></button>
+          <button class="nav-tile" data-modal="Sự kiện"><img src="assets/ui/icons/nav_events.png?v=11" alt="" /><span>SỰ KIỆN</span></button>
+          <button class="nav-tile" data-modal="Cá"><img src="assets/ui/icons/nav_fish.png?v=11" alt="" /><span>CÁ</span></button>
+        </footer>
+
+        <!-- MODAL OVERLAY (Strictly framed between Top & Bottom bars) -->
+        <div id="modal-backdrop" class="modal-backdrop hidden">
+          <div class="modal-window" id="modal-window" role="dialog" aria-modal="true">
+            <div class="modal-header" id="modal-header">
+              <button class="modal-back-btn hidden" id="modal-back" type="button">‹ QUAY LẠI</button>
+              <div class="modal-title-group" id="modal-title-group">
+                <img id="modal-icon" src="assets/ui/icons/nav_equipment.png?v=9" alt="" />
+                <h2 id="modal-title">TRANG BỊ</h2>
+              </div>
+              <button class="btn-close-red" id="modal-close" type="button" aria-label="Đóng">✕</button>
+            </div>
+            <div class="modal-body" id="modal-body"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== OCEAN SURVIVAL SCREEN ==================== -->
+      <div id="ocean-screen" class="screen">
+        <canvas id="ocean-canvas"></canvas>
+
+        <!-- Top-Left Combat HUD -->
+        <div class="ocean-hud-tl bronze-box">
+          <div class="bar-row">
+            <span class="bar-lbl">HP</span>
+            <div class="bar-track"><div class="bar-fill hp" id="oc-hp-fill"></div><span class="bar-val" id="oc-hp-txt"></span></div>
+          </div>
+          <div class="bar-row">
+            <span class="bar-lbl">LAO</span>
+            <div class="bar-track sm"><div class="bar-fill boost" id="oc-st-fill"></div></div>
+          </div>
+          <div class="oc-meta">
+            <div class="oc-score" id="oc-score">Điểm: 0 • Vàng +0</div>
+            <div class="oc-depth" id="oc-depth">0m • Vùng Nước Nông</div>
+            <div class="oc-bag" id="oc-bag">Sao Biển: 0 • Rương mang theo: 0</div>
+          </div>
+        </div>
+
+        <!-- Top-Center Zone Banner -->
+        <div class="ocean-zone-banner" id="oc-zone-banner">VÙNG NƯỚC NÔNG (0m – 350m)</div>
+
+        <!-- Top-Right Async Leaderboard & Safe HOME Button -->
+        <div class="ocean-hud-tr">
+          <div class="bronze-box oc-lb" id="oc-lb"></div>
+          <button class="btn-green oc-home-btn" id="oc-btn-home" type="button">
+            <img src="assets/ui/btn_home_anchor.svg" alt="" /> VỀ NHÀ (100% ĐIỂM)
+          </button>
+        </div>
+
+        <!-- Bottom-Left Minimap & Touch Virtual Joystick -->
+        <div class="ocean-minimap bronze-box">
+          <canvas id="minimap-canvas" width="180" height="64"></canvas>
+        </div>
+        <div class="touch-joy-zone" id="touch-joy-zone">
+          <div class="joy-base" id="joy-base"><div class="joy-knob" id="joy-knob"></div></div>
+        </div>
+
+        <!-- Bottom-Right Combat Controls (Auto + Settings + Dash) -->
+        <div class="ocean-hud-br">
+          <button class="btn-tab oc-ctrl-btn" id="oc-btn-auto" type="button">AUTO: TẮT</button>
+          <button class="btn-tab oc-ctrl-btn sm" id="oc-btn-auto-cfg" type="button">CÀI ĐẶT</button>
+          <button class="btn-cyan oc-dash-btn" id="oc-btn-dash" type="button">LAO</button>
+        </div>
+
+        <!-- Auto-Battle Settings Popup -->
+        <div class="oc-popup hidden" id="oc-auto-popup">
+          <div class="bronze-box oc-popup-card">
+            <h3 class="gold-h3">CÀI ĐẶT TỰ ĐÁNH (AUTO-BATTLE)</h3>
+            <label class="chk-row"><input type="checkbox" id="auto-skip-pack" /> Không tự đánh cá đi theo bầy đàn</label>
+            <label class="chk-row"><input type="checkbox" id="auto-skip-boss" /> Không tự lao vào Boss & Boss Ẩn</label>
+            <label class="chk-row"><input type="checkbox" id="auto-pref-star" /> Ưu tiên nhặt Sao Biển & Rương mở sẵn</label>
+            <label class="chk-row"><input type="checkbox" id="auto-flank" /> Vòng ra sau lưng cắn đuôi/thân (+20% sát thương)</label>
+            <div class="slider-row">
+              <span>Tự về nhà khi HP dưới: <b id="auto-hp-val">25%</b></span>
+              <input type="range" id="auto-retreat-hp" min="0" max="60" step="5" value="25" />
+            </div>
+            <button class="btn-gold full" id="oc-auto-close" type="button">XONG</button>
+          </div>
+        </div>
+
+        <!-- Run Summary Popup -->
+        <div class="oc-popup hidden" id="oc-summary-popup">
+          <div class="bronze-box oc-popup-card summary">
+            <h3 class="gold-h3" id="oc-sum-title">HOÀN THÀNH CHUYẾN ĐI SĂN</h3>
+            <div id="oc-sum-body" class="sum-body"></div>
+            <button class="btn-gold full" id="oc-sum-home" type="button">QUAY VỀ HỒ CÁ TẠI GIA</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- GLOBAL TOAST -->
+      <div id="toast" class="toast hidden"></div>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js?v=19"></script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="ic_shop_goldRim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff8c9"/>
+      <stop offset="18%" stop-color="#f5cf5e"/>
+      <stop offset="46%" stop-color="#b57d1e"/>
+      <stop offset="68%" stop-color="#6b430b"/>
+      <stop offset="86%" stop-color="#dfa93a"/>
+      <stop offset="100%" stop-color="#fff1a6"/>
+    </linearGradient>
+    <linearGradient id="ic_shop_goldIn" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5c3807"/>
+      <stop offset="50%" stop-color="#c9952a"/>
+      <stop offset="100%" stop-color="#3c2303"/>
+    </linearGradient>
+    <linearGradient id="ic_shop_glass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3d2e14"/>
+      <stop offset="52%" stop-color="#1b2430"/>
+      <stop offset="100%" stop-color="#05111c"/>
+    </linearGradient>
+    <radialGradient id="ic_shop_aura" cx="50%" cy="38%" r="58%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.52"/>
+      <stop offset="55%" stop-color="#fbbf24" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#fbbf24" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ic_shop_vignette" cx="50%" cy="50%" r="65%">
+      <stop offset="62%" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.58"/>
+    </radialGradient>
+    <radialGradient id="ic_shop_rivet" cx="35%" cy="30%" r="65%">
+      <stop offset="0%" stop-color="#fffbe0"/>
+      <stop offset="45%" stop-color="#f1c047"/>
+      <stop offset="100%" stop-color="#6f4609"/>
+    </radialGradient>
+    <linearGradient id="ic_shop_sheen" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="ic_shop_drop" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#010810" flood-opacity="0.72"/>
+    </filter>
+    <filter id="ic_shop_glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="ic_shop_clip">
+      <polygon points="44,24 212,24 232,44 232,212 212,232 44,232 24,212 24,44"/>
+    </clipPath>
+  </defs>
+  <!-- Outer chamfered metallic frame shadow & bezel -->
+  <polygon points="36,12 220,12 244,36 244,220 220,244 36,244 12,220 12,36" fill="#01060b" opacity="0.55" transform="translate(0,5)"/>
+  <polygon points="36,10 220,10 246,36 246,220 220,246 36,246 10,220 10,36" fill="url(#ic_shop_goldRim)"/>
+  <polygon points="41,19 215,19 237,41 237,215 215,237 41,237 19,215 19,41" fill="url(#ic_shop_goldIn)"/>
+  <!-- Inner deep ocean glass plate -->
+  <polygon points="44,24 212,24 232,44 232,212 212,232 44,232 24,212 24,44" fill="url(#ic_shop_glass)"/>
+  <g clip-path="url(#ic_shop_clip)">
+    <!-- Subtle caustic water light arcs -->
+    <ellipse cx="90" cy="40" rx="115" ry="44" fill="#fbbf24" opacity="0.16" transform="rotate(-12 90 40)"/>
+    <path d="M18,165 Q90,130 140,175 T248,145 L248,250 L18,250 Z" fill="#00121e" opacity="0.38"/>
+    <path d="M16,66 Q80,46 146,72 T246,56" fill="none" stroke="#9be7ff" stroke-opacity="0.14" stroke-width="5"/>
+    <!-- Central subject light aura -->
+    <polygon points="24,24 232,24 232,232 24,232" fill="url(#ic_shop_aura)"/>
+    <!-- Crisp main artwork -->
+    <g filter="url(#ic_shop_drop)">
+      
+    <defs>
+      <linearGradient id="sh_wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#c97d2e"/><stop offset="55%" stop-color="#854512"/><stop offset="100%" stop-color="#451f05"/></linearGradient>
+      <linearGradient id="sh_gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff6bd"/><stop offset="50%" stop-color="#f5b82e"/><stop offset="100%" stop-color="#8f5807"/></linearGradient>
+      <radialGradient id="sh_gem" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#a7f3d0"/><stop offset="45%" stop-color="#10b981"/><stop offset="100%" stop-color="#064e3b"/></radialGradient>
+    </defs>
+    <!-- Back basket handle -->
+    <path d="M84,96 V70 C84,42 172,42 172,70 V96" fill="none" stroke="url(#sh_gold)" stroke-width="11" stroke-linecap="round"/>
+    <!-- Overflowing coins & emerald jewel -->
+    <ellipse cx="102" cy="96" rx="22" ry="12" fill="url(#sh_gold)" stroke="#78350f" stroke-width="2"/>
+    <ellipse cx="152" cy="95" rx="24" ry="13" fill="url(#sh_gold)" stroke="#78350f" stroke-width="2"/>
+    <polygon points="128,58 148,80 128,108 108,80" fill="url(#sh_gem)" stroke="#ecfdf5" stroke-width="2.5"/>
+    <polygon points="128,58 148,80 128,82" fill="#d1fae5" opacity="0.55"/>
+    <!-- Main sculpted chest-cart body -->
+    <path d="M52,96 H204 L188,188 H68 Z" fill="url(#sh_wood)" stroke="url(#sh_gold)" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M56,120 H200" stroke="url(#sh_gold)" stroke-width="9"/>
+    <path d="M74,98 L82,186 M182,98 L174,186" stroke="url(#sh_gold)" stroke-width="7"/>
+    <!-- Front embossed coin medallion -->
+    <circle cx="128" cy="148" r="24" fill="#6b3b06"/>
+    <circle cx="128" cy="146" r="22" fill="url(#sh_gold)" stroke="#fff7c2" stroke-width="2.5"/>
+    <text x="128" y="155" text-anchor="middle" font-size="27" font-weight="900" fill="#5c2d06" font-family="Georgia,serif">$</text>
+    <ellipse cx="120" cy="138" rx="8" ry="4" fill="#ffffff" opacity="0.55" transform="rotate(-25 120 138)"/>
+  
+    </g>
+    <!-- Top glass reflection sweep -->
+    <path d="M24,24 L232,24 L232,76 Q128,118 24,84 Z" fill="url(#ic_shop_sheen)"/>
+    <!-- Inner vignette occlusion -->
+    <rect x="20" y="20" width="216" height="216" fill="url(#ic_shop_vignette)"/>
+  </g>
+  <!-- Inner glowing cyan edge trim -->
+  <polygon points="44,24 212,24 232,44 232,212 212,232 44,232 24,212 24,44" fill="none" stroke="#fbbf24" stroke-opacity="0.48" stroke-width="2.5"/>
+  <!-- Corner filigree & 3D rivets -->
+  <polygon points="10,36 36,10 52,10 10,52" fill="#fff3b0" opacity="0.28"/>
+  <circle cx="38" cy="38" r="8" fill="#1e1102" opacity="0.65" transform="translate(0,2)"/>
+  <circle cx="218" cy="38" r="8" fill="#1e1102" opacity="0.65" transform="translate(0,2)"/>
+  <circle cx="38" cy="218" r="8" fill="#1e1102" opacity="0.65" transform="translate(0,2)"/>
+  <circle cx="218" cy="218" r="8" fill="#1e1102" opacity="0.65" transform="translate(0,2)"/>
+  <circle cx="38" cy="38" r="7.5" fill="url(#ic_shop_rivet)"/>
+  <circle cx="218" cy="38" r="7.5" fill="url(#ic_shop_rivet)"/>
+  <circle cx="38" cy="218" r="7.5" fill="url(#ic_shop_rivet)"/>
+  <circle cx="218" cy="218" r="7.5" fill="url(#ic_shop_rivet)"/>
+  <circle cx="35.5" cy="35.5" r="2.2" fill="#ffffff" opacity="0.9"/>
+  <circle cx="215.5" cy="35.5" r="2.2" fill="#ffffff" opacity="0.9"/>
+  <circle cx="35.5" cy="215.5" r="2.2" fill="#ffffff" opacity="0.9"/>
+  <circle cx="215.5" cy="215.5" r="2.2" fill="#ffffff" opacity="0.9"/>
+</svg>

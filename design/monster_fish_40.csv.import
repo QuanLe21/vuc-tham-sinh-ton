@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://cp0d7o17b2rph"
+
+[deps]
+
+files=["res://design/monster_fish_40.Tier.translation", "res://design/monster_fish_40.Name.translation", "res://design/monster_fish_40.Behavior.translation", "res://design/monster_fish_40.Depth.translation", "res://design/monster_fish_40.AutoAggro.translation", "res://design/monster_fish_40.HP.translation", "res://design/monster_fish_40.ATK.translation", "res://design/monster_fish_40.DEF.translation", "res://design/monster_fish_40.Score.translation", "res://design/monster_fish_40.Gold.translation", "res://design/monster_fish_40.EXP.translation", "res://design/monster_fish_40.Trait.translation"]
+
+source_file="res://design/monster_fish_40.csv"
+dest_files=["res://design/monster_fish_40.Tier.translation", "res://design/monster_fish_40.Name.translation", "res://design/monster_fish_40.Behavior.translation", "res://design/monster_fish_40.Depth.translation", "res://design/monster_fish_40.AutoAggro.translation", "res://design/monster_fish_40.HP.translation", "res://design/monster_fish_40.ATK.translation", "res://design/monster_fish_40.DEF.translation", "res://design/monster_fish_40.Score.translation", "res://design/monster_fish_40.Gold.translation", "res://design/monster_fish_40.EXP.translation", "res://design/monster_fish_40.Trait.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

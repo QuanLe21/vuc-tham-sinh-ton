@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">
+  <defs>
+    <linearGradient id="cb" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1d4659"/>
+      <stop offset="50%" stop-color="#153545"/>
+      <stop offset="100%" stop-color="#0d2430"/>
+    </linearGradient>
+    <linearGradient id="cr" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ecc984"/>
+      <stop offset="35%" stop-color="#b88d50"/>
+      <stop offset="75%" stop-color="#876130"/>
+      <stop offset="100%" stop-color="#5a3e1c"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="156" height="156" rx="16" fill="#211408"/>
+  <rect x="5" y="5" width="150" height="150" rx="14" fill="url(#cr)"/>
+  <rect x="12" y="12" width="136" height="136" rx="10" fill="#0d222e"/>
+  <rect x="15" y="15" width="130" height="130" rx="8" fill="url(#cb)"/>
+  <rect x="17" y="17" width="126" height="126" rx="7" fill="none" stroke="#4c8ea6" stroke-width="1.5" opacity="0.6"/>
+  <!-- Corner filigree dots & teal pearl studs -->
+  <circle cx="10" cy="10" r="3.5" fill="#241608"/><circle cx="10" cy="10" r="2.2" fill="#f2d699"/>
+  <circle cx="150" cy="10" r="3.5" fill="#241608"/><circle cx="150" cy="10" r="2.2" fill="#f2d699"/>
+  <circle cx="10" cy="150" r="3.5" fill="#241608"/><circle cx="10" cy="150" r="2.2" fill="#f2d699"/>
+  <circle cx="150" cy="150" r="3.5" fill="#241608"/><circle cx="150" cy="150" r="2.2" fill="#f2d699"/>
+  <!-- Teal filigree gems inside corners -->
+  <circle cx="24" cy="24" r="3" fill="#2b7e96" stroke="#75e3ff" stroke-width="1"/>
+  <circle cx="136" cy="24" r="3" fill="#2b7e96" stroke="#75e3ff" stroke-width="1"/>
+  <circle cx="24" cy="136" r="3" fill="#2b7e96" stroke="#75e3ff" stroke-width="1"/>
+  <circle cx="136" cy="136" r="3" fill="#2b7e96" stroke="#75e3ff" stroke-width="1"/>
+</svg>

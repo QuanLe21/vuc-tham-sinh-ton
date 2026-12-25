@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200" viewBox="0 0 320 200">
+  <defs>
+    <linearGradient id="M3-05_body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#475569"/>
+      <stop offset="52%" stop-color="#94a3b8"/>
+      <stop offset="100%" stop-color="#e2e8f0"/>
+    </linearGradient>
+    <linearGradient id="M3-05_fin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.85"/>
+      <stop offset="55%" stop-color="#ef4444"/>
+      <stop offset="100%" stop-color="#475569"/>
+    </linearGradient>
+    <filter id="M3-05_glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  
+      <path d="M148,114 Q100,130 28,176" fill="none" stroke="#06131f" stroke-width="18" stroke-linecap="round"/>
+                <path d="M148,114 Q100,130 28,176" fill="none" stroke="#94a3b8" stroke-width="10.5" stroke-linecap="round"/>
+                <circle cx="88" cy="122" r="3.2" fill="#e2e8f0" opacity="0.85"/><path d="M148,122 Q94,172 42,158" fill="none" stroke="#06131f" stroke-width="18" stroke-linecap="round"/>
+                <path d="M148,122 Q94,172 42,158" fill="none" stroke="#94a3b8" stroke-width="10.5" stroke-linecap="round"/>
+                <circle cx="95" cy="147" r="3.2" fill="#e2e8f0" opacity="0.85"/><path d="M148,130 Q88,130 56,140" fill="none" stroke="#06131f" stroke-width="18" stroke-linecap="round"/>
+                <path d="M148,130 Q88,130 56,140" fill="none" stroke="#94a3b8" stroke-width="10.5" stroke-linecap="round"/>
+                <circle cx="102" cy="130" r="3.2" fill="#e2e8f0" opacity="0.85"/><path d="M148,138 Q82,172 70,122" fill="none" stroke="#06131f" stroke-width="18" stroke-linecap="round"/>
+                <path d="M148,138 Q82,172 70,122" fill="none" stroke="#94a3b8" stroke-width="10.5" stroke-linecap="round"/>
+                <circle cx="109" cy="155" r="3.2" fill="#e2e8f0" opacity="0.85"/><path d="M148,146 Q76,130 84,104" fill="none" stroke="#06131f" stroke-width="18" stroke-linecap="round"/>
+                <path d="M148,146 Q76,130 84,104" fill="none" stroke="#94a3b8" stroke-width="10.5" stroke-linecap="round"/>
+                <circle cx="116" cy="138" r="3.2" fill="#e2e8f0" opacity="0.85"/>
+      <path d="M118,98 L166,46 L216,58 L296,98 L216,138 L166,148 Z" fill="url(#M3-05_body)" stroke="#06131f" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M236,68 L286,48 L296,98 L286,148 L236,128 Z" fill="#ef4444" stroke="#06131f" stroke-width="4.5" stroke-linejoin="round"/>
+      <path d="M104,78 L168,66 L220,84 M112,102 L176,94 L228,106" fill="none" stroke="#fbbf24" stroke-width="4" opacity="0.75"/>
+      <path d="M146,66 Q186,44 218,66" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity="0.45"/>
+      
+      <circle cx="206" cy="102" r="11.5" fill="#06131f"/>
+      <circle cx="206" cy="102" r="9.0" fill="#fb923c"/>
+      <ellipse cx="208" cy="102" rx="3.2" ry="6.2" fill="#06131f"/>
+      <circle cx="203.5" cy="99" r="2.6" fill="#ffffff"/>
+      <path d="M195,92 L218,98" stroke="#06131f" stroke-width="4.5" stroke-linecap="round"/>
+</svg>

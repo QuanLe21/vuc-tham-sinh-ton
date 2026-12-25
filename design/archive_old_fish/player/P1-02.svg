@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200" viewBox="0 0 320 200">
+  <defs>
+    <linearGradient id="P1-02_body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0f4c5c"/>
+      <stop offset="52%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#e0f2fe"/>
+    </linearGradient>
+    <linearGradient id="P1-02_fin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fde047" stop-opacity="0.85"/>
+      <stop offset="55%" stop-color="#0ea5e9"/>
+      <stop offset="100%" stop-color="#0f4c5c"/>
+    </linearGradient>
+    <filter id="P1-02_glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  
+      <path d="M80,102 L22,60 L54,102 L22,144 Z" fill="url(#P1-02_fin)" stroke="#06131f" stroke-width="5.5" stroke-linejoin="round"/>
+      <path d="M132,78 Q156,30 192,78 Z" fill="url(#P1-02_fin)" stroke="#06131f" stroke-width="5" stroke-linejoin="round"/>
+      <ellipse cx="164" cy="102" rx="96" ry="28" fill="url(#P1-02_body)" stroke="#06131f" stroke-width="6"/>
+      <path d="M86,112 Q164,140 246,108 Q164,122 86,112 Z" fill="#e0f2fe" opacity="0.92"/>
+      <path d="M120,76 L138,98 L120,118 M154,72 L172,98 L154,122 M188,72 L206,98 L188,122" fill="none" stroke="#fde047" stroke-width="5" stroke-linecap="round" opacity="0.55"/>
+      <path d="M168,114 L132,148 L182,126 Z" fill="#0ea5e9" stroke="#06131f" stroke-width="4.5" stroke-linejoin="round"/>
+      <path d="M188,88 Q181,102 188,116 M197,90 Q190,102 197,114 M206,92 Q200,102 206,112" fill="none" stroke="#06131f" stroke-width="3.8" stroke-linecap="round" opacity="0.8"/>
+      <path d="M111.19999999999999,86.6 Q164,72 219.68,89.4" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity="0.46"/>
+      <path d="M214,114 Q237.1,126 256,112" fill="#450a0a" stroke="#06131f" stroke-width="4.5" stroke-linecap="round"/><polygon points="214.5,116 221.5,116 218,125" fill="#ffffff" stroke="#06131f" stroke-width="1.2"/><polygon points="225.83333333333334,116 232.83333333333334,116 229.33333333333334,125" fill="#ffffff" stroke="#06131f" stroke-width="1.2"/><polygon points="237.16666666666666,116 244.16666666666666,116 240.66666666666666,125" fill="#ffffff" stroke="#06131f" stroke-width="1.2"/><polygon points="248.5,116 255.5,116 252,125" fill="#ffffff" stroke="#06131f" stroke-width="1.2"/>
+      
+    <circle cx="228" cy="92" r="10.5" fill="#06131f"/>
+    <circle cx="228" cy="92" r="8.2" fill="#ffffff"/>
+    <circle cx="230.2" cy="92" r="5.0" fill="#0f172a"/>
+    <circle cx="231.2" cy="92" r="2.6" fill="#0284c7"/>
+    <circle cx="232.2" cy="89.4" r="2.4" fill="#ffffff"/>
+    <path d="M220,83 Q230,80 238,86" fill="none" stroke="#06131f" stroke-width="3.2" stroke-linecap="round"/>
+      
+</svg>

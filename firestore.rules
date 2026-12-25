@@ -1,0 +1,531 @@
+rules_version = '2';
+
+// ===============================================================
+// Vực Thẳm Sinh Tồn — Cloud Firestore Security Rules (Prototype)
+// ===============================================================
+//
+// Client integrations:
+//   - HTML5 Web App: web_app/js/firebase.js (REST API)
+//   - Godot 4 Client: autoload/FirebaseClient.gd (REST API, legacy players/{uid})
+//
+// Authentication:
+//   - Firebase Email/Password Auth: username <uName> -> <uName>@vtst.game
+//   - Single provisioned Admin account: request.auth.token.email == 'admin@vtst.game'
+//   - Firebase Anonymous Auth fallback (request.auth != null)
+//
+// Review & hardening notes:
+//   - Default-deny everywhere; zero unauthenticated reads or writes permitted.
+//   - Admin authority is derived solely from request.auth.token.email == 'admin@vtst.game'
+//     (never from client-controlled document fields like resource.data.role).
+//     Firebase Email/Password auth prevents unverified spoofing of 'admin@vtst.game'
+//     because only the provisioned admin holds its password and no third-party OAuth
+//     providers are enabled. For production hardening, migrate admin authorization to
+//     Firebase Auth Custom Claims (request.auth.token.admin == true) provisioned via
+//     Admin SDK.
+//   - accounts/{uid} contains email (PII) and is strictly private to the owning uid
+//     (get only) and admin (get/list). Non-admin users cannot list accounts, alter
+//     role/ban/deletion state, or inflate pending_gold/pending_gems.
+//   - Client-submitted game state (gold, gems, level, best_score, save_json) and
+//     leaderboard scores are validated for strict types and bounds, but cannot prevent
+//     a determined authenticated client from forging values within bounds without an
+//     authoritative backend. Move economy mutations, gift claiming, top-up crediting,
+//     and leaderboard writes behind Cloud Functions (see functions/src/index.ts) once
+//     Blaze billing is enabled.
+//   - claimed_gift_ids enforces list type, max length (<= 250), and boundary element
+//     validation; Firestore Rules CEL lacks per-element list iteration, so move strict
+//     per-item validation server-side in production.
+//   - chat_messages/{msgId}:
+//       (a) 'Hệ Thống' channel is strictly restricted to isAdmin().
+//       (b) 'Riêng' and 'Bang Hội' channels lack recipient_uid / guild membership
+//           fields in the current schema and remain readable by authenticated users.
+//           Refactor into recipient/guild-scoped collections before broad launch.
+//       (c) Composite index required: chat_messages (channel ASC, created_at DESC).
+//   - Disabling banned/deleted accounts in Firebase Auth via Admin SDK (in addition to
+//     the accounts/{uid} update guard) is recommended so banned tokens are revoked
+//     across chat and leaderboard as well.
+//
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// Collection: players (legacy Godot cloud save — backward compatible)
+// Document ID: {uid} (must equal request.auth.uid)
+// Access: owner/admin get; list denied; owner create/update; admin delete.
+// Fields (all required; no extraneous fields allowed):
+//   - uid: string (required, immutable, 1..128 chars, == doc {uid} && == request.auth.uid)
+//   - player_name: string (required, 1..40 chars, non-blank)
+//   - level: int (required, 1..100)
+//   - best_score: int (required, 0..100000000000)
+//   - updated_at: int (required, Unix seconds within [now - 24h, now + 5m])
+//   - save_json: string (required, 2..200000 chars)
+//
+// Collection: accounts
+// Document ID: {uid} (Firebase Auth UID)
+// Access: owner/admin get; admin list; owner create (non-admin locked to role='player',
+//         not banned/deleted, pending=0); admin update (uid immutable) or active
+//         unbanned owner update (role/identity/ban/deleted immutable, pending non-increasing);
+//         admin delete.
+// Fields (all 17 required; no extraneous fields allowed):
+//   - uid: string (required, immutable, 1..128 chars, == doc {uid})
+//   - username: string (required, immutable for owner, 3..24 chars, non-blank)
+//   - email: string (required, immutable for owner, 5..64 chars, valid email syntax)
+//   - player_name: string (required, 1..24 chars, non-blank)
+//   - role: string (required, immutable for owner, in ['player', 'admin'])
+//   - level: int (required, 1..100)
+//   - gold: int (required, 0..100000000000)
+//   - gems: int (required, 0..100000000)
+//   - best_score: int (required, 0..100000000000)
+//   - banned_until: int (required, immutable for owner, 0..4102444800)
+//   - ban_reason: string (required, immutable for owner, 0..160 chars)
+//   - deleted: bool (required, immutable for owner)
+//   - save_json: string (required, 2..220000 chars)
+//   - claimed_gift_ids: list<string> (required, size <= 250)
+//   - pending_gold: int (required, 0..1000000000; == 0 on non-admin create; non-increasing for owner)
+//   - pending_gems: int (required, 0..10000000; == 0 on non-admin create; non-increasing for owner)
+//   - updated_at: int (required, Unix seconds; within [now - 24h, now + 5m] on create/owner update)
+//
+// Collection: usernames
+// Document ID: {uname} (must equal username field; 'admin' reserved for isAdmin())
+// Access: authenticated get; admin list; authenticated create (immutable once created);
+//         update denied; admin delete.
+// Fields (all 3 required; no extraneous fields allowed):
+//   - uid: string (required, 1..128 chars, == request.auth.uid)
+//   - username: string (required, 3..24 chars, non-blank, == doc {uname})
+//   - created_at: int (required, Unix seconds within [now - 24h, now + 5m])
+//
+// Collection: topup_requests
+// Document ID: {reqId} (1..128 chars)
+// Access: admin or owning user read (supports where uid == auth.uid);
+//         authenticated owner create (forced status='pending', reviewed_at=0, reviewed_by='');
+//         admin update (pending -> approved/rejected; core fields immutable); admin delete.
+// Fields (all 12 required; no extraneous fields allowed):
+//   - uid: string (required, immutable, 1..128 chars, == request.auth.uid on create)
+//   - username: string (required, immutable, 3..24 chars, non-blank)
+//   - player_name: string (required, 1..24 chars, non-blank)
+//   - package_id: string (required, immutable, 1..32 chars, non-blank)
+//   - vnd_amount: int (required, immutable, 1000..50000000)
+//   - gems_amount: int (required, immutable, 1..1000000)
+//   - transfer_note: string (required, immutable, 1..120 chars, non-blank)
+//   - user_note: string (required, 0..160 chars)
+//   - status: string (required, in ['pending', 'approved', 'rejected'])
+//   - created_at: int (required, immutable, Unix seconds; recent on create)
+//   - reviewed_at: int (required, 0..4102444800; == 0 on create, > 0 on review)
+//   - reviewed_by: string (required, 0..32 chars; == '' on create, non-blank on review)
+//
+// Collection: server_gifts
+// Document ID: {giftId} (1..128 chars)
+// Access: authenticated read; admin create/update/delete ONLY.
+// Fields (all 5 required; no extraneous fields allowed):
+//   - gold: int (required, 0..100000000)
+//   - gems: int (required, 0..1000000)
+//   - message: string (required, 1..200 chars, non-blank)
+//   - created_by: string (required, 1..32 chars, non-blank)
+//   - created_at: int (required, immutable, Unix seconds; recent on create)
+//
+// Collection: leaderboard
+// Document ID: {uid} (player UID)
+// Access: authenticated read (supports orderBy score DESC, limit N);
+//         owner create/update (score non-decreasing) or admin create/update; admin delete.
+// Fields (all 6 required; no extraneous fields allowed):
+//   - uid: string (required, immutable, 1..128 chars, == doc {uid})
+//   - name: string (required, 1..24 chars, non-blank)
+//   - score: int (required, 0..100000000000; non-decreasing for owner update)
+//   - fish: string (required, 1..40 chars, non-blank)
+//   - starfish: int (required, 0..10000)
+//   - updated_at: int (required, Unix seconds within [now - 24h, now + 5m])
+//
+// Collection: chat_messages
+// Document ID: {msgId} (1..128 chars)
+// Access: authenticated read (supports where channel == X, orderBy created_at DESC, limit N);
+//         authenticated create ('Hệ Thống' restricted to admin); update denied; admin delete.
+// Fields (all 5 required; no extraneous fields allowed):
+//   - uid: string (required, 1..128 chars, == request.auth.uid)
+//   - channel: string (required, ['Thế Giới', 'Bang Hội', 'Riêng'] or admin 'Hệ Thống')
+//   - sender: string (required, 1..24 chars, non-blank)
+//   - text: string (required, 1..200 chars, non-blank)
+//   - created_at: int (required, Unix seconds within [now - 5m, now + 5m])
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    // Require an authenticated Firebase user (Email/Password or Anonymous).
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Single verified Admin account via Firebase Email/Password Authentication.
+    // Note: Firebase Email/Password auth prevents unverified spoofing of
+    // 'admin@vtst.game' because only the provisioned admin holds its password
+    // (and only Email/Password + Anonymous providers are enabled). Checking
+    // `'email' in request.auth.token` avoids CEL evaluation errors for Anonymous
+    // Auth tokens. Recommend migrating to Firebase Auth Custom Claims
+    // (request.auth.token.admin == true) in production.
+    function isAdmin() {
+      return isAuthenticated() &&
+        'email' in request.auth.token &&
+        request.auth.token.email == 'admin@vtst.game';
+    }
+
+    // Require the caller's UID to match the path owner segment.
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // Verify incoming uid field exists, is a string, and equals caller's UID.
+    function uidUnchanged() {
+      return 'uid' in request.resource.data &&
+        request.resource.data.uid is string &&
+        request.resource.data.uid == request.auth.uid;
+    }
+
+    // Verify uid field exists, is a string, and matches the stored owner UID.
+    function uidNotModified() {
+      return 'uid' in request.resource.data &&
+        request.resource.data.uid is string &&
+        request.resource.data.uid == resource.data.uid;
+    }
+
+    // Require all specified fields to be present in the resulting document.
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    // Forbid any extraneous fields outside the explicit schema.
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    // Ensure the listed fields are untouched during an update.
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    // Validate string type and character-length bounds without regex overhead
+    // (safe for large payloads such as save_json).
+    function isValidString(val, minLen, maxLen) {
+      return val is string &&
+        val.size() >= minLen &&
+        val.size() <= maxLen;
+    }
+
+    // Validate short user-facing strings are bounded and not whitespace-only.
+    function isNonBlankString(val, minLen, maxLen) {
+      return isValidString(val, minLen, maxLen) &&
+        !val.matches('^\\s+$');
+    }
+
+    // Validate email string length (5..64) and basic no-whitespace email syntax.
+    function isValidEmail(val) {
+      return isValidString(val, 5, 64) &&
+        val.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$');
+    }
+
+    // Validate an integer is within inclusive [minVal, maxVal].
+    function isIntInRange(val, minVal, maxVal) {
+      return val is int && val >= minVal && val <= maxVal;
+    }
+
+    // Validate Unix epoch seconds (int) falls in a plausible range (2023..2100).
+    function isValidUnixSec(ts) {
+      return isIntInRange(ts, 1700000000, 4102444800);
+    }
+
+    // Validate Unix epoch seconds (int) with overflow guard before ms conversion
+    // and bounded skew relative to Firestore server time (request.time).
+    function isRecentUnixSec(ts, maxPastSec, maxFutureSec) {
+      return isValidUnixSec(ts) &&
+        ts * 1000 >= request.time.toMillis() - (maxPastSec * 1000) &&
+        ts * 1000 <= request.time.toMillis() + (maxFutureSec * 1000);
+    }
+
+    // Validate a bounded list of non-blank short ID strings.
+    // CEL lacks per-element iteration; boundary items are checked for type/length.
+    function isValidIdList(items, maxSize) {
+      return items is list &&
+        items.size() <= maxSize &&
+        (items.size() == 0 || (
+          isNonBlankString(items[0], 1, 128) &&
+          isNonBlankString(items[items.size() - 1], 1, 128)
+        ));
+    }
+
+    // Check that an existing account document is neither soft-deleted nor actively banned.
+    function isAccountActive(existing) {
+      return existing.deleted == false &&
+        (existing.banned_until == 0 || existing.banned_until * 1000 <= request.time.toMillis());
+    }
+
+    // ===============================================================
+    // Domain Validators (invoked on BOTH create and update)
+    // ===============================================================
+
+    function isValidPlayerSave(data, docUid) {
+      let fields = ['uid', 'player_name', 'level', 'best_score', 'updated_at', 'save_json'];
+      return hasOnlyAllowedFields(fields) &&
+        hasRequiredFields(fields) &&
+        isValidString(data.uid, 1, 128) &&
+        data.uid == docUid &&
+        data.uid == request.auth.uid &&
+        isNonBlankString(data.player_name, 1, 40) &&
+        isIntInRange(data.level, 1, 100) &&
+        isIntInRange(data.best_score, 0, 100000000000) &&
+        isRecentUnixSec(data.updated_at, 86400, 300) &&
+        isValidString(data.save_json, 2, 200000);
+    }
+
+    function isValidAccount(data, docUid) {
+      let fields = [
+        'uid', 'username', 'email', 'player_name', 'role',
+        'level', 'gold', 'gems', 'best_score',
+        'banned_until', 'ban_reason', 'deleted',
+        'save_json', 'claimed_gift_ids',
+        'pending_gold', 'pending_gems', 'updated_at'
+      ];
+      return hasOnlyAllowedFields(fields) &&
+        hasRequiredFields(fields) &&
+        isValidString(data.uid, 1, 128) &&
+        data.uid == docUid &&
+        isNonBlankString(data.username, 3, 24) &&
+        isValidEmail(data.email) &&
+        isNonBlankString(data.player_name, 1, 24) &&
+        data.role is string && data.role in ['player', 'admin'] &&
+        isIntInRange(data.level, 1, 100) &&
+        isIntInRange(data.gold, 0, 100000000000) &&
+        isIntInRange(data.gems, 0, 100000000) &&
+        isIntInRange(data.best_score, 0, 100000000000) &&
+        isIntInRange(data.banned_until, 0, 4102444800) &&
+        isValidString(data.ban_reason, 0, 160) &&
+        data.deleted is bool &&
+        isValidString(data.save_json, 2, 220000) &&
+        isValidIdList(data.claimed_gift_ids, 250) &&
+        isIntInRange(data.pending_gold, 0, 1000000000) &&
+        isIntInRange(data.pending_gems, 0, 10000000) &&
+        isValidUnixSec(data.updated_at);
+    }
+
+    function isValidUsername(data, uname) {
+      let fields = ['uid', 'username', 'created_at'];
+      return hasOnlyAllowedFields(fields) &&
+        hasRequiredFields(fields) &&
+        isValidString(data.uid, 1, 128) &&
+        data.uid == request.auth.uid &&
+        isNonBlankString(data.username, 3, 24) &&
+        data.username == uname &&
+        isRecentUnixSec(data.created_at, 86400, 300);
+    }
+
+    function isValidTopupRequest(data) {
+      let fields = [
+        'uid', 'username', 'player_name', 'package_id',
+        'vnd_amount', 'gems_amount', 'transfer_note', 'user_note',
+        'status', 'created_at', 'reviewed_at', 'reviewed_by'
+      ];
+      return hasOnlyAllowedFields(fields) &&
+        hasRequiredFields(fields) &&
+        isValidString(data.uid, 1, 128) &&
+        isNonBlankString(data.username, 3, 24) &&
+        isNonBlankString(data.player_name, 1, 24) &&
+        isNonBlankString(data.package_id, 1, 32) &&
+        isIntInRange(data.vnd_amount, 1000, 50000000) &&
+        isIntInRange(data.gems_amount, 1, 1000000) &&
+        isNonBlankString(data.transfer_note, 1, 120) &&
+        isValidString(data.user_note, 0, 160) &&
+        data.status is string && data.status in ['pending', 'approved', 'rejected'] &&
+        isValidUnixSec(data.created_at) &&
+        isIntInRange(data.reviewed_at, 0, 4102444800) &&
+        isValidString(data.reviewed_by, 0, 32);
+    }
+
+    function isValidServerGift(data) {
+      let fields = ['gold', 'gems', 'message', 'created_by', 'created_at'];
+      return hasOnlyAllowedFields(fields) &&
+        hasRequiredFields(fields) &&
+        isIntInRange(data.gold, 0, 100000000) &&
+        isIntInRange(data.gems, 0, 1000000) &&
+        isNonBlankString(data.message, 1, 200) &&
+        isNonBlankString(data.created_by, 1, 32) &&
+        isValidUnixSec(data.created_at);
+    }
+
+    function isValidLeaderboardEntry(data, docUid) {
+      let fields = ['uid', 'name', 'score', 'fish', 'starfish', 'updated_at'];
+      return hasOnlyAllowedFields(fields) &&
+        hasRequiredFields(fields) &&
+        isValidString(data.uid, 1, 128) &&
+        data.uid == docUid &&
+        isNonBlankString(data.name, 1, 24) &&
+        isIntInRange(data.score, 0, 100000000000) &&
+        isNonBlankString(data.fish, 1, 40) &&
+        isIntInRange(data.starfish, 0, 10000) &&
+        isRecentUnixSec(data.updated_at, 86400, 300);
+    }
+
+    function isValidChatMessage(data) {
+      let fields = ['uid', 'channel', 'sender', 'text', 'created_at'];
+      let playerChannels = ['Thế Giới', 'Bang Hội', 'Riêng'];
+      return hasOnlyAllowedFields(fields) &&
+        hasRequiredFields(fields) &&
+        isValidString(data.uid, 1, 128) &&
+        data.uid == request.auth.uid &&
+        data.channel is string &&
+        (data.channel in playerChannels || (isAdmin() && data.channel == 'Hệ Thống')) &&
+        isNonBlankString(data.sender, 1, 24) &&
+        isNonBlankString(data.text, 1, 200) &&
+        isRecentUnixSec(data.created_at, 300, 300);
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    // 1. Legacy per-user cloud save (backward compatible with Godot Anonymous Auth).
+    match /players/{uid} {
+      allow get: if isOwner(uid) || isAdmin();
+      allow list: if false;
+      allow create: if isOwner(uid) &&
+        uidUnchanged() &&
+        isValidPlayerSave(request.resource.data, uid);
+      allow update: if isOwner(uid) &&
+        uidNotModified() &&
+        areImmutableFieldsUnchanged(['uid']) &&
+        isValidPlayerSave(request.resource.data, uid);
+      allow delete: if isAdmin();
+    }
+
+    // 2. Email/Password player accounts (contains PII: email; private to owner + admin).
+    match /accounts/{uid} {
+      allow get: if isOwner(uid) || isAdmin();
+      allow list: if isAdmin();
+      allow create: if isOwner(uid) &&
+        uidUnchanged() &&
+        isValidAccount(request.resource.data, uid) &&
+        isRecentUnixSec(request.resource.data.updated_at, 86400, 300) &&
+        (
+          isAdmin() ||
+          (
+            request.resource.data.role == 'player' &&
+            request.resource.data.banned_until == 0 &&
+            request.resource.data.ban_reason == '' &&
+            request.resource.data.deleted == false &&
+            request.resource.data.pending_gold == 0 &&
+            request.resource.data.pending_gems == 0
+          )
+        );
+      allow update: if isValidAccount(request.resource.data, uid) &&
+        uidNotModified() &&
+        (
+          (
+            isAdmin() &&
+            areImmutableFieldsUnchanged(['uid']) &&
+            (
+              request.resource.data.updated_at == resource.data.updated_at ||
+              isRecentUnixSec(request.resource.data.updated_at, 86400, 300)
+            )
+          ) ||
+          (
+            isOwner(uid) &&
+            isAccountActive(resource.data) &&
+            isRecentUnixSec(request.resource.data.updated_at, 86400, 300) &&
+            areImmutableFieldsUnchanged([
+              'uid', 'username', 'email', 'role',
+              'banned_until', 'ban_reason', 'deleted'
+            ]) &&
+            request.resource.data.pending_gold <= resource.data.pending_gold &&
+            request.resource.data.pending_gems <= resource.data.pending_gems
+          )
+        );
+      allow delete: if isAdmin();
+    }
+
+    // 3. Unique username reservations (immutable once claimed; 'admin' reserved).
+    match /usernames/{uname} {
+      allow get: if isAuthenticated();
+      allow list: if isAdmin();
+      allow create: if isAuthenticated() &&
+        (isAdmin() || uname.lower() != 'admin') &&
+        uidUnchanged() &&
+        isValidUsername(request.resource.data, uname);
+      allow update: if false;
+      allow delete: if isAdmin();
+    }
+
+    // 4. Player top-up requests (owner submits pending; admin reviews & approves/rejects).
+    match /topup_requests/{reqId} {
+      allow read: if isAdmin() || (isAuthenticated() && resource.data.uid == request.auth.uid);
+      allow create: if isAuthenticated() &&
+        reqId.size() >= 1 && reqId.size() <= 128 &&
+        uidUnchanged() &&
+        isValidTopupRequest(request.resource.data) &&
+        isRecentUnixSec(request.resource.data.created_at, 86400, 300) &&
+        request.resource.data.status == 'pending' &&
+        request.resource.data.reviewed_at == 0 &&
+        request.resource.data.reviewed_by == '';
+      allow update: if isAdmin() &&
+        uidNotModified() &&
+        areImmutableFieldsUnchanged([
+          'uid', 'username', 'package_id', 'vnd_amount',
+          'gems_amount', 'transfer_note', 'created_at'
+        ]) &&
+        isValidTopupRequest(request.resource.data) &&
+        resource.data.status == 'pending' &&
+        request.resource.data.status in ['approved', 'rejected'] &&
+        request.resource.data.reviewed_at > 0 &&
+        isNonBlankString(request.resource.data.reviewed_by, 1, 32);
+      allow delete: if isAdmin();
+    }
+
+    // 5. Server-wide broadcast gifts (readable by authenticated players; admin writes only).
+    match /server_gifts/{giftId} {
+      allow read: if isAuthenticated();
+      allow create: if isAdmin() &&
+        giftId.size() >= 1 && giftId.size() <= 128 &&
+        isValidServerGift(request.resource.data) &&
+        isRecentUnixSec(request.resource.data.created_at, 86400, 300);
+      allow update: if isAdmin() &&
+        areImmutableFieldsUnchanged(['created_at']) &&
+        isValidServerGift(request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    // 6. Async leaderboard (non-PII display data; supports orderBy score DESC).
+    // Owner updates cannot reduce score; admin can moderate/adjust any valid entry.
+    match /leaderboard/{uid} {
+      allow read: if isAuthenticated();
+      allow create: if isValidLeaderboardEntry(request.resource.data, uid) &&
+        ((isOwner(uid) && uidUnchanged()) || isAdmin());
+      allow update: if isValidLeaderboardEntry(request.resource.data, uid) &&
+        uidNotModified() &&
+        areImmutableFieldsUnchanged(['uid']) &&
+        (
+          (isOwner(uid) && request.resource.data.score >= resource.data.score) ||
+          isAdmin()
+        );
+      allow delete: if isAdmin();
+    }
+
+    // 7. Append-only chat messages (supports where channel == X, orderBy created_at DESC).
+    // Only admin may post in 'Hệ Thống' or delete messages.
+    match /chat_messages/{msgId} {
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated() &&
+        msgId.size() >= 1 && msgId.size() <= 128 &&
+        uidUnchanged() &&
+        isValidChatMessage(request.resource.data);
+      allow update: if false;
+      allow delete: if isAdmin();
+    }
+
+    // ===============================================================
+    // Default Catch-All Deny (covers all unknown paths & subcollections)
+    // ===============================================================
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

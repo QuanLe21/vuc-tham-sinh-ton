@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200" viewBox="0 0 320 200">
+  <defs>
+    <linearGradient id="M5-04_body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#450a0a"/>
+      <stop offset="52%" stop-color="#dc2626"/>
+      <stop offset="100%" stop-color="#f97316"/>
+    </linearGradient>
+    <linearGradient id="M5-04_fin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fef08a" stop-opacity="0.85"/>
+      <stop offset="55%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#450a0a"/>
+    </linearGradient>
+    <filter id="M5-04_glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  
+      <!-- Articulated segmented legs -->
+      <path d="M98,128 L66,144 L44,174 M120,138 L94,158 L78,184 M176,138 L202,158 L218,184 M198,128 L230,144 L252,174" fill="none" stroke="#06131f" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M98,128 L66,144 L44,174 M120,138 L94,158 L78,184 M176,138 L202,158 L218,184 M198,128 L230,144 L252,174" fill="none" stroke="#dc2626" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Twin Armored Pincer Claws -->
+      <path d="M98,86 L58,52 C34,68 44,98 70,92 L54,104 C74,124 106,108 104,92 Z" fill="url(#M5-04_fin)" stroke="#06131f" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M214,86 L256,50 C282,66 272,98 244,92 L262,104 C242,126 208,108 210,92 Z" fill="url(#M5-04_fin)" stroke="#06131f" stroke-width="5" stroke-linejoin="round"/>
+      <!-- Eye stalks -->
+      <path d="M132,74 L126,50 M180,74 L186,50" stroke="#06131f" stroke-width="8" stroke-linecap="round"/>
+      <!-- Sculpted carapace shell -->
+      <path d="M84,116 C92,58 220,58 228,116 C222,148 90,148 84,116 Z" fill="url(#M5-04_body)" stroke="#06131f" stroke-width="6"/>
+      <path d="M108,108 L138,88 L156,104 L190,78 L216,96 M140,88 L146,118 M190,78 L196,116" fill="none" stroke="#fef08a" stroke-width="4.5" stroke-linecap="round"/><path d="M108,108 L138,88 L156,104 L190,78 L216,96" fill="none" stroke="#f97316" stroke-width="9" opacity="0.38" stroke-linecap="round"/>
+      <path d="M112,84 Q156,62 200,84" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity="0.38"/>
+      
+      <circle cx="126" cy="48" r="11.5" fill="#06131f"/>
+      <circle cx="126" cy="48" r="9.0" fill="#fde047"/>
+      <ellipse cx="128" cy="48" rx="3.2" ry="6.2" fill="#06131f"/>
+      <circle cx="123.5" cy="45" r="2.6" fill="#ffffff"/>
+      <path d="M115,38 L138,44" stroke="#06131f" stroke-width="4.5" stroke-linecap="round"/>
+      
+      <circle cx="186" cy="48" r="11.5" fill="#06131f"/>
+      <circle cx="186" cy="48" r="9.0" fill="#fde047"/>
+      <ellipse cx="188" cy="48" rx="3.2" ry="6.2" fill="#06131f"/>
+      <circle cx="183.5" cy="45" r="2.6" fill="#ffffff"/>
+      <path d="M175,38 L198,44" stroke="#06131f" stroke-width="4.5" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://3luy0rdymce8"
+
+[deps]
+
+files=["res://design/equipment_168_pieces.SetID.translation", "res://design/equipment_168_pieces.Tier.translation", "res://design/equipment_168_pieces.Archetype.translation", "res://design/equipment_168_pieces.Slot.translation", "res://design/equipment_168_pieces.SlotLabel.translation", "res://design/equipment_168_pieces.Name.translation", "res://design/equipment_168_pieces.HP.translation", "res://design/equipment_168_pieces.ATK.translation", "res://design/equipment_168_pieces.DEF.translation", "res://design/equipment_168_pieces.SPD.translation", "res://design/equipment_168_pieces.CRIT.translation", "res://design/equipment_168_pieces.DODGE.translation", "res://design/equipment_168_pieces.LUCK.translation", "res://design/equipment_168_pieces.Lifesteal.translation", "res://design/equipment_168_pieces.ArmorPen.translation", "res://design/equipment_168_pieces.Power.translation"]
+
+source_file="res://design/equipment_168_pieces.csv"
+dest_files=["res://design/equipment_168_pieces.SetID.translation", "res://design/equipment_168_pieces.Tier.translation", "res://design/equipment_168_pieces.Archetype.translation", "res://design/equipment_168_pieces.Slot.translation", "res://design/equipment_168_pieces.SlotLabel.translation", "res://design/equipment_168_pieces.Name.translation", "res://design/equipment_168_pieces.HP.translation", "res://design/equipment_168_pieces.ATK.translation", "res://design/equipment_168_pieces.DEF.translation", "res://design/equipment_168_pieces.SPD.translation", "res://design/equipment_168_pieces.CRIT.translation", "res://design/equipment_168_pieces.DODGE.translation", "res://design/equipment_168_pieces.LUCK.translation", "res://design/equipment_168_pieces.Lifesteal.translation", "res://design/equipment_168_pieces.ArmorPen.translation", "res://design/equipment_168_pieces.Power.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true
