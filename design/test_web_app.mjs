@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import { GameStore, FIXED_STARFISH_COORDS, SAFE_FLOORS, getSafeFloor, getStarFrameInfo, getResonanceTierInfo, calcDamage, SHOP_CHEST_PACKS, SHOP_STONE_PACKS, SHOP_GOLD_PACKS, SHOP_FOOD_PACKS, GUILD_AVATARS, MAX_TANK_FISH } from "../web_app/js/economy.js";
-import { SPRITE_SHEET_FISH, SHEET_CELL, hasSpriteSheet, createFishAnimState, updateFishAnim } from "../web_app/js/fish_animator.js";
+import { SPRITE_SHEET_FISH, SHEET_CELL, hasSpriteSheet, createFishAnimState, updateFishAnim, triggerVerticalTurn3D } from "../web_app/js/fish_animator.js";
 
 let pass = 0, fail = 0;
 const ok = (cond, msg) => {
@@ -297,10 +297,34 @@ updateFishAnim(testAnim, -120, 0, 0.05);
 ok(testAnim.turning && testAnim.turnJustTriggered && testAnim.turnFrom === 1 && testAnim.facing === -1, "FishAnimator triggers 3D Right->Left turn & wake pulse on horizontal reversal");
 for (let i = 0; i < 10; i++) updateFishAnim(testAnim, -120, 0, 0.05);
 ok(!testAnim.turning && testAnim.facing === -1, "FishAnimator completes 3D turn cleanly into steady SwimLeft");
-updateFishAnim(testAnim, -20, -140, 0.05);
-ok(testAnim.pitchMode === -1, "FishAnimator transitions to SwimUp when swimming upward");
-updateFishAnim(testAnim, 20, 140, 0.05);
-ok(testAnim.pitchMode === 1, "FishAnimator transitions to SwimDown when swimming downward");
+// Pure Vertical Straight Up (-90°) / Straight Down (+90°) + 3D Vertical Turn-Around + Diagonal Up/Down+Left/Right
+updateFishAnim(testAnim, 0, -160, 0.05, { inputX: 0, inputY: -1 });
+for (let i = 0; i < 12; i++) updateFishAnim(testAnim, 0, -160, 0.05, { inputX: 0, inputY: -1 });
+ok(testAnim.pitchMode === -2 && Math.abs(testAnim.pitchAngle + Math.PI * 0.5) < 0.08, "Pure UP input points nose straight UP (-90°, zero sideways lean)");
+
+// Reversing pure UP -> pure DOWN triggers true 3D Vertical Turn-Around!
+const facingBeforeVTurn = testAnim.facing;
+updateFishAnim(testAnim, 0, 160, 0.05, { inputX: 0, inputY: 1 });
+ok(testAnim.vTurning && testAnim.turnJustTriggered && testAnim.vTurnFrom === -1 && testAnim.vTurnTo === 1, "Pure UP->DOWN reversal triggers true 3D Vertical Turn-Around");
+for (let i = 0; i < 15; i++) updateFishAnim(testAnim, 0, 160, 0.05, { inputX: 0, inputY: 1 });
+ok(!testAnim.vTurning && testAnim.facing === -facingBeforeVTurn && testAnim.pitchMode === 2 && Math.abs(testAnim.pitchAngle - Math.PI * 0.5) < 0.08, "3D Vertical Turn completes seamlessly into straight DOWN (+90°)");
+
+// Reversing pure DOWN -> pure UP triggers 3D Vertical Turn-Around back upward!
+updateFishAnim(testAnim, 0, -160, 0.05, { inputX: 0, inputY: -1 });
+ok(testAnim.vTurning && testAnim.vTurnFrom === 1 && testAnim.vTurnTo === -1, "Pure DOWN->UP reversal triggers 3D Vertical Turn-Around back upward");
+for (let i = 0; i < 15; i++) updateFishAnim(testAnim, 0, -160, 0.05, { inputX: 0, inputY: -1 });
+
+// Diagonal UP+RIGHT & DOWN+LEFT tilt diagonally toward that side (~±45°)
+const diagAnim = createFishAnimState(1);
+for (let i = 0; i < 14; i++) updateFishAnim(diagAnim, 110, -110, 0.05, { inputX: 0.707, inputY: -0.707 });
+ok(diagAnim.facing === 1 && diagAnim.pitchMode === -1 && Math.abs(diagAnim.pitchAngle + Math.PI * 0.25) < 0.08, "UP+RIGHT leans cleanly diagonally right (-45°)");
+for (let i = 0; i < 16; i++) updateFishAnim(diagAnim, -110, 110, 0.05, { inputX: -0.707, inputY: 0.707 });
+ok(diagAnim.facing === -1 && diagAnim.pitchMode === 1 && Math.abs(diagAnim.pitchAngle - Math.PI * 0.25) < 0.08, "DOWN+LEFT turns and leans cleanly diagonally left (+45°)");
+
+// Direct triggerVerticalTurn3D showcase helper works cleanly
+const vShow = createFishAnimState(1);
+triggerVerticalTurn3D(vShow, 1);
+ok(vShow.vTurning && vShow.vTurnRow === 5 && vShow.vTurnAngle === -Math.PI * 0.5, "triggerVerticalTurn3D locks seamless vertical 3D half-loop parameters");
 
 // v20+v21: Full-screen iOS/Android mobile support, Home Aquarium tier-based fish sizing, inspect pill & chest animation!
 const manifestPath = "d:/Fish/web_app/manifest.json";
@@ -346,6 +370,24 @@ ok(store.getLeaderboard("power")[0].name === "P_PowerTop", "Leaderboard sorts ac
 ok(store.getLeaderboard("level")[0].name === "P_LevelTop", "Leaderboard sorts accurately by level");
 ok(!modalsSrc.includes("title-nostack-note"), "Removed requested balance note line from DANH HIỆU modal");
 ok(modalsSrc.includes("Đã sở hữu (") && modalsSrc.includes("fish-sort-sel") && modalsSrc.includes("owned_first"), "CÁ modal includes Owned fish filter & sort dropdown");
+
+// v25: Official iOS App Icon & PWA Logo + Larger Auth UI + Vertical 3D Turn Preview button
+ok([
+  "d:/Fish/web_app/apple-touch-icon.png",
+  "d:/Fish/web_app/apple-touch-icon-precomposed.png",
+  "d:/Fish/web_app/assets/ui/logo/apple-touch-icon.png",
+  "d:/Fish/web_app/assets/ui/logo/apple-touch-icon-167.png",
+  "d:/Fish/web_app/assets/ui/logo/apple-touch-icon-152.png",
+  "d:/Fish/web_app/assets/ui/logo/apple-touch-icon-120.png",
+  "d:/Fish/web_app/assets/ui/logo/icon-192.png",
+  "d:/Fish/web_app/assets/ui/logo/icon-512.png",
+  "d:/Fish/web_app/assets/ui/logo/icon-1024.png",
+].every((p) => fs.existsSync(p)), "All iOS apple-touch-icon & PWA logo PNGs exist on disk");
+ok(idxHtmlV21.includes('sizes="180x180" href="assets/ui/logo/apple-touch-icon.png') && idxHtmlV21.includes('assets/ui/logo/icon-512.png'), "index.html links official iOS apple-touch-icon sizes & Auth logo");
+const manifestObj = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
+ok(manifestObj.icons.some((ic) => ic.src.includes("assets/ui/logo/icon-512.png")), "manifest.json uses official 512px logo icon");
+ok(cssV21.includes("width: 648px;") && cssV21.includes("font-size: 36px;") && cssV21.includes("font-size: 17.5px;"), "Auth screen card & typography enlarged for PC and Mobile");
+ok(modalsSrc.includes('k: "vturn"') && modalsSrc.includes("QUAY ĐẦU 3D: LÊN → XUỐNG"), "CÁ showcase includes 3D Vertical Turn-Around preview mode");
 
 console.log(`HTML5 ENGINE TESTS DONE — PASS: ${pass}, FAIL: ${fail}`);
 process.exit(fail);

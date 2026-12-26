@@ -9,10 +9,15 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#0d212e" />
   <title>Vực Thẳm Sinh Tồn</title>
-  <link rel="manifest" href="manifest.json" />
-  <link rel="icon" type="image/png" href="assets/fish/player/P7-03.png" />
-  <link rel="apple-touch-icon" href="assets/fish/player/P7-03.png" />
-  <link rel="stylesheet" href="css/style.css?v=24" />
+  <link rel="manifest" href="manifest.json?v=25" />
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/ui/logo/favicon-64.png?v=25" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/ui/logo/favicon-32.png?v=25" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=25" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/ui/logo/apple-touch-icon.png?v=25" />
+  <link rel="apple-touch-icon" sizes="167x167" href="assets/ui/logo/apple-touch-icon-167.png?v=25" />
+  <link rel="apple-touch-icon" sizes="152x152" href="assets/ui/logo/apple-touch-icon-152.png?v=25" />
+  <link rel="apple-touch-icon" sizes="120x120" href="assets/ui/logo/apple-touch-icon-120.png?v=25" />
+  <link rel="stylesheet" href="css/style.css?v=25" />
 </head>
 <body>
   <div id="viewport">
@@ -22,16 +27,16 @@
         <div class="auth-backdrop"></div>
         <div class="ornate-card auth-card">
           <div class="auth-logo-row">
-            <img src="assets/fish/player/P7-03.png" alt="Vực Thẳm Sinh Tồn" class="auth-fish-logo" />
+            <img src="assets/ui/logo/icon-512.png?v=25" alt="Vực Thẳm Sinh Tồn" class="auth-fish-logo" />
             <div>
               <h1 class="auth-title">VỰC THẲM SINH TỒN</h1>
               <div class="auth-subtitle">ĐẠI DƯƠNG SINH TỒN • SĂN BOSS • ĐÚC TRANG BỊ 15 SAO</div>
             </div>
           </div>
 
-          <div class="tab-bar" style="margin:4px 0 8px 0">
-            <button class="btn-tab active-gold" id="auth-tab-login" type="button" style="min-width:160px;height:38px">ĐĂNG NHẬP</button>
-            <button class="btn-tab" id="auth-tab-reg" type="button" style="min-width:160px;height:38px">ĐĂNG KÝ</button>
+          <div class="tab-bar auth-tab-bar">
+            <button class="btn-tab active-gold" id="auth-tab-login" type="button">ĐĂNG NHẬP</button>
+            <button class="btn-tab" id="auth-tab-reg" type="button">ĐĂNG KÝ</button>
           </div>
 
           <form id="auth-form" class="auth-form" autocomplete="off">
@@ -53,7 +58,7 @@
             </div>
 
             <div class="auth-error hidden" id="auth-error"></div>
-            <button class="btn-gold full" id="auth-submit" type="submit" style="height:46px;font-size:16px;margin-top:4px">ĐĂNG NHẬP VÀO GAME</button>
+            <button class="btn-gold full auth-submit-btn" id="auth-submit" type="submit">ĐĂNG NHẬP VÀO GAME</button>
           </form>
 
           <div class="auth-foot-hint">
@@ -344,6 +349,6 @@
     </div>
   </div>
 
-  <script type="module" src="js/main.js?v=24"></script>
+  <script type="module" src="js/main.js?v=26"></script>
 </body>
 </html>

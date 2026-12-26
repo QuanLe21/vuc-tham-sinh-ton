@@ -1,7 +1,7 @@
 // Seamless 12,000 x 4,000m Ocean Survival 60fps HiDPI Canvas Engine
 import { MAP_WIDTH, MAP_HEIGHT, calcDamage, formatNum } from "./economy.js?v=23";
-import { drawOverheadTitle } from "./ui_home.js?v=23";
-import { createFishAnimState, updateFishAnim, drawAnimatedFish } from "./fish_animator.js?v=23";
+import { drawOverheadTitle } from "./ui_home.js?v=25";
+import { createFishAnimState, updateFishAnim, drawAnimatedFish } from "./fish_animator.js?v=25";
 
 const BOSS_SPRITE_MAP = { 1: "B-01", 2: "B-02", 3: "B-03", 4: "B-04", 5: "B-05", 6: "B-06", 7: "B-07" };
 const DEPTH_ZONES = [
@@ -451,18 +451,26 @@ export class OceanEngine {
       p.stamina = Math.min(100, p.stamina + 18 * dt);
     }
 
-    p.vx += (ix * speed - p.vx) * Math.min(1, dt * 8);
-    p.vy += (iy * speed - p.vy) * Math.min(1, dt * 8);
+    const vxDamp = (Math.abs(ix) < 0.05 && Math.abs(iy) > 0.5) ? 13.5 : 8.5;
+    const vyDamp = (Math.abs(iy) < 0.05 && Math.abs(ix) > 0.5) ? 13.5 : 8.5;
+    p.vx += (ix * speed - p.vx) * Math.min(1, dt * vxDamp);
+    p.vy += (iy * speed - p.vy) * Math.min(1, dt * vyDamp);
     p.x = Math.max(60, Math.min(MAP_WIDTH - 60, p.x + p.vx * dt));
     p.y = Math.max(70, Math.min(MAP_HEIGHT - 60, p.y + p.vy * dt));
     if (p.y > this.runMaxDepth) this.runMaxDepth = Math.round(p.y);
     if (Math.hypot(p.vx, p.vy) > 12) p.angle = Math.atan2(p.vy, p.vx);
-    updateFishAnim(p.anim, p.vx, p.vy, dt, { turnDuration: 0.32, flipDeadzone: 14 });
+    updateFishAnim(p.anim, p.vx, p.vy, dt, {
+      turnDuration: 0.32,
+      vTurnDuration: 0.34,
+      flipDeadzone: 14,
+      inputX: ix,
+      inputY: iy,
+    });
     if (p.anim.turnJustTriggered) {
-      for (let k = 0; k < 4; k++) {
+      for (let k = 0; k < 5; k++) {
         this.bubbles.push({
-          x: p.x - p.anim.facing * (24 + Math.random() * 20),
-          y: p.y + (Math.random() - 0.5) * 24,
+          x: p.x + (p.anim.vTurning ? (Math.random() - 0.5) * 28 : -p.anim.facing * (24 + Math.random() * 20)),
+          y: p.y + (p.anim.vTurning ? -p.anim.vTurnTo * (18 + Math.random() * 18) : (Math.random() - 0.5) * 24),
           r: 2.8 + Math.random() * 3.8,
           life: 0.5 + Math.random() * 0.35,
         });

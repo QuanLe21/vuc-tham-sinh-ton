@@ -29,7 +29,8 @@ import {
   updateFishAnim,
   drawAnimatedFish,
   triggerTurn3D,
-} from "./fish_animator.js?v=23";
+  triggerVerticalTurn3D,
+} from "./fish_animator.js?v=25";
 
 const NAV_ICON_MAP = {
   "Cửa hàng": "assets/ui/icons/nav_shop.png?v=11",
@@ -1062,52 +1063,68 @@ export class ModalsController {
       lastTs = ts;
       autoT += dt;
 
-      let vx = 0, vy = 0;
-      let forceRow = null;
-      let forceMirrorX = false;
       const mode = this.fishPreviewMode || "auto";
-
+      let vx = 0, vy = 0, forceRow = null, forceMirrorX = false, forceAngle = null;
       if (mode === "left") {
         anim.turning = false;
+        anim.vTurning = false;
         anim.facing = -1;
         anim.pitchMode = 0;
+        anim.pitchAngle = 0;
         vx = -95; vy = 0;
         forceRow = 0;
       } else if (mode === "right") {
         anim.turning = false;
+        anim.vTurning = false;
         anim.facing = 1;
         anim.pitchMode = 0;
+        anim.pitchAngle = 0;
         vx = 95; vy = 0;
         forceRow = 1;
       } else if (mode === "up") {
+        // Pure Straight UP (-90° nose straight upward, zero sideways lean!)
         anim.turning = false;
+        anim.vTurning = false;
         anim.facing = 1;
-        anim.pitchMode = -1;
-        vx = 55; vy = -95;
-        forceRow = 2;
+        anim.pitchMode = -2;
+        anim.pitchAngle = -Math.PI * 0.5;
+        vx = 0; vy = -95;
+        forceRow = 1;
+        forceAngle = -Math.PI * 0.5;
       } else if (mode === "down") {
+        // Pure Straight DOWN (+90° nose straight downward, zero sideways lean!)
         anim.turning = false;
+        anim.vTurning = false;
         anim.facing = 1;
-        anim.pitchMode = 1;
-        vx = 55; vy = 95;
-        forceRow = 3;
+        anim.pitchMode = 2;
+        anim.pitchAngle = Math.PI * 0.5;
+        vx = 0; vy = 95;
+        forceRow = 1;
+        forceAngle = Math.PI * 0.5;
       } else if (mode === "turn") {
-        // Continuous showcase of slow 3D turn Left↔Right so player sees every 3D front angle!
+        // Continuous showcase of slow 3D Horizontal Turn Left <-> Right
+        anim.vTurning = false;
         if (!anim.turning) triggerTurn3D(anim);
         updateFishAnim(anim, 0, 0, dt, { turnDuration: 1.05, fps: 10 });
+      } else if (mode === "vturn") {
+        // Continuous showcase of slow 3D Vertical Turn Straight UP <-> Straight DOWN!
+        anim.turning = false;
+        if (!anim.vTurning) triggerVerticalTurn3D(anim);
+        updateFishAnim(anim, 0, 0, dt, { vTurnDuration: 1.05, fps: 10 });
       } else {
-        // Auto cinematic loop: Right (1.8s) -> 3D Turn -> Left (1.8s) -> Up (1.3s) -> Down (1.3s) -> 3D Turn!
-        const cyc = autoT % 6.8;
-        if (cyc < 1.8) { vx = 90; vy = 0; }
-        else if (cyc < 3.6) { vx = -90; vy = 0; }
-        else if (cyc < 4.9) { vx = 55; vy = -95; }
-        else if (cyc < 6.2) { vx = 55; vy = 95; }
-        else { vx = 90; vy = 0; }
-        updateFishAnim(anim, vx, vy, dt, { turnDuration: 0.72, flipDeadzone: 10, fps: 10.5 });
+        // Auto cinematic loop: Right -> 3D Turn H -> Left -> Straight Up -> 3D Turn V -> Straight Down -> 3D Turn V -> Diag Up-Right!
+        const cyc = autoT % 9.2;
+        if (cyc < 1.6) { vx = 95; vy = 0; }
+        else if (cyc < 3.2) { vx = -95; vy = 0; }
+        else if (cyc < 4.7) { vx = 0; vy = -95; }
+        else if (cyc < 6.4) { vx = 0; vy = 95; }
+        else if (cyc < 7.8) { vx = 0; vy = -95; }
+        else { vx = 85; vy = -75; }
+        updateFishAnim(anim, vx, vy, dt, { turnDuration: 0.72, vTurnDuration: 0.76, flipDeadzone: 10, fps: 10.5, inputX: vx, inputY: vy });
       }
 
-      if (mode !== "auto" && mode !== "turn") {
-        updateFishAnim(anim, vx, vy, dt, { turnDuration: 0.72, flipDeadzone: 10, fps: 10.5 });
+      if (mode !== "auto" && mode !== "turn" && mode !== "vturn") {
+        updateFishAnim(anim, vx, vy, dt, { turnDuration: 0.72, vTurnDuration: 0.76, flipDeadzone: 10, fps: 10.5, inputX: vx, inputY: vy });
       }
 
       ctx.clearRect(0, 0, W, H);
@@ -1146,21 +1163,28 @@ export class ModalsController {
       if (forceRow !== null && hasSpriteSheet(fishId)) {
         drawOpts.forceRow = forceRow;
         drawOpts.forceMirrorX = forceMirrorX;
+        if (forceAngle !== null) drawOpts.forceAngle = forceAngle;
       }
-      drawAnimatedFish(ctx, fishId, anim, W * 0.5, H * 0.52 + bobY, 112, drawOpts);
+      drawAnimatedFish(ctx, fishId, anim, W * 0.5, H * 0.52 + bobY, 108, drawOpts);
 
-      // Live animation state tag top-right inside canvas
-      const lbl = anim.turning
-        ? (anim.turnFrom < 0 ? "QUAY ĐẦU 3D: TRÁI → PHẢI" : "QUAY ĐẦU 3D: PHẢI → TRÁI")
-        : forceRow === 0 || (!anim.turning && anim.pitchMode === 0 && anim.facing < 0)
-          ? "BƠI SANG TRÁI"
-          : forceRow === 2 || anim.pitchMode === -1
-            ? "BƠI HƯỚNG LÊN"
-            : forceRow === 3 || anim.pitchMode === 1
-              ? "BƠI HƯỚNG XUỐNG"
-              : "BƠI SANG PHẢI";
+      // Live animation state tag top-center inside canvas
+      const lbl = anim.vTurning
+        ? (anim.vTurnTo > 0 ? "QUAY ĐẦU 3D: LÊN → XUỐNG" : "QUAY ĐẦU 3D: XUỐNG → LÊN")
+        : anim.turning
+          ? (anim.turnFrom < 0 ? "QUAY ĐẦU 3D: TRÁI → PHẢI" : "QUAY ĐẦU 3D: PHẢI → TRÁI")
+          : mode === "up" || anim.pitchMode === -2
+            ? "BƠI THẲNG LÊN (-90°)"
+            : mode === "down" || anim.pitchMode === 2
+              ? "BƠI THẲNG XUỐNG (+90°)"
+              : anim.pitchMode === -1
+                ? "BƠI CHÉO LÊN"
+                : anim.pitchMode === 1
+                  ? "BƠI CHÉO XUỐNG"
+                  : (forceRow === 0 || anim.facing < 0)
+                    ? "BƠI SANG TRÁI"
+                    : "BƠI SANG PHẢI";
       ctx.font = '700 10px "KanitGame", sans-serif';
-      ctx.fillStyle = anim.turning ? "#fde047" : "#9ee8ff";
+      ctx.fillStyle = (anim.turning || anim.vTurning) ? "#fde047" : "#9ee8ff";
       ctx.textAlign = "center";
       ctx.fillText(lbl, W * 0.5, 16);
 
@@ -1245,9 +1269,10 @@ export class ModalsController {
       { k: "auto", lbl: "Auto" },
       { k: "left", lbl: "◀ Trái" },
       { k: "right", lbl: "▶ Phải" },
-      { k: "up", lbl: "▲ Lên" },
-      { k: "down", lbl: "▼ Xuống" },
-      { k: "turn", lbl: "🔄 Quay 3D" },
+      { k: "up", lbl: "▲ Thẳng Lên" },
+      { k: "down", lbl: "▼ Thẳng Xuống" },
+      { k: "turn", lbl: "🔄 Quay L↔R" },
+      { k: "vturn", lbl: "🔃 Quay ↑↔↓" },
     ];
 
     this.bodyEl.innerHTML = `
@@ -1334,6 +1359,7 @@ export class ModalsController {
       this.fishPreviewMode = b.dataset.fmode;
       this.bodyEl.querySelectorAll("[data-fmode]").forEach((x) => x.classList.toggle("active", x.dataset.fmode === this.fishPreviewMode));
       if (this.fishPreviewMode === "turn" && this.fishPreviewAnim) triggerTurn3D(this.fishPreviewAnim);
+      if (this.fishPreviewMode === "vturn" && this.fishPreviewAnim) triggerVerticalTurn3D(this.fishPreviewAnim);
     }));
     const actBtn = this.bodyEl.querySelector("#fish-act-btn");
     if (actBtn) actBtn.onclick = () => {

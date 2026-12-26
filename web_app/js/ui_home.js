@@ -1,7 +1,7 @@
 // Home Aquarium Lobby Renderer — Interactive 3-Fish Tank (Feed / Poke / Pet / Clean)
 // + Live Winged Overhead Title Banner + 2x2 Chest Grid + Top HUD!
 import { formatNum, formatDuration, MAX_CHEST_SLOTS, MAX_TANK_FISH, SLOT_LABELS } from "./economy.js?v=23";
-import { createFishAnimState, updateFishAnim, drawAnimatedFish, triggerTurn3D } from "./fish_animator.js?v=23";
+import { createFishAnimState, updateFishAnim, drawAnimatedFish, triggerTurn3D } from "./fish_animator.js?v=25";
 
 // Home Aquarium Tier-Based Sizing ONLY (Ocean Combat sizes stay untouched at 116 / 102 / 178!)
 export function getFishSizeForTier(tier, compact = false) {

@@ -2,9 +2,9 @@
 import { AudioEngine } from "./audio.js";
 import { GameStore } from "./economy.js?v=23";
 import { FirebaseOnline } from "./firebase.js?v=24";
-import { HomeUI } from "./ui_home.js?v=23";
-import { ModalsController } from "./ui_modals.js?v=23";
-import { OceanEngine } from "./ocean_engine.js?v=23";
+import { HomeUI } from "./ui_home.js?v=25";
+import { ModalsController } from "./ui_modals.js?v=26";
+import { OceanEngine } from "./ocean_engine.js?v=25";
 
 let toastTimer = null;
 function showToast(msg) {
