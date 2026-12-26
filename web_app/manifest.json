@@ -1,0 +1,26 @@
+{
+  "name": "Vực Thẳm Sinh Tồn",
+  "short_name": "Vực Thẳm",
+  "description": "Game sinh tồn đại dương kiểu Hungry Shark — 48 loài cá & Boss 3D HD, 28 Set trang bị, cường hóa 15 sao.",
+  "start_url": "./?v=20",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "any",
+  "background_color": "#091a24",
+  "theme_color": "#0d212e",
+  "icons": [
+    {
+      "src": "assets/fish/player/P7-03.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/fish/player/P7-03.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

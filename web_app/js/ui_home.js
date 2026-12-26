@@ -1,14 +1,17 @@
 // Home Aquarium Lobby Renderer — Interactive 3-Fish Tank (Feed / Poke / Pet / Clean)
 // + Live Winged Overhead Title Banner + 2x2 Chest Grid + Top HUD!
-import { formatNum, formatDuration, MAX_CHEST_SLOTS, MAX_TANK_FISH } from "./economy.js?v=19";
-import { createFishAnimState, updateFishAnim, drawAnimatedFish, triggerTurn3D } from "./fish_animator.js?v=19";
+import { formatNum, formatDuration, MAX_CHEST_SLOTS, MAX_TANK_FISH } from "./economy.js?v=20";
+import { createFishAnimState, updateFishAnim, drawAnimatedFish, triggerTurn3D } from "./fish_animator.js?v=20";
+
+export const HOME_TANK_FISH_SIZE = 112;
+export const HOME_TANK_FISH_SIZE_COMPACT = 82;
 
 function chestImgForTier(tier) {
   const t = Math.min(7, Math.max(1, Number(tier) || 1));
   return `assets/ui/chests/chest_b${t}.png?v=13`;
 }
 
-export function drawOverheadTitle(ctx, cx, cy, titleDef, timeSec = 0) {
+export function drawOverheadTitle(ctx, cx, cy, titleDef, timeSec = 0, scale = 1) {
   if (!titleDef || !titleDef.name) return;
   const text = titleDef.name.toUpperCase();
   const q = titleDef.quality || "Thường";
@@ -22,13 +25,15 @@ export function drawOverheadTitle(ctx, cx, cy, titleDef, timeSec = 0) {
       : { bg1: "#3a2a14", bg2: "#1f1508", rim: "#e8bd6a", wing1: "#ffe7a8", wing2: "#c28428", txt: "#fff2d0", glow: "rgba(240,192,90,0.55)", ic: "🏆" };
 
   ctx.save();
+  const bob = Math.sin(timeSec * 3.1) * 2.2;
+  ctx.translate(cx, cy + bob);
+  if (scale !== 1) ctx.scale(scale, scale);
+
   ctx.font = '800 12px "KanitGame", "Segoe UI", sans-serif';
   const tw = ctx.measureText(text).width;
   const padX = 24;
   const boxW = Math.max(108, tw + padX * 2);
   const boxH = 24;
-  const bob = Math.sin(timeSec * 3.1) * 2.2;
-  const y = cy + bob;
 
   ctx.shadowColor = pal.glow;
   ctx.shadowBlur = 10;
@@ -36,7 +41,7 @@ export function drawOverheadTitle(ctx, cx, cy, titleDef, timeSec = 0) {
   // Ornate swept wings on left & right of banner
   for (const dir of [-1, 1]) {
     ctx.save();
-    ctx.translate(cx + dir * (boxW * 0.5 - 3), y);
+    ctx.translate(dir * (boxW * 0.5 - 3), 0);
     ctx.scale(dir, 1);
     const wg = ctx.createLinearGradient(0, -10, 22, 8);
     wg.addColorStop(0, pal.wing1);
@@ -54,7 +59,7 @@ export function drawOverheadTitle(ctx, cx, cy, titleDef, timeSec = 0) {
   }
 
   // Main hexagonal plaque
-  const grad = ctx.createLinearGradient(cx, y - boxH / 2, cx, y + boxH / 2);
+  const grad = ctx.createLinearGradient(0, -boxH / 2, 0, boxH / 2);
   grad.addColorStop(0, pal.bg1);
   grad.addColorStop(1, pal.bg2);
   ctx.fillStyle = grad;
@@ -63,12 +68,12 @@ export function drawOverheadTitle(ctx, cx, cy, titleDef, timeSec = 0) {
   const hw = boxW / 2;
   const hh = boxH / 2;
   ctx.beginPath();
-  ctx.moveTo(cx - hw + 8, y - hh);
-  ctx.lineTo(cx + hw - 8, y - hh);
-  ctx.lineTo(cx + hw, y);
-  ctx.lineTo(cx + hw - 8, y + hh);
-  ctx.lineTo(cx - hw + 8, y + hh);
-  ctx.lineTo(cx - hw, y);
+  ctx.moveTo(-hw + 8, -hh);
+  ctx.lineTo(hw - 8, -hh);
+  ctx.lineTo(hw, 0);
+  ctx.lineTo(hw - 8, hh);
+  ctx.lineTo(-hw + 8, hh);
+  ctx.lineTo(-hw, 0);
   ctx.closePath();
   ctx.fill();
   ctx.stroke();
@@ -76,10 +81,10 @@ export function drawOverheadTitle(ctx, cx, cy, titleDef, timeSec = 0) {
   // Top center crown diamond jewel
   ctx.fillStyle = pal.wing1;
   ctx.beginPath();
-  ctx.moveTo(cx, y - hh - 5);
-  ctx.lineTo(cx + 5, y - hh);
-  ctx.lineTo(cx, y - hh + 4);
-  ctx.lineTo(cx - 5, y - hh);
+  ctx.moveTo(0, -hh - 5);
+  ctx.lineTo(5, -hh);
+  ctx.lineTo(0, -hh + 4);
+  ctx.lineTo(-5, -hh);
   ctx.closePath();
   ctx.fill();
 
@@ -89,7 +94,7 @@ export function drawOverheadTitle(ctx, cx, cy, titleDef, timeSec = 0) {
   ctx.fillStyle = pal.txt;
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
-  ctx.fillText(`${pal.ic} ${text} ${pal.ic}`, cx, y + 0.5);
+  ctx.fillText(`${pal.ic} ${text} ${pal.ic}`, 0, 0.5);
   ctx.restore();
 }
 
@@ -108,27 +113,29 @@ export class HomeUI {
       r: 2.5 + Math.random() * 5.5,
       vy: 0.035 + Math.random() * 0.075,
     }));
-    // Organic yellow-olive algae stains around glass edges (revealed smoothly when tank is left uncleaned!)
+    // Organic yellow-olive algae stains normalized (0..1) so they fit ANY tank aspect ratio!
     this.algaePatches = [
-      { x: 52, y: 52, rx: 145, ry: 95 },
-      { x: 804, y: 58, rx: 155, ry: 98 },
-      { x: 74, y: 468, rx: 190, ry: 105 },
-      { x: 785, y: 462, rx: 195, ry: 110 },
-      { x: 430, y: 492, rx: 280, ry: 82 },
-      { x: 245, y: 34, rx: 140, ry: 55 },
-      { x: 615, y: 38, rx: 135, ry: 55 },
-      { x: 18, y: 260, rx: 68, ry: 160 },
-      { x: 838, y: 265, rx: 68, ry: 160 },
+      { fx: 0.06, fy: 0.10, frx: 0.17, fry: 0.18 },
+      { fx: 0.94, fy: 0.11, frx: 0.18, fry: 0.19 },
+      { fx: 0.09, fy: 0.91, frx: 0.22, fry: 0.20 },
+      { fx: 0.92, fy: 0.90, frx: 0.23, fry: 0.21 },
+      { fx: 0.50, fy: 0.96, frx: 0.33, fry: 0.16 },
+      { fx: 0.29, fy: 0.07, frx: 0.16, fry: 0.11 },
+      { fx: 0.72, fy: 0.07, frx: 0.16, fry: 0.11 },
+      { fx: 0.02, fy: 0.51, frx: 0.08, fry: 0.31 },
+      { fx: 0.98, fy: 0.52, frx: 0.08, fry: 0.31 },
     ];
     this.dirtMotes = Array.from({ length: 34 }, () => ({
-      x: Math.random() * 856,
-      y: Math.random() * 514,
-      r: 1.5 + Math.random() * 3.2,
-      vx: (Math.random() - 0.5) * 14,
-      vy: -6 + Math.random() * 14,
+      fx: Math.random(),
+      fy: Math.random(),
+      r: 1.5 + Math.random() * 3.0,
+      vx: (Math.random() - 0.5) * 0.022,
+      vy: -0.012 + Math.random() * 0.028,
       ph: Math.random() * Math.PI * 2,
     }));
 
+    this.viewW = 856;
+    this.viewH = 514;
     // Live interactive aquarium state (up to 3 freely swimming fish!)
     this.swimmers = [];
     this.pellets = [];
@@ -141,6 +148,30 @@ export class HomeUI {
     this._syncCanvasSize();
     this._bindTankControls();
     this._syncSwimmers();
+  }
+
+  getTankFishSize() {
+    return this.viewW < 460 ? HOME_TANK_FISH_SIZE_COMPACT : HOME_TANK_FISH_SIZE;
+  }
+
+  getTankBounds() {
+    const compact = this.viewW < 460;
+    const minX = compact ? 74 : 152;
+    const maxX = Math.max(minX + 60, this.viewW - (compact ? 78 : 148));
+    const minY = compact ? 116 : 186;
+    const maxY = Math.max(minY + 60, this.viewH - (compact ? 94 : 112));
+    return { minX, maxX, minY, maxY, compact };
+  }
+
+  syncViewport() {
+    this._syncCanvasSize();
+    const { minX, maxX, minY, maxY } = this.getTankBounds();
+    for (const sw of this.swimmers) {
+      sw.x = Math.max(minX, Math.min(maxX, sw.x));
+      sw.y = Math.max(minY, Math.min(maxY, sw.y));
+      sw.tx = Math.max(minX, Math.min(maxX, sw.tx));
+      sw.ty = Math.max(minY, Math.min(maxY, sw.ty));
+    }
   }
 
   _bindTankControls() {
@@ -165,53 +196,57 @@ export class HomeUI {
       this.canvas.style.cursor = "pointer";
       this.canvas.addEventListener("pointerdown", (e) => {
         const rect = this.canvas.getBoundingClientRect();
-        const x = ((e.clientX - rect.left) / Math.max(1, rect.width)) * 856;
-        const y = ((e.clientY - rect.top) / Math.max(1, rect.height)) * 514;
+        const x = ((e.clientX - rect.left) / Math.max(1, rect.width)) * this.viewW;
+        const y = ((e.clientY - rect.top) / Math.max(1, rect.height)) * this.viewH;
         this._handleTankCanvasTap(x, y);
       });
     }
   }
 
   _handleTankCanvasTap(x, y) {
-    // Find closest swimmer within hit radius
+    const fSize = this.getTankFishSize();
+    const { minX, maxX, minY, maxY } = this.getTankBounds();
+    // Find closest swimmer within uniform fish hit radius
     let hit = null;
-    let bestD = 92;
+    let bestD = Math.max(52, fSize * 0.62);
     for (const sw of this.swimmers) {
       const d = Math.hypot(sw.x - x, sw.y - y);
       if (d < bestD) { bestD = d; hit = sw; }
     }
-    this.ripples.push({ x, y, r: 8, maxR: 78, life: 1, col: "rgba(110, 240, 255, 0.85)" });
+    this.ripples.push({ x, y, r: 8, maxR: fSize * 0.68, life: 1, col: "rgba(110, 240, 255, 0.85)" });
     if (hit) {
       this._pokeSwimmer(hit);
     } else {
       // Gently lure fish toward tapped ripple!
       for (const sw of this.swimmers) {
-        sw.tx = Math.max(175, Math.min(685, x + (Math.random() - 0.5) * 90));
-        sw.ty = Math.max(175, Math.min(395, y + (Math.random() - 0.5) * 60));
+        sw.tx = Math.max(minX, Math.min(maxX, x + (Math.random() - 0.5) * 80));
+        sw.ty = Math.max(minY, Math.min(maxY, y + (Math.random() - 0.5) * 50));
       }
     }
   }
 
   _pokeSwimmer(sw) {
+    const { minX, maxX, minY, maxY } = this.getTankBounds();
+    const fSize = this.getTankFishSize();
     const fdef = this.store.playerById.get(sw.id);
     const res = this.store.pokeTankFish(fdef ? fdef.name : "");
     sw.pokeTimer = 0.72;
-    sw.vx = (sw.x < 430 ? 1 : -1) * (240 + Math.random() * 90);
-    sw.vy = (Math.random() - 0.5) * 140;
+    sw.vx = (sw.x < this.viewW * 0.5 ? 1 : -1) * (205 + Math.random() * 75);
+    sw.vy = (Math.random() - 0.5) * 120;
     sw.facing = sw.vx >= 0 ? 1 : -1;
     if (sw.anim) triggerTurn3D(sw.anim, sw.facing);
-    sw.tx = Math.max(180, Math.min(680, sw.x + sw.vx * 0.7));
-    sw.ty = Math.max(175, Math.min(395, sw.y + sw.vy * 0.6));
-    this.ripples.push({ x: sw.x, y: sw.y, r: 12, maxR: 96, life: 1, col: "rgba(96, 242, 255, 0.92)" });
-    this.fxParticles.push({ type: "emoji", txt: "😆", x: sw.x, y: sw.y - 52, vy: -38, life: 1.15 });
+    sw.tx = Math.max(minX, Math.min(maxX, sw.x + sw.vx * 0.65));
+    sw.ty = Math.max(minY, Math.min(maxY, sw.y + sw.vy * 0.55));
+    this.ripples.push({ x: sw.x, y: sw.y, r: 10, maxR: fSize * 0.82, life: 1, col: "rgba(96, 242, 255, 0.92)" });
+    this.fxParticles.push({ type: "emoji", txt: "😆", x: sw.x, y: sw.y - fSize * 0.42, vy: -36, life: 1.15 });
     for (let i = 0; i < 6; i++) {
       this.fxParticles.push({
         type: "spark",
-        x: sw.x + (Math.random() - 0.5) * 60,
-        y: sw.y + (Math.random() - 0.5) * 40,
-        vx: (Math.random() - 0.5) * 95,
-        vy: -25 - Math.random() * 65,
-        r: 3 + Math.random() * 3.5,
+        x: sw.x + (Math.random() - 0.5) * fSize * 0.5,
+        y: sw.y + (Math.random() - 0.5) * fSize * 0.35,
+        vx: (Math.random() - 0.5) * 85,
+        vy: -22 - Math.random() * 58,
+        r: 2.5 + Math.random() * 3.0,
         col: "#7fefff",
         life: 0.75 + Math.random() * 0.35,
       });
@@ -226,18 +261,20 @@ export class HomeUI {
       return;
     }
     this.onToast(res.msg);
+    const { minX, maxX, minY } = this.getTankBounds();
+    const span = Math.max(80, maxX - minX);
     const count = 6;
     for (let i = 0; i < count; i++) {
       this.pellets.push({
-        x: 240 + Math.random() * 380,
-        y: 125 + Math.random() * 35,
+        x: minX + 16 + Math.random() * (span - 32),
+        y: Math.max(66, minY - 36) + Math.random() * 24,
         vy: 34 + Math.random() * 24,
-        vx: (Math.random() - 0.5) * 18,
-        r: 5.2,
+        vx: (Math.random() - 0.5) * 16,
+        r: 4.8,
         eaten: false,
       });
     }
-    this.fxParticles.push({ type: "label", txt: "+15 EXP • +30 Vàng", x: 428, y: 185, vy: -32, life: 1.4, col: "#fde047" });
+    this.fxParticles.push({ type: "label", txt: "+15 EXP • +30 Vàng", x: this.viewW * 0.5, y: Math.max(100, minY + 12), vy: -30, life: 1.4, col: "#fde047" });
   }
 
   triggerPoke() {
@@ -284,26 +321,29 @@ export class HomeUI {
 
   _syncSwimmers() {
     const ids = this.store.getTankFishIds();
+    const { minX, maxX, minY, maxY } = this.getTankBounds();
+    const spanX = Math.max(40, maxX - minX);
+    const spanY = Math.max(40, maxY - minY);
     // Remove swimmers no longer in tank
     this.swimmers = this.swimmers.filter((sw) => ids.includes(sw.id));
-    // Add missing swimmers
+    // Add missing swimmers evenly spaced inside visible aquarium
     ids.forEach((id, idx) => {
       let sw = this.swimmers.find((s) => s.id === id);
       if (!sw) {
         const startPos = [
-          { x: 458, y: 318, facing: 1 },
-          { x: 292, y: 268, facing: 1 },
-          { x: 565, y: 356, facing: -1 },
+          { x: minX + spanX * 0.52, y: minY + spanY * 0.56, facing: 1 },
+          { x: minX + spanX * 0.22, y: minY + spanY * 0.28, facing: 1 },
+          { x: minX + spanX * 0.80, y: minY + spanY * 0.72, facing: -1 },
         ][idx % 3];
         sw = {
           id,
           isMain: idx === 0,
           x: startPos.x,
           y: startPos.y,
-          vx: startPos.facing * (38 + idx * 10),
+          vx: startPos.facing * (42 + idx * 4),
           vy: (idx - 1) * 8,
-          tx: 220 + Math.random() * 420,
-          ty: 245 + Math.random() * 145,
+          tx: minX + Math.random() * spanX,
+          ty: minY + Math.random() * spanY,
           facing: startPos.facing,
           anim: createFishAnimState(startPos.facing),
           phase: Math.random() * Math.PI * 2,
@@ -472,11 +512,18 @@ export class HomeUI {
 
   _syncCanvasSize() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
-    const w = 856;
-    const h = 514;
-    if (this.canvas.width !== Math.round(w * dpr) || this.canvas.height !== Math.round(h * dpr)) {
-      this.canvas.width = Math.round(w * dpr);
-      this.canvas.height = Math.round(h * dpr);
+    const parent = this.canvas.parentElement;
+    const cw = (parent && parent.clientWidth) || this.canvas.clientWidth || 856;
+    const ch = (parent && parent.clientHeight) || this.canvas.clientHeight || 514;
+    const w = Math.max(240, Math.round(cw));
+    const h = Math.max(200, Math.round(ch));
+    this.viewW = w;
+    this.viewH = h;
+    const bw = Math.round(w * dpr);
+    const bh = Math.round(h * dpr);
+    if (this.canvas.width !== bw || this.canvas.height !== bh) {
+      this.canvas.width = bw;
+      this.canvas.height = bh;
       this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
   }
@@ -601,11 +648,19 @@ export class HomeUI {
     this.t += dt;
     this._syncCanvasSize();
     const ctx = this.ctx;
-    const w = 856;
-    const h = 514;
+    const w = this.viewW;
+    const h = this.viewH;
+    const { minX, maxX, minY, maxY, compact } = this.getTankBounds();
+    const drawSize = this.getTankFishSize(); // UNIFORM crisp size for ALL 1–3 fish in the tank!
 
     if (this.bgImg.complete && this.bgImg.naturalWidth > 0) {
-      ctx.drawImage(this.bgImg, 0, 0, w, h);
+      // Aspect-preserving COVER crop so background never stretches on tall phones or wide screens!
+      const iw = this.bgImg.naturalWidth;
+      const ih = this.bgImg.naturalHeight;
+      const sc = Math.max(w / iw, h / ih);
+      const dw = iw * sc;
+      const dh = ih * sc;
+      ctx.drawImage(this.bgImg, (w - dw) * 0.5, (h - dh) * 0.5, dw, dh);
       ctx.fillStyle = "rgba(4, 24, 38, 0.12)";
       ctx.fillRect(0, 0, w, h);
     } else {
@@ -667,7 +722,7 @@ export class HomeUI {
       if (p.eaten) continue;
       p.y += p.vy * dt;
       p.x += Math.sin(this.t * 4 + p.y * 0.05) * 14 * dt + p.vx * dt;
-      if (p.y > 410) p.eaten = true;
+      if (p.y > Math.min(h - 46, maxY + 34)) p.eaten = true;
       ctx.save();
       ctx.fillStyle = "#facc15";
       ctx.strokeStyle = "#854d0e";
@@ -709,30 +764,33 @@ export class HomeUI {
         sw.glideTimer = 0;
         targetX = seekingPellet.x;
         targetY = seekingPellet.y;
-        if (minPD < 46) {
+        if (minPD < drawSize * 0.36) {
           seekingPellet.eaten = true;
           sw.happyTimer = 1.1;
-          this.fxParticles.push({ type: "emoji", txt: "❤️", x: sw.x, y: sw.y - 46, vy: -36, life: 1.0 });
+          this.fxParticles.push({ type: "emoji", txt: "❤️", x: sw.x, y: sw.y - drawSize * 0.42, vy: -34, life: 1.0 });
         }
-      } else if (Math.hypot(sw.tx - sw.x, sw.ty - sw.y) < 38) {
+      } else if (Math.hypot(sw.tx - sw.x, sw.ty - sw.y) < 34) {
         // Pick opposite-side cruise waypoint for graceful full-tank swimming & natural 3D turns!
         if (sw.glideTimer <= 0 && Math.random() < 0.36) {
           sw.glideTimer = 0.9 + Math.random() * 1.4;
         }
-        const goRight = sw.x < 430 ? (Math.random() < 0.78) : (Math.random() < 0.22);
-        sw.tx = goRight ? (470 + Math.random() * 195) : (185 + Math.random() * 195);
-        sw.ty = (sw.isMain ? 250 : 218) + Math.random() * (sw.isMain ? 140 : 172);
+        const midX = (minX + maxX) * 0.5;
+        const goRight = sw.x < midX ? (Math.random() < 0.78) : (Math.random() < 0.22);
+        const half = Math.max(24, (maxX - minX) * 0.46);
+        sw.tx = goRight ? (midX + 12 + Math.random() * half) : (midX - 12 - Math.random() * half);
+        sw.tx = Math.max(minX, Math.min(maxX, sw.tx));
+        sw.ty = minY + Math.random() * Math.max(20, maxY - minY);
       }
 
       const dx = targetX - sw.x;
       const dy = targetY - sw.y;
       const dist = Math.max(1, Math.hypot(dx, dy));
       const isHovering = !seekingPellet && sw.pokeTimer <= 0 && sw.glideTimer > 0;
-      const baseSpeed = sw.pokeTimer > 0 ? 235 : seekingPellet ? 178 : isHovering ? 16 : (sw.isMain ? 70 : 82);
+      const baseSpeed = sw.pokeTimer > 0 ? 220 : seekingPellet ? 170 : isHovering ? 15 : (compact ? 58 : 72);
       const steer = sw.pokeTimer > 0 ? 4.4 : seekingPellet ? 3.8 : 2.1;
 
       // Subtle natural S-curve undulation perpendicular to cruising path
-      const curveWave = (!seekingPellet && !isHovering) ? Math.sin(this.t * 1.6 + (sw.curvePhase || 0)) * 18 : 0;
+      const curveWave = (!seekingPellet && !isHovering) ? Math.sin(this.t * 1.6 + (sw.curvePhase || 0)) * 16 : 0;
       const ux = dx / dist;
       const uy = dy / dist;
       const goalVx = ux * baseSpeed - uy * curveWave * 0.25;
@@ -740,8 +798,8 @@ export class HomeUI {
 
       sw.vx += (goalVx - sw.vx) * Math.min(1, dt * steer);
       sw.vy += (goalVy - sw.vy) * Math.min(1, dt * steer);
-      sw.x = Math.max(165, Math.min(690, sw.x + sw.vx * dt));
-      sw.y = Math.max(sw.isMain ? 245 : 212, Math.min(402, sw.y + sw.vy * dt));
+      sw.x = Math.max(minX, Math.min(maxX, sw.x + sw.vx * dt));
+      sw.y = Math.max(minY, Math.min(maxY, sw.y + sw.vy * dt));
       if (Math.abs(sw.vx) > 7) sw.facing = sw.vx >= 0 ? 1 : -1;
       if (!sw.anim) sw.anim = createFishAnimState(sw.facing);
       updateFishAnim(sw.anim, sw.vx, sw.vy, dt, { turnDuration: 0.46, flipDeadzone: 11 });
@@ -752,41 +810,40 @@ export class HomeUI {
         for (let k = 0; k < count; k++) {
           this.fxParticles.push({
             type: "bubble",
-            x: sw.x - sw.facing * (28 + Math.random() * 24) + (Math.random() - 0.5) * 16,
-            y: sw.y + (Math.random() - 0.5) * 26,
-            vx: -sw.facing * (14 + Math.random() * 22),
-            vy: -26 - Math.random() * 28,
-            r: 2.2 + Math.random() * 3.0,
+            x: sw.x - sw.facing * (drawSize * 0.22 + Math.random() * 14) + (Math.random() - 0.5) * 12,
+            y: sw.y + (Math.random() - 0.5) * 18,
+            vx: -sw.facing * (14 + Math.random() * 20),
+            vy: -24 - Math.random() * 24,
+            r: 2.0 + Math.random() * 2.6,
             life: 0.65 + Math.random() * 0.45,
           });
         }
       }
 
-      const drawSize = sw.isMain ? 198 : 146;
-
-      // Subtle glowing floor ripple beneath main fish (matching Image 7!)
+      // Subtle glowing floor ripple beneath main fish (proportioned to uniform smaller size!)
       if (sw.isMain) {
         ctx.save();
         const rp = 1 + Math.sin(this.t * 2.4) * 0.06;
         ctx.strokeStyle = resTier && resTier.reqStar >= 3 ? resTier.color : "rgba(116, 240, 255, 0.55)";
-        ctx.lineWidth = 2;
+        ctx.lineWidth = 1.8;
         ctx.globalAlpha = 0.6;
         ctx.beginPath();
-        ctx.ellipse(sw.x, sw.y + drawSize * 0.38, 56 * rp, 13 * rp, 0, 0, Math.PI * 2);
+        ctx.ellipse(sw.x, sw.y + drawSize * 0.36, drawSize * 0.34 * rp, drawSize * 0.08 * rp, 0, 0, Math.PI * 2);
         ctx.stroke();
         ctx.beginPath();
-        ctx.ellipse(sw.x, sw.y + drawSize * 0.38, 36 * rp, 8 * rp, 0, 0, Math.PI * 2);
+        ctx.ellipse(sw.x, sw.y + drawSize * 0.36, drawSize * 0.22 * rp, drawSize * 0.05 * rp, 0, 0, Math.PI * 2);
         ctx.stroke();
         ctx.restore();
 
         // Resonance halo behind main fish when Full Set >= +3★
         if (eff.minStar >= 3 && resTier) {
-          const rg = ctx.createRadialGradient(sw.x, sw.y, 16, sw.x, sw.y, 126);
+          const haloR = drawSize * 0.68;
+          const rg = ctx.createRadialGradient(sw.x, sw.y, drawSize * 0.1, sw.x, sw.y, haloR);
           rg.addColorStop(0, resTier.glow);
           rg.addColorStop(1, "rgba(0,0,0,0)");
           ctx.fillStyle = rg;
           ctx.beginPath();
-          ctx.arc(sw.x, sw.y, 126, 0, Math.PI * 2);
+          ctx.arc(sw.x, sw.y, haloR, 0, Math.PI * 2);
           ctx.fill();
         }
       }
@@ -796,19 +853,19 @@ export class HomeUI {
         sw.id,
         sw.anim,
         sw.x,
-        sw.y + Math.sin(this.t * 2.6 + sw.phase) * 4,
+        sw.y + Math.sin(this.t * 2.6 + sw.phase) * 3.5,
         drawSize,
         {
           shadowColor: sw.happyTimer > 0 ? "rgba(255, 165, 205, 0.55)" : "rgba(0, 15, 30, 0.55)",
-          shadowBlur: sw.happyTimer > 0 ? 20 : 14,
-          shadowOffsetY: 8,
+          shadowBlur: sw.happyTimer > 0 ? 18 : 12,
+          shadowOffsetY: 6,
           extraAngle: sw.pokeTimer > 0 ? Math.sin(this.t * 26) * 0.16 : 0,
         }
       );
 
       // Winged Overhead Title Banner floating right above the Main Fish's head!
       if (sw.isMain && activeTitle) {
-        drawOverheadTitle(ctx, sw.x, sw.y - drawSize * 0.47, activeTitle, this.t);
+        drawOverheadTitle(ctx, sw.x, sw.y - drawSize * 0.50 - 8, activeTitle, this.t, compact ? 0.78 : 0.92);
       }
     }
 
@@ -883,10 +940,10 @@ export class HomeUI {
       // 2. Organic yellowed algae / grime blotches clinging to the aquarium glass edges & corners
       for (const ap of this.algaePatches) {
         const sc = 0.65 + k * 0.55;
-        const rx = ap.rx * sc;
-        const ry = ap.ry * sc;
+        const rx = ap.frx * w * sc;
+        const ry = ap.fry * h * sc;
         ctx.save();
-        ctx.translate(ap.x, ap.y);
+        ctx.translate(ap.fx * w, ap.fy * h);
         ctx.scale(1, ry / Math.max(1, rx));
         const ag = ctx.createRadialGradient(0, 0, rx * 0.1, 0, 0, rx);
         ag.addColorStop(0, `rgba(148, 128, 18, ${(k * 0.58).toFixed(3)})`);
@@ -904,20 +961,20 @@ export class HomeUI {
         const count = Math.floor(this.dirtMotes.length * Math.min(1, k * 1.25));
         for (let i = 0; i < count; i++) {
           const dm = this.dirtMotes[i];
-          dm.x = (dm.x + (dm.vx + Math.sin(this.t * 1.2 + dm.ph) * 6) * dt + w) % w;
-          dm.y = (dm.y + dm.vy * dt + h) % h;
+          dm.fx = (dm.fx + (dm.vx + Math.sin(this.t * 1.2 + dm.ph) * 0.008) * dt + 1) % 1;
+          dm.fy = (dm.fy + dm.vy * dt + 1) % 1;
           ctx.fillStyle = i % 2 === 0
             ? `rgba(210, 186, 56, ${(0.22 + k * 0.45).toFixed(3)})`
             : `rgba(142, 134, 34, ${(0.22 + k * 0.48).toFixed(3)})`;
           ctx.beginPath();
-          ctx.arc(dm.x, dm.y, dm.r * (0.75 + k * 0.55), 0, Math.PI * 2);
+          ctx.arc(dm.fx * w, dm.fy * h, dm.r * (0.75 + k * 0.55), 0, Math.PI * 2);
           ctx.fill();
         }
       }
 
       // 4. Subtle glass warning badge when clearly yellowed (< 65% clean)
       if (dirtInfo.cleanliness < 65) {
-        const bw = 276, bh = 26, bx = (w - bw) / 2, by = 116;
+        const bw = Math.min(w - 24, 276), bh = 24, bx = (w - bw) / 2, by = compact ? 76 : 112;
         ctx.fillStyle = "rgba(62, 42, 6, 0.86)";
         ctx.strokeStyle = dirtInfo.cleanliness < 40 ? "#fb923c" : "#facc15";
         ctx.lineWidth = 1.6;

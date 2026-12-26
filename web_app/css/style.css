@@ -57,6 +57,7 @@
 html, body {
   width: 100%;
   height: 100%;
+  height: 100dvh;
   overflow: hidden;
   background: radial-gradient(circle at 50% 35%, #123042 0%, #091a24 72%, #06121a 100%);
   font-family: "KanitGame", "Segoe UI", system-ui, sans-serif;
@@ -64,6 +65,9 @@ html, body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: geometricPrecision;
+  overscroll-behavior: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 
 #viewport {
@@ -3945,7 +3949,7 @@ html, body {
   transform: translateY(-50%);
   display: flex;
   flex-direction: column;
-  gap: 9px;
+  gap: 13px;
   z-index: 5;
 }
 .tank-act-btn {
@@ -4842,7 +4846,7 @@ html, body {
 }
 .tank-dirty-badge {
   position: absolute;
-  top: -6px;
+  top: -2px;
   right: -4px;
   z-index: 5;
   padding: 1px 6px;
@@ -4850,7 +4854,7 @@ html, body {
   background: linear-gradient(180deg, #f59e0b, #b45309);
   border: 1.5px solid #fef08a;
   color: #1f1202;
-  font-size: 9px;
+  font-size: 8.5px;
   font-weight: 800;
   box-shadow: 0 0 10px rgba(250, 204, 21, 0.85);
 }
@@ -4873,3 +4877,390 @@ html, body {
   text-align: center;
   line-height: 1.3;
 }
+
+/* ==========================================================================
+   v20: TRUE FULL-SCREEN MOBILE SUPPORT (iOS / Android Portrait & Landscape!)
+   - Portrait (vw < vh): dedicated 100dvw × 100dvh vertical mobile layout
+   - Landscape phone (vh <= 540): full-bleed expanded stage + notch safe-areas
+   ========================================================================== */
+
+body.mobile-landscape .top-bar {
+  padding-left: max(18px, env(safe-area-inset-left));
+  padding-right: max(18px, env(safe-area-inset-right));
+}
+body.mobile-landscape .home-main {
+  padding-left: max(24px, env(safe-area-inset-left));
+  padding-right: max(24px, env(safe-area-inset-right));
+}
+body.mobile-landscape .bottom-bar {
+  padding-left: max(12px, env(safe-area-inset-left));
+  padding-right: max(12px, env(safe-area-inset-right));
+}
+body.mobile-landscape .ocean-hud-tl { left: max(14px, env(safe-area-inset-left)); }
+body.mobile-landscape .ocean-hud-tr { right: max(14px, env(safe-area-inset-right)); }
+body.mobile-landscape .touch-joy-zone { left: max(24px, env(safe-area-inset-left)); }
+body.mobile-landscape .ocean-hud-br { right: max(18px, env(safe-area-inset-right)); }
+
+/* ---------- MOBILE PORTRAIT (iOS & Android Full Screen) ---------- */
+body.mobile-portrait #viewport {
+  align-items: stretch;
+  justify-content: stretch;
+}
+body.mobile-portrait #stage {
+  left: 0;
+  top: 0;
+  width: 100% !important;
+  height: 100% !important;
+  transform: none !important;
+  box-shadow: none;
+}
+
+/* Auth Screen */
+body.mobile-portrait .auth-card {
+  width: calc(100% - 24px);
+  max-width: 420px;
+  padding: 18px 18px 16px 18px;
+  gap: 10px;
+  max-height: calc(100% - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 24px);
+  overflow-y: auto;
+}
+body.mobile-portrait .auth-fish-logo { width: 64px; height: 64px; }
+body.mobile-portrait .auth-title { font-size: 21px; }
+body.mobile-portrait .auth-subtitle { font-size: 9.5px; }
+body.mobile-portrait #auth-tab-login,
+body.mobile-portrait #auth-tab-reg { min-width: 0 !important; flex: 1; height: 38px; font-size: 12.5px; }
+
+/* Home Top Bar -> Clean 2-Row Mobile Header */
+body.mobile-portrait .top-bar {
+  height: auto;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+  padding: calc(env(safe-area-inset-top) + 5px) 8px 5px 8px;
+  border-bottom-width: 2px;
+}
+body.mobile-portrait .top-left-group {
+  width: auto;
+  flex: 1;
+  min-width: 0;
+  gap: 5px;
+}
+body.mobile-portrait .profile-cluster { padding: 1px 4px 1px 0; gap: 6px; }
+body.mobile-portrait .avatar-ring { width: 42px; height: 42px; }
+body.mobile-portrait .lv-ribbon { font-size: 8.5px; padding: 0 6px; bottom: -3px; }
+body.mobile-portrait .exp-wrap { gap: 2px; min-width: 0; }
+body.mobile-portrait .exp-track { height: 8px; }
+body.mobile-portrait .exp-sub { font-size: 10.5px; }
+body.mobile-portrait .btn-gm-badge { padding: 3px 7px; font-size: 10px; }
+
+body.mobile-portrait .currency-cluster {
+  width: auto;
+  gap: 5px;
+  flex-shrink: 0;
+}
+body.mobile-portrait .currency-pill {
+  min-width: 0;
+  height: 30px;
+  padding: 0 9px 0 5px;
+  gap: 4px;
+  border-width: 1.5px;
+}
+body.mobile-portrait .currency-pill img { width: 19px; height: 19px; }
+body.mobile-portrait .currency-pill span { font-size: 12px; }
+
+/* Row 2: Full-width 6-icon top menu bar */
+body.mobile-portrait .top-tray {
+  order: 3;
+  width: 100%;
+  height: 50px;
+  margin-top: 2px;
+  clip-path: none;
+  border-radius: 10px;
+  padding: 2px;
+}
+body.mobile-portrait .top-tray-inner {
+  clip-path: none;
+  border-radius: 8px;
+  padding: 0 2px;
+  gap: 1px;
+  justify-content: space-between;
+}
+body.mobile-portrait .top-tray .nav-tile {
+  min-width: 0;
+  flex: 1;
+  height: 44px;
+  padding: 2px 1px;
+  gap: 1px;
+}
+body.mobile-portrait .top-tray .nav-tile img { width: 25px; height: 25px; }
+body.mobile-portrait .top-tray .nav-tile span { font-size: 8.5px; letter-spacing: 0; }
+
+/* Home Main -> Hero Aquarium on Top, 4 Chests Strip Below */
+body.mobile-portrait .home-main {
+  flex-direction: column;
+  gap: 8px;
+  padding: 7px 7px 6px 7px;
+  overflow: hidden;
+}
+body.mobile-portrait .aquarium-wrap {
+  order: 1;
+  flex: 1;
+  min-height: 250px;
+  padding-bottom: 18px;
+}
+body.mobile-portrait .aquarium-frame {
+  border-width: 4px;
+  border-radius: 13px;
+}
+body.mobile-portrait .aq-bracket { width: 16px; height: 16px; border-width: 3px; }
+
+body.mobile-portrait .aq-fish-pill {
+  top: 6px;
+  min-width: 0;
+  width: calc(100% - 14px);
+  max-width: 380px;
+  padding: 4px 10px 5px 10px !important;
+  border-radius: 10px !important;
+  white-space: normal;
+}
+body.mobile-portrait .aq-fish-name { font-size: 13px; line-height: 1.15; }
+body.mobile-portrait .aq-fish-stats {
+  font-size: 9.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+body.mobile-portrait .aq-care-meters { gap: 6px !important; margin-top: 3px; padding-top: 3px; }
+body.mobile-portrait .aq-m-lbl { font-size: 9px; white-space: nowrap; }
+body.mobile-portrait .aq-m-track { height: 5px; }
+
+body.mobile-portrait .tank-slots-dock {
+  left: 5px;
+  top: 56%;
+  width: 58px;
+  padding: 5px 4px 6px 4px;
+  gap: 4px;
+  border-width: 1.5px;
+  border-radius: 9px;
+}
+body.mobile-portrait .tank-dock-title { font-size: 7.5px; padding-bottom: 2px; letter-spacing: 0.1px; }
+body.mobile-portrait .tank-slot-list { gap: 4px; }
+body.mobile-portrait .tank-slot-card,
+body.mobile-portrait .tank-slot-add {
+  width: 46px;
+  height: 46px;
+  border-radius: 8px;
+  border-width: 1.5px;
+}
+body.mobile-portrait .tank-slot-card img { width: 38px; height: 38px; }
+body.mobile-portrait .ts-tier { font-size: 8px; right: 2px; bottom: 1px; }
+body.mobile-portrait .ts-rem-btn { width: 16px; height: 16px; font-size: 9px; top: -5px; right: -5px; }
+body.mobile-portrait .tank-slot-add .plus { font-size: 18px; }
+body.mobile-portrait .tank-slot-add span:last-child { font-size: 8px; }
+
+body.mobile-portrait .tank-actions-dock {
+  right: 5px;
+  top: 55%;
+  gap: 10px;
+}
+body.mobile-portrait .tank-act-btn img { width: 38px; height: 38px; }
+body.mobile-portrait .tank-act-btn span:last-child { font-size: 8px; letter-spacing: 0; }
+body.mobile-portrait .tank-food-badge { font-size: 8px; padding: 0 5px; top: -2px; right: -2px; }
+body.mobile-portrait .tank-dirty-badge { font-size: 6.8px; padding: 0 4px; top: -3px; right: -3px; white-space: nowrap; }
+
+body.mobile-portrait .aq-fish-passive {
+  bottom: 28px;
+  font-size: 9px;
+  padding: 2px 9px;
+  max-width: calc(100% - 16px);
+}
+body.mobile-portrait .btn-battle-hex {
+  width: 184px;
+  height: 44px;
+  bottom: 0;
+}
+body.mobile-portrait .battle-txt { font-size: 19px; letter-spacing: 1.4px; }
+body.mobile-portrait .tank-picker-card { width: calc(100% - 20px); max-height: calc(100% - 20px); padding: 10px 12px; }
+body.mobile-portrait .tank-picker-grid { grid-template-columns: repeat(2, 1fr); }
+
+/* 4-Chest Horizontal Row Below Aquarium */
+body.mobile-portrait .chest-panel {
+  order: 2;
+  width: 100%;
+  height: 112px;
+  padding: 7px 7px 6px 7px;
+  border-width: 3px;
+  border-radius: 12px;
+}
+body.mobile-portrait .corner-pearl { display: none; }
+body.mobile-portrait .corner-rivet { width: 6px; height: 6px; }
+body.mobile-portrait .chest-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: 1fr;
+  gap: 5px;
+}
+body.mobile-portrait .chest-card {
+  padding: 4px 3px 4px 3px;
+  border-radius: 9px;
+  border-width: 1.5px;
+  justify-content: space-between;
+}
+body.mobile-portrait .chest-img { width: 48px; height: 48px; margin-top: 8px; }
+body.mobile-portrait .chest-state-tag { font-size: 6.5px; padding: 0 3px; top: 3px; left: 3px; }
+body.mobile-portrait .chest-tier-tag { font-size: 8px; padding: 0 3px; top: 3px; right: 3px; }
+body.mobile-portrait .chest-timer-btn { height: 22px; font-size: 9.5px; border-radius: 6px; }
+body.mobile-portrait .chest-card .btn-cyan.full { height: 22px; padding: 2px 4px; font-size: 10px; border-width: 1.5px; }
+body.mobile-portrait .chest-timer-row { gap: 2px; }
+body.mobile-portrait .chest-clock-pill { height: 22px; font-size: 8.5px; border-radius: 5px; padding: 0 2px; }
+body.mobile-portrait .chest-skip-btn { height: 22px; font-size: 8px; padding: 0 3px; border-radius: 5px; }
+body.mobile-portrait .chest-card.empty .plus { font-size: 24px; }
+body.mobile-portrait .chest-card.empty .empty-lbl { font-size: 8.5px; line-height: 1.1; }
+
+/* Bottom Nav Bar -> Full 4×2 Thumb Grid (All 8 Buttons Always Visible!) */
+body.mobile-portrait .bottom-bar {
+  height: auto;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2px 2px;
+  padding: 4px 5px calc(env(safe-area-inset-bottom) + 5px) 5px;
+  border-top-width: 2px;
+}
+body.mobile-portrait .bottom-bar .nav-tile {
+  min-width: 0;
+  height: 44px;
+  padding: 2px 2px;
+  gap: 1px;
+  border-radius: 8px;
+}
+body.mobile-portrait .bottom-bar .nav-tile img { width: 24px; height: 24px; }
+body.mobile-portrait .bottom-bar .nav-tile span { font-size: 8.5px; letter-spacing: 0.1px; }
+
+/* Modals -> Full-screen Mobile Overlay + Responsive Stacked Grids */
+body.mobile-portrait .modal-backdrop {
+  top: 0;
+  bottom: 0;
+  padding: calc(env(safe-area-inset-top) + 4px) 4px calc(env(safe-area-inset-bottom) + 4px) 4px;
+  z-index: 50;
+}
+body.mobile-portrait .modal-window { border-width: 2px; border-radius: 12px; }
+body.mobile-portrait .modal-header { height: 46px; padding: 0 10px; }
+body.mobile-portrait .modal-title-group img { width: 24px; height: 24px; }
+body.mobile-portrait .modal-title-group h2 { font-size: 16px; letter-spacing: 0.4px; }
+body.mobile-portrait .modal-window.header-winged .modal-title-group { padding: 3px 22px; }
+body.mobile-portrait .modal-back-btn { left: 8px; font-size: 11px; padding: 3px 8px; }
+body.mobile-portrait .modal-body { padding: 10px 9px; gap: 9px; }
+
+body.mobile-portrait .tab-bar { flex-wrap: wrap; gap: 5px; }
+body.mobile-portrait .tab-bar .btn-tab { min-width: 0 !important; flex: 1 1 auto; padding: 5px 8px; font-size: 10.5px; height: 32px !important; }
+
+body.mobile-portrait .equip-top-split,
+body.mobile-portrait .equip-top-split-v4,
+body.mobile-portrait .forge-split,
+body.mobile-portrait .forge-enhance-layout,
+body.mobile-portrait .forge-chamber-grid,
+body.mobile-portrait .merge-altar-grid,
+body.mobile-portrait .craft-station-grid,
+body.mobile-portrait .fish-split,
+body.mobile-portrait .profile-split,
+body.mobile-portrait .avatar-picker-split,
+body.mobile-portrait .chat-dm-split,
+body.mobile-portrait .guild-create-split,
+body.mobile-portrait .titles-v2-split,
+body.mobile-portrait .col-3grid,
+body.mobile-portrait .qr-pay-split {
+  grid-template-columns: 1fr !important;
+  gap: 10px;
+}
+body.mobile-portrait .altar-flow-row { grid-template-columns: 1fr !important; gap: 6px; justify-items: center; }
+body.mobile-portrait .merge-chain-row,
+body.mobile-portrait .stone-merge-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 6px; }
+body.mobile-portrait .shop-grid-4,
+body.mobile-portrait .shop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px; }
+body.mobile-portrait .fish-grid-box { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; max-height: 280px; }
+body.mobile-portrait .fish-tile img { width: 54px; height: 54px; }
+body.mobile-portrait .titles-v2-grid,
+body.mobile-portrait .titles-grid { grid-template-columns: 1fr !important; max-height: none; }
+body.mobile-portrait .titles-progress-box { width: 100%; }
+body.mobile-portrait .avatar-picker-split > div:first-child { grid-template-columns: repeat(3, 1fr) !important; }
+body.mobile-portrait .guild-emblem-grid-8 { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+body.mobile-portrait .emoji-grid { grid-template-columns: repeat(6, 1fr) !important; }
+body.mobile-portrait .craft-set-row { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+body.mobile-portrait .craft-piece-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+body.mobile-portrait .shield-row { grid-template-columns: repeat(5, 1fr) !important; gap: 3px; }
+body.mobile-portrait .podium-stage { gap: 6px; height: 146px; }
+body.mobile-portrait .podium-col { width: 32% !important; min-width: 0; }
+body.mobile-portrait .podium-art { width: 100% !important; height: 66px !important; }
+body.mobile-portrait .podium-col.rank-1 .podium-art { height: 80px !important; }
+body.mobile-portrait .podium-medal-img { width: 34px; height: 28px; }
+body.mobile-portrait .podium-col.rank-1 .podium-medal-img { width: 42px; height: 34px; }
+body.mobile-portrait .podium-name { font-size: 10px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+body.mobile-portrait .podium-score { font-size: 11px; }
+body.mobile-portrait .podium-fish { display: none; }
+body.mobile-portrait .chat-dm-split .dm-left-col { max-height: 170px; }
+body.mobile-portrait .gm-acc-row { flex-direction: column; align-items: stretch; gap: 8px; }
+body.mobile-portrait .setting-row { flex-direction: column; align-items: stretch; gap: 6px; }
+body.mobile-portrait .toast {
+  top: calc(env(safe-area-inset-top) + 12px);
+  max-width: calc(100% - 20px);
+  font-size: 12px;
+  padding: 6px 14px;
+  text-align: center;
+}
+
+/* Ocean Survival Combat Screen -> Full-Screen Portrait Mobile Controls */
+body.mobile-portrait .ocean-hud-tl {
+  top: calc(env(safe-area-inset-top) + 8px);
+  left: 8px;
+  width: 58%;
+  max-width: 240px;
+  padding: 8px 10px;
+  gap: 4px;
+}
+body.mobile-portrait .bar-track { height: 15px; }
+body.mobile-portrait .bar-val { font-size: 9.5px; }
+body.mobile-portrait .oc-score { font-size: 11.5px; }
+body.mobile-portrait .oc-depth { font-size: 9.5px; }
+body.mobile-portrait .oc-bag { font-size: 9.5px; }
+body.mobile-portrait .ocean-zone-banner {
+  top: calc(env(safe-area-inset-top) + 114px);
+  font-size: 10px;
+  padding: 3px 12px;
+  white-space: nowrap;
+  max-width: calc(100% - 20px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+body.mobile-portrait .ocean-hud-tr {
+  top: calc(env(safe-area-inset-top) + 8px);
+  right: 8px;
+  width: 38%;
+  max-width: 150px;
+  gap: 5px;
+}
+body.mobile-portrait .oc-lb { font-size: 8.5px; padding: 5px 7px; line-height: 1.25; }
+body.mobile-portrait .oc-home-btn { height: 34px; font-size: 9.5px; padding: 4px 6px; gap: 3px; }
+body.mobile-portrait .oc-home-btn img { width: 15px; height: 15px; }
+body.mobile-portrait .ocean-minimap {
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(env(safe-area-inset-bottom) + 10px);
+  padding: 4px;
+}
+body.mobile-portrait #minimap-canvas { width: 132px; height: 48px; }
+body.mobile-portrait .touch-joy-zone {
+  left: 10px;
+  bottom: calc(env(safe-area-inset-bottom) + 70px);
+  width: 122px;
+  height: 122px;
+}
+body.mobile-portrait .joy-base { width: 108px; height: 108px; }
+body.mobile-portrait .joy-knob { width: 44px; height: 44px; }
+body.mobile-portrait .ocean-hud-br {
+  right: 10px;
+  bottom: calc(env(safe-area-inset-bottom) + 72px);
+  flex-direction: column-reverse;
+  align-items: flex-end;
+  gap: 7px;
+}
+body.mobile-portrait .oc-dash-btn { width: 78px; height: 78px; font-size: 16px; }
+body.mobile-portrait .oc-ctrl-btn { height: 34px; padding: 0 10px; font-size: 10.5px; }
+body.mobile-portrait .oc-popup-card { width: calc(100% - 24px); max-width: 400px; padding: 14px 16px; }

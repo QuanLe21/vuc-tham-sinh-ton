@@ -22,14 +22,14 @@ import {
   getResonanceTierInfo,
   formatNum,
   formatDuration,
-} from "./economy.js?v=19";
+} from "./economy.js?v=20";
 import {
   hasSpriteSheet,
   createFishAnimState,
   updateFishAnim,
   drawAnimatedFish,
   triggerTurn3D,
-} from "./fish_animator.js?v=19";
+} from "./fish_animator.js?v=20";
 
 const NAV_ICON_MAP = {
   "Cửa hàng": "assets/ui/icons/nav_shop.png?v=11",

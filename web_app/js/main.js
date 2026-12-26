@@ -1,10 +1,10 @@
 // Main Application Entry — Auth Gate + Native HTML5/CSS3 + 60fps HiDPI Canvas Engine + GM Panel
 import { AudioEngine } from "./audio.js";
-import { GameStore } from "./economy.js?v=19";
-import { FirebaseOnline } from "./firebase.js?v=19";
-import { HomeUI } from "./ui_home.js?v=19";
-import { ModalsController } from "./ui_modals.js?v=19";
-import { OceanEngine } from "./ocean_engine.js?v=19";
+import { GameStore } from "./economy.js?v=20";
+import { FirebaseOnline } from "./firebase.js?v=20";
+import { HomeUI } from "./ui_home.js?v=20";
+import { ModalsController } from "./ui_modals.js?v=20";
+import { OceanEngine } from "./ocean_engine.js?v=20";
 
 let toastTimer = null;
 function showToast(msg) {
@@ -15,15 +15,53 @@ function showToast(msg) {
   toastTimer = setTimeout(() => el.classList.add("hidden"), 3600);
 }
 
-// Smooth proportional 16:9 stage scaling (1280x720 -> fits ANY PC, split-pane, iOS, Android!)
+let activeHomeRef = null;
+let activeOceanRef = null;
+
+// True edge-to-edge fullscreen stage layout for PC, Tablet, iOS & Android (Portrait AND Landscape)!
 function fitStage() {
   const stage = document.getElementById("stage");
-  const vw = window.innerWidth;
-  const vh = window.innerHeight;
-  const scale = Math.min(vw / 1280, vh / 720);
-  stage.style.transform = `translate(-50%, -50%) scale(${scale})`;
+  const vv = window.visualViewport;
+  const vw = Math.round((vv && vv.width) || window.innerWidth || document.documentElement.clientWidth);
+  const vh = Math.round((vv && vv.height) || window.innerHeight || document.documentElement.clientHeight);
+  if (!stage || vw <= 0 || vh <= 0) return;
+
+  const isPortrait = vw < vh;
+  if (isPortrait) {
+    document.body.classList.add("mobile-portrait");
+    document.body.classList.remove("mobile-landscape");
+    stage.style.width = `${vw}px`;
+    stage.style.height = `${vh}px`;
+    stage.style.transform = "none";
+    window.__GAME_VIEW = { w: vw, h: vh, scale: 1, portrait: true };
+  } else {
+    document.body.classList.remove("mobile-portrait");
+    document.body.classList.toggle("mobile-landscape", vh <= 540);
+    // Dynamically expand logical width (on wide phones/ultrawides) or height (on 4:3 tablets) so ZERO black bars appear!
+    const baseRatio = 1280 / 720;
+    const ratio = vw / vh;
+    let stageW, stageH, scale;
+    if (ratio >= baseRatio) {
+      stageH = 720;
+      scale = vh / 720;
+      stageW = Math.max(1280, Math.round(vw / scale));
+    } else {
+      stageW = 1280;
+      scale = vw / 1280;
+      stageH = Math.max(720, Math.round(vh / scale));
+    }
+    stage.style.width = `${stageW}px`;
+    stage.style.height = `${stageH}px`;
+    stage.style.transform = `translate(-50%, -50%) scale(${scale})`;
+    window.__GAME_VIEW = { w: stageW, h: stageH, scale, portrait: false };
+  }
+
+  if (activeHomeRef) activeHomeRef.syncViewport();
+  if (activeOceanRef && activeOceanRef.running) activeOceanRef.syncViewport();
 }
 window.addEventListener("resize", fitStage);
+window.addEventListener("orientationchange", () => setTimeout(fitStage, 120));
+if (window.visualViewport) window.visualViewport.addEventListener("resize", fitStage);
 fitStage();
 
 async function boot() {
@@ -50,6 +88,7 @@ async function boot() {
       if (gmBtn) gmBtn.classList.toggle("hidden", role !== "admin");
       if (homeUI) {
         homeUI.active = true;
+        fitStage();
         homeUI.renderHud();
         homeUI.renderChests();
       }
@@ -66,16 +105,20 @@ async function boot() {
   });
 
   homeUI = new HomeUI(store, showToast);
+  activeHomeRef = homeUI;
   homeUI.active = false;
   modals = new ModalsController(store, firebase, showToast);
   ocean = new OceanEngine(store, firebase, () => {
     oceanScreen.classList.remove("active");
     homeScreen.classList.add("active");
     homeUI.active = true;
+    homeUI.syncViewport();
     homeUI.renderHud();
     homeUI.renderChests();
     audio.playBgm("home");
   });
+  activeOceanRef = ocean;
+  fitStage();
 
   // ---- Wire Auth Screen (Login / Register) ----
   let authMode = "login";

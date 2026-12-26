@@ -260,5 +260,17 @@ ok(testAnim.pitchMode === -1, "FishAnimator transitions to SwimUp when swimming 
 updateFishAnim(testAnim, 20, 140, 0.05);
 ok(testAnim.pitchMode === 1, "FishAnimator transitions to SwimDown when swimming downward");
 
+// v20: Full-screen iOS/Android mobile support & uniform smaller home aquarium fish
+const manifestPath = "d:/Fish/web_app/manifest.json";
+ok(fs.existsSync(manifestPath) && JSON.parse(fs.readFileSync(manifestPath, "utf8")).display === "fullscreen", "PWA manifest.json exists with display: fullscreen");
+const idxHtmlV20 = fs.readFileSync("d:/Fish/web_app/index.html", "utf8");
+ok(idxHtmlV20.includes("viewport-fit=cover") && idxHtmlV20.includes("apple-mobile-web-app-capable"), "index.html enables viewport-fit=cover & iOS/Android fullscreen meta");
+const homeJsV20 = fs.readFileSync("d:/Fish/web_app/js/ui_home.js", "utf8");
+ok(homeJsV20.includes("HOME_TANK_FISH_SIZE = 112") && !homeJsV20.includes("sw.isMain ? 198 : 146") && homeJsV20.includes("const drawSize = this.getTankFishSize()"), "All fish in Home Aquarium use smaller uniform equal size (112px / 82px compact)");
+const cssV20 = fs.readFileSync("d:/Fish/web_app/css/style.css", "utf8");
+ok(cssV20.includes("body.mobile-portrait") && cssV20.includes("100dvh") && cssV20.includes("env(safe-area-inset-top)"), "style.css includes full-screen mobile portrait/landscape & safe-area rules");
+const oceanJsV20 = fs.readFileSync("d:/Fish/web_app/js/ocean_engine.js", "utf8");
+ok(oceanJsV20.includes("syncViewport()") && oceanJsV20.includes("const w = this.viewW, h = this.viewH;"), "OceanEngine dynamically matches real viewport dimensions across portrait & landscape");
+
 console.log(`HTML5 ENGINE TESTS DONE — PASS: ${pass}, FAIL: ${fail}`);
 process.exit(fail);

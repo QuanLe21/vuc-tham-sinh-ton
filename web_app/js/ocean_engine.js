@@ -1,7 +1,7 @@
 // Seamless 12,000 x 4,000m Ocean Survival 60fps HiDPI Canvas Engine
-import { MAP_WIDTH, MAP_HEIGHT, calcDamage, formatNum } from "./economy.js?v=19";
-import { drawOverheadTitle } from "./ui_home.js?v=19";
-import { createFishAnimState, updateFishAnim, drawAnimatedFish } from "./fish_animator.js?v=19";
+import { MAP_WIDTH, MAP_HEIGHT, calcDamage, formatNum } from "./economy.js?v=20";
+import { drawOverheadTitle } from "./ui_home.js?v=20";
+import { createFishAnimState, updateFishAnim, drawAnimatedFish } from "./fish_animator.js?v=20";
 
 const BOSS_SPRITE_MAP = { 1: "B-01", 2: "B-02", 3: "B-03", 4: "B-04", 5: "B-05", 6: "B-06", 7: "B-07" };
 const DEPTH_ZONES = [
@@ -38,6 +38,8 @@ export class OceanEngine {
 
     this.running = false;
     this.ended = false;
+    this.viewW = 1280;
+    this.viewH = 720;
     this.keys = new Set();
     this.mouseDown = false;
     this.mouseScreen = { x: 640, y: 360 };
@@ -72,8 +74,8 @@ export class OceanEngine {
     const getStagePt = (ev) => {
       const rect = this.canvas.getBoundingClientRect();
       return {
-        x: ((ev.clientX - rect.left) / rect.width) * 1280,
-        y: ((ev.clientY - rect.top) / rect.height) * 720,
+        x: ((ev.clientX - rect.left) / Math.max(1, rect.width)) * this.viewW,
+        y: ((ev.clientY - rect.top) / Math.max(1, rect.height)) * this.viewH,
       };
     };
     this.canvas.addEventListener("pointerdown", (e) => {
@@ -101,13 +103,14 @@ export class OceanEngine {
       const cy = r.top + r.height / 2;
       const dx = e.clientX - cx;
       const dy = e.clientY - cy;
-      const maxR = 40;
+      const maxR = Math.max(30, r.width * 0.34);
       const dist = Math.hypot(dx, dy) || 1;
       const clamped = Math.min(dist, maxR);
       const nx = (dx / dist) * (clamped / maxR);
       const ny = (dy / dist) * (clamped / maxR);
       this.joyVec = { x: nx, y: ny };
-      joyKnob.style.transform = `translate(${nx * 34}px, ${ny * 34}px)`;
+      const knobTravel = maxR * 0.85;
+      joyKnob.style.transform = `translate(${nx * knobTravel}px, ${ny * knobTravel}px)`;
     };
     joyZone.addEventListener("pointermove", (e) => { if (e.pointerId === joyPid) updateJoy(e); });
     const endJoy = (e) => {
@@ -170,11 +173,18 @@ export class OceanEngine {
     pop.classList.remove("hidden");
   }
 
-  start() {
+  syncViewport() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    this.canvas.width = Math.round(1280 * dpr);
-    this.canvas.height = Math.round(720 * dpr);
+    const gv = window.__GAME_VIEW;
+    this.viewW = Math.max(320, Math.round((gv && gv.w) || window.innerWidth || 1280));
+    this.viewH = Math.max(320, Math.round((gv && gv.h) || window.innerHeight || 720));
+    this.canvas.width = Math.round(this.viewW * dpr);
+    this.canvas.height = Math.round(this.viewH * dpr);
     this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  start() {
+    this.syncViewport();
 
     document.getElementById("touch-joy-zone").style.display = this.store.state.prefs.touchControls ? "block" : "none";
     document.getElementById("oc-summary-popup").classList.add("hidden");
@@ -381,8 +391,8 @@ export class OceanEngine {
       ix = this.joyVec.x;
       iy = this.joyVec.y;
     } else if (ix === 0 && iy === 0 && this.mouseDown) {
-      const wx = this.cam.x - 640 + this.mouseScreen.x;
-      const wy = this.cam.y - 360 + this.mouseScreen.y;
+      const wx = this.cam.x - this.viewW * 0.5 + this.mouseScreen.x;
+      const wy = this.cam.y - this.viewH * 0.5 + this.mouseScreen.y;
       const dx = wx - p.x, dy = wy - p.y;
       const d = Math.hypot(dx, dy);
       if (d > 14) { ix = dx / d; iy = dy / d; }
@@ -693,15 +703,30 @@ export class OceanEngine {
 
   _draw() {
     const ctx = this.ctx;
-    const w = 1280, h = 720;
+    const w = this.viewW, h = this.viewH;
     const ox = this.cam.x - w / 2;
     const oy = this.cam.y - h / 2;
 
-    // Parallax painted ocean backdrop + depth darkness tint
+    // Seamless mirrored parallax ocean backdrop across ANY phone/tablet/PC ratio (zero vertical seam!)
     if (this.bgImg.complete && this.bgImg.naturalWidth > 0) {
-      const px = -((ox * 0.25) % w + w) % w;
-      ctx.drawImage(this.bgImg, px, 0, w, h);
-      ctx.drawImage(this.bgImg, px + w, 0, w, h);
+      const tileScale = h / this.bgImg.naturalHeight;
+      const tileW = Math.max(256, Math.round(this.bgImg.naturalWidth * tileScale));
+      const worldX = ox * 0.25;
+      const firstIdx = Math.floor(worldX / tileW);
+      const startX = -(worldX - firstIdx * tileW);
+      let idx = firstIdx;
+      for (let tx = startX; tx < w; tx += tileW, idx++) {
+        const flip = ((idx % 2) + 2) % 2 === 1;
+        if (!flip) {
+          ctx.drawImage(this.bgImg, tx, 0, tileW + 1, h);
+        } else {
+          ctx.save();
+          ctx.translate(tx + tileW + 1, 0);
+          ctx.scale(-1, 1);
+          ctx.drawImage(this.bgImg, 0, 0, tileW + 1, h);
+          ctx.restore();
+        }
+      }
     } else {
       ctx.fillStyle = "#08344b";
       ctx.fillRect(0, 0, w, h);

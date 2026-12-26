@@ -1,6 +1,6 @@
 // Full Firebase Email/Password Auth + Firestore Cloud Sync + Admin GM Panel + VietQR Top-Up Queue
 // Dual-mode resilient: uses real Firebase Auth/Firestore online AND mirrors into local shared registry if offline.
-import { formatNum } from "./economy.js?v=19";
+import { formatNum } from "./economy.js?v=20";
 
 const SESSION_KEY = "vtst_session_v1";
 const LOCAL_DB_KEY = "vtst_local_server_db_v1";
