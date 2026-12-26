@@ -1,7 +1,7 @@
 // Seamless 12,000 x 4,000m Ocean Survival 60fps HiDPI Canvas Engine
-import { MAP_WIDTH, MAP_HEIGHT, calcDamage, formatNum } from "./economy.js?v=22";
-import { drawOverheadTitle } from "./ui_home.js?v=22";
-import { createFishAnimState, updateFishAnim, drawAnimatedFish } from "./fish_animator.js?v=22";
+import { MAP_WIDTH, MAP_HEIGHT, calcDamage, formatNum } from "./economy.js?v=23";
+import { drawOverheadTitle } from "./ui_home.js?v=23";
+import { createFishAnimState, updateFishAnim, drawAnimatedFish } from "./fish_animator.js?v=23";
 
 const BOSS_SPRITE_MAP = { 1: "B-01", 2: "B-02", 3: "B-03", 4: "B-04", 5: "B-05", 6: "B-06", 7: "B-07" };
 const DEPTH_ZONES = [
@@ -227,12 +227,8 @@ export class OceanEngine {
       col: `rgba(${16 + Math.random() * 25}, ${95 + Math.random() * 60}, ${78 + Math.random() * 40}, 0.55)`,
     }));
 
-    this.starfish = Array.from({ length: 120 }, (_, i) => ({
-      x: 200 + Math.random() * (MAP_WIDTH - 400),
-      y: 180 + Math.random() * (MAP_HEIGHT - 360),
-      rare: i % 8 === 0,
-      collected: false,
-    }));
+    // Fixed 120 permanent starfish positions across the 7 depth zones (never respawn once picked up!)
+    this.starfish = this.store.getOceanStarfish();
 
     this.bosses = this.store.data.chestBosses.map((b, i) => {
       const bx = 1200 + i * 1550;
@@ -329,9 +325,15 @@ export class OceanEngine {
   }
 
   _renderLbWidget() {
-    const top = this.store.leaderboard.slice(0, 3);
-    document.getElementById("oc-lb").innerHTML =
-      `<b>TOP 3 BẢN ĐỒ (ASYNC)</b><br/>` +
+    const top = this.store.getLeaderboard("score").filter((r) => Number(r.score || 0) > 0 || r.isMe).slice(0, 3);
+    const el = document.getElementById("oc-lb");
+    if (!el) return;
+    if (top.length === 0) {
+      el.innerHTML = `<b>TOP 3 ĐIỂM SỐ</b><br/><span style="color:#9fc2d4">Chưa có kỷ lục</span>`;
+      return;
+    }
+    el.innerHTML =
+      `<b>TOP 3 ĐIỂM SỐ</b><br/>` +
       top.map((r, i) => `#${i + 1} ${r.name}: <b>${formatNum(r.score)}</b>`).join("<br/>");
   }
 
@@ -478,15 +480,16 @@ export class OceanEngine {
       this._spawnMonsterNear(p.x + Math.cos(ang) * 780, p.y + Math.sin(ang) * 520);
     }
 
-    // Starfish pickups
+    // Fixed Permanent Starfish pickups — saved immediately so re-entering never respawns them!
     for (const sf of this.starfish) {
       if (sf.collected) continue;
       if (Math.hypot(sf.x - p.x, sf.y - p.y) < 52) {
         sf.collected = true;
+        this.store.collectStarfish(sf.id);
         const pts = sf.rare ? 250 : 80;
         this.runStarfish += 1;
         this.runScore += pts;
-        this._addFloat(sf.x, sf.y - 16, `+1 Sao Biển (+${pts})`, "#fde047", 15);
+        this._addFloat(sf.x, sf.y - 16, `+1 Sao Biển (${this.store.state.starfish_total}/120) • +${pts}đ`, "#fde047", 15);
         this._addRing(sf.x, sf.y, "#fde047", 42);
         if (this.store.audio) this.store.audio.playSfx("starfish");
       }

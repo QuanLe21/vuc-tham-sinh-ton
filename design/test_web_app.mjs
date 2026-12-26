@@ -1,5 +1,5 @@
 import fs from "node:fs";
-import { GameStore, SAFE_FLOORS, getSafeFloor, getStarFrameInfo, getResonanceTierInfo, calcDamage, SHOP_CHEST_PACKS, SHOP_STONE_PACKS, SHOP_GOLD_PACKS, SHOP_FOOD_PACKS, GUILD_AVATARS, MAX_TANK_FISH } from "../web_app/js/economy.js";
+import { GameStore, FIXED_STARFISH_COORDS, SAFE_FLOORS, getSafeFloor, getStarFrameInfo, getResonanceTierInfo, calcDamage, SHOP_CHEST_PACKS, SHOP_STONE_PACKS, SHOP_GOLD_PACKS, SHOP_FOOD_PACKS, GUILD_AVATARS, MAX_TANK_FISH } from "../web_app/js/economy.js";
 import { SPRITE_SHEET_FISH, SHEET_CELL, hasSpriteSheet, createFishAnimState, updateFishAnim } from "../web_app/js/fish_animator.js";
 
 let pass = 0, fail = 0;
@@ -133,15 +133,19 @@ ok(
   "All 4 Forge Runic/Vortex/Anvil visual props exist on disk"
 );
 
-// v11 Friends & Friends-Only Private DM enforcement
+// v11 Friends & Friends-Only Private DM enforcement (Real players only — ZERO AI bots!)
+ok(store.leaderboard.every((x) => x.isMe) && store.state.friends.length === 0 && store.state.friend_requests.length === 0, "All fake AI bots removed from Leaderboard, Chat & Friends defaults");
+ok(["Thế Giới", "Bang Hội", "Hệ Thống", "Riêng"].every((ch) => store.chatMessages[ch].length === 0), "All fake AI bot messages removed from all chat channels");
+ok(!store.sendChat("Bang Hội", "hello").ok, "Blocked chatting in Bang Hội channel when not in a Guild");
+ok(store.sendChat("Thế Giới", "Xin chào thế giới").ok, "Allowed chatting in Thế Giới channel");
 const dmStranger = store.sendPrivateMessage("not_a_friend_xyz", "Xin chao");
 ok(!dmStranger.ok, "Blocked private DM to non-friend user");
-const dmFriend = store.sendPrivateMessage("f_camap", "Đi săn Boss nha 🦈");
-ok(dmFriend.ok && store.state.dm_threads.f_camap.some((m) => m.text.includes("🦈")), "Sent private DM with emoji icon to added friend");
-const accReq = store.acceptFriendRequest("req_ngoisao");
-ok(accReq.ok && store.state.friends.some((f) => f.name === "NgoiSaoBien"), "Accepted incoming friend request into Friends list");
+const addedReal = store.addFriend("NguoiChoiThat01");
+ok(addedReal.ok && store.isFriend(addedReal.friendId), "Added real player friend by username");
+const dmFriend = store.sendPrivateMessage(addedReal.friendId, "Đi săn Boss nha 🦈");
+ok(dmFriend.ok && store.state.dm_threads[addedReal.friendId].some((m) => m.text.includes("🦈")), "Sent private DM with emoji icon to added friend");
 const addNew = store.addFriend("ThuLinhBien99");
-ok(addNew.ok && store.isFriend(addNew.friendId), "Added new friend by username");
+ok(addNew.ok && store.isFriend(addNew.friendId), "Added second friend by username");
 const remNew = store.removeFriend(addNew.friendId);
 ok(remNew.ok && !store.isFriend(addNew.friendId) && !store.sendPrivateMessage(addNew.friendId, "test").ok, "Removed friend and immediately blocked private DM");
 
@@ -172,12 +176,13 @@ ok(store.getEffectiveStats().resTierInfo.badge === "FULL SET +12", "Mixed +12/+1
 store.state.slot_stars = { weapon: 15, armor: 15, head: 15, tail: 15, eye: 15, relic: 15 };
 ok(store.getEffectiveStats().resTierInfo.badge === "FULL SET +15" && getResonanceTierInfo(2).badge === "FULL SET +0", "All 15★ activates FULL SET +15 and <3★ stays FULL SET +0");
 
-// v13 Create Guild + Switch 16 Avatars + Leave Guild
+// v13 Create Guild + Guild chat unlocked + Switch 16 Avatars + Leave Guild
 store.state.gold = 20000;
 const cg = store.createGuild({ name: "Long Tộc Biển", slogan: "Săn Boss B7", avatarId: "guild_03", joinMode: "Tự Do", reqLevel: 10 });
 ok(cg.ok && store.state.guild_name === "Long Tộc Biển" && store.state.guild_avatar === "guild_03" && store.state.gold === 15000, "Created custom Guild with chosen emblem for 5,000 Gold");
+ok(store.sendChat("Bang Hội", "Chào cả bang!").ok, "Allowed chatting in Bang Hội channel once inside a Guild");
 ok(store.updateGuildAvatar("guild_15").ok && store.state.guild_avatar === "guild_15", "Switched Guild Avatar to guild_15");
-ok(store.leaveGuild().ok && store.state.guild_name === "", "Left Guild cleanly");
+ok(store.leaveGuild().ok && store.state.guild_name === "" && !store.sendChat("Bang Hội", "test").ok, "Left Guild cleanly and Bang Hội chat re-locked");
 
 // v21: 64 Balanced Overhead Titles (4 PNG sheets x 16 = 64 uniform 360x102 banners, STRICTLY NON-STACKING!)
 ok(store.titleDefs.length === 64, "Loaded ALL 64 distinct balanced Ocean Titles (danh_hieu.txt)");
@@ -321,6 +326,26 @@ ok(insMain.isMain === true && insMain.roleLabel === "CÁ CHÍNH" && insBuddy.isM
 store.state.chest_slots[0] = { tier: 3, status: "opening", finish_unix: store.nowUnix() - 5 };
 const richClaim = store.claimChest(0);
 ok(richClaim.ok && richClaim.tier === 3 && richClaim.goldGain > 0 && richClaim.stoneGain > 0 && richClaim.dropped && richClaim.droppedSet, "claimChest returns rich reward details (tier, goldGain, stoneGain, dropped, droppedSet)");
+
+// v23: Fixed permanent 120 starfish + 3-mode Leaderboard + Removed note banner + Fish Owned filter/sort
+ok(FIXED_STARFISH_COORDS.length === 120 && new Set(FIXED_STARFISH_COORDS.map((s) => s.id)).size === 120, "Generated 120 unique fixed ocean starfish positions (SF-001..SF-120)");
+store.state.collected_starfish = [];
+store.state.starfish_total = 0;
+const sfFirst = store.collectStarfish("SF-001");
+const sfDup = store.collectStarfish("SF-001");
+const oceanSfAfter = store.getOceanStarfish();
+ok(sfFirst === true && sfDup === false && store.state.starfish_total === 1 && oceanSfAfter.find((s) => s.id === "SF-001").collected === true, "Collected fixed starfish SF-001 persists permanently and never respawns");
+// 3-category Leaderboard sorting (score / power / level)
+store.leaderboard = [
+  { name: "P_ScoreTop", score: 50000, power: 1000, level: 5 },
+  { name: "P_PowerTop", score: 1000, power: 99000, level: 12 },
+  { name: "P_LevelTop", score: 2000, power: 3000, level: 88 },
+];
+ok(store.getLeaderboard("score")[0].name === "P_ScoreTop", "Leaderboard sorts accurately by score");
+ok(store.getLeaderboard("power")[0].name === "P_PowerTop", "Leaderboard sorts accurately by power");
+ok(store.getLeaderboard("level")[0].name === "P_LevelTop", "Leaderboard sorts accurately by level");
+ok(!modalsSrc.includes("title-nostack-note"), "Removed requested balance note line from DANH HIỆU modal");
+ok(modalsSrc.includes("Đã sở hữu (") && modalsSrc.includes("fish-sort-sel") && modalsSrc.includes("owned_first"), "CÁ modal includes Owned fish filter & sort dropdown");
 
 console.log(`HTML5 ENGINE TESTS DONE — PASS: ${pass}, FAIL: ${fail}`);
 process.exit(fail);

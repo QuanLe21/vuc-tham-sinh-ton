@@ -42,7 +42,7 @@ export function getSheetImage(fishId) {
   if (!sheetImgCache.has(fishId)) {
     const im = new Image();
     im.decoding = "async";
-    im.src = `assets/fish/sheets/${fishId}_sheet.png?v=19`;
+    im.src = `assets/fish/sheets/${fishId}_sheet.png?v=23`;
     sheetImgCache.set(fishId, im);
   }
   return sheetImgCache.get(fishId);
@@ -145,23 +145,23 @@ export function updateFishAnim(anim, vx, vy, dt, opts = {}) {
 
   // Detect vertical SwimUp / SwimDown with smooth hysteresis so fish never flickers between rows
   const vRatio = speed > 8 ? Math.max(-1, Math.min(1, vy / speed)) : 0;
-  if (vRatio < -0.40) anim.pitchMode = -1;
-  else if (vRatio > 0.40) anim.pitchMode = 1;
-  else if (Math.abs(vRatio) < 0.24) anim.pitchMode = 0;
+  if (vRatio < -0.36) anim.pitchMode = -1;
+  else if (vRatio > 0.36) anim.pitchMode = 1;
+  else if (Math.abs(vRatio) < 0.20) anim.pitchMode = 0;
 
   // Residual hydrodynamic pitch compensation: sprites in Row 2/3 natively tilt ~24 deg (0.42 rad)
   let targetTilt = 0;
   if (!anim.turning && speed > 8) {
     const trajAngle = Math.asin(vRatio); // -PI/2 .. +PI/2
     if (anim.pitchMode === 0) {
-      targetTilt = Math.max(-0.20, Math.min(0.20, trajAngle * 0.46));
+      targetTilt = Math.max(-0.24, Math.min(0.24, trajAngle * 0.52));
     } else if (anim.pitchMode === -1) {
-      targetTilt = Math.max(-0.22, Math.min(0.14, (trajAngle + 0.42) * 0.48));
+      targetTilt = Math.max(-0.26, Math.min(0.14, (trajAngle + 0.42) * 0.52));
     } else {
-      targetTilt = Math.max(-0.14, Math.min(0.22, (trajAngle - 0.42) * 0.48));
+      targetTilt = Math.max(-0.14, Math.min(0.26, (trajAngle - 0.42) * 0.52));
     }
   }
-  anim.pitchAngle += (targetTilt - anim.pitchAngle) * Math.min(1, dt * 9.5);
+  anim.pitchAngle += (targetTilt - anim.pitchAngle) * Math.min(1, dt * 11.0);
 }
 
 export function drawAnimatedFish(ctx, fishId, anim, x, y, drawSize, opts = {}) {

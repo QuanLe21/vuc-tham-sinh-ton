@@ -22,14 +22,14 @@ import {
   getResonanceTierInfo,
   formatNum,
   formatDuration,
-} from "./economy.js?v=22";
+} from "./economy.js?v=23";
 import {
   hasSpriteSheet,
   createFishAnimState,
   updateFishAnim,
   drawAnimatedFish,
   triggerTurn3D,
-} from "./fish_animator.js?v=22";
+} from "./fish_animator.js?v=23";
 
 const NAV_ICON_MAP = {
   "Cửa hàng": "assets/ui/icons/nav_shop.png?v=11",
@@ -115,10 +115,12 @@ export class ModalsController {
     this.shopTab = 0; // 0 = 7 Rương + Vàng, 1 = 7 Đá + Vàng
     this.shopBuyModal = null; // { kind: "chest"|"stone"|"gold", idx, qty }
     this.fishFilterTier = -1;
+    this.fishSortMode = "default"; // default | owned_first | tier_desc | power_desc
     this.fishSelectedId = "P0-01";
     this.fishPreviewMode = "auto"; // auto | left | right | up | down | turn
     this.fishPreviewAnim = createFishAnimState(1);
     this.fishPreviewRaf = 0;
+    this.lbTab = "score"; // score | power | level
     this.questTab = 0;
     this.chatChannel = "Thế Giới";
     this.chatEmojiOpen = false;
@@ -181,6 +183,11 @@ export class ModalsController {
       this.iconEl.style.display = "none";
     }
     if (featureName === "Cá") this.fishSelectedId = this.store.state.selected_fish;
+    if (featureName === "Bảng xếp hạng" && this.firebase && this.firebase.loggedIn) {
+      this.firebase.fetchLeaderboard().then(() => {
+        if (this.current === "Bảng xếp hạng") this.render();
+      }).catch(() => {});
+    }
     if (featureName === "Hồ sơ") this.profileRenaming = false;
     if (featureName === "Trang bị") {
       this.inspectedInvIdx = -1;
@@ -1163,9 +1170,11 @@ export class ModalsController {
   }
 
   _renderFish() {
-    // Filter modes: -1 = All Player Fish (22), 0..7 = Player Tiers, -2 = Monster Fish (19), -3 = Chest Guardian Bosses (7)!
+    // Filter modes: -1 = All Player Fish (22), -4 = Owned Player Fish, 0..7 = Player Tiers, -2 = Monster Fish (19), -3 = Chest Guardian Bosses (7)!
+    const ownedCount = (this.store.state.owned_fish || []).length;
     const filterItems = [
-      { v: -1, lbl: "Cá (22)" },
+      { v: -1, lbl: "Tất cả (22)" },
+      { v: -4, lbl: `Đã sở hữu (${ownedCount})` },
       { v: 0, lbl: "B0" }, { v: 1, lbl: "B1" }, { v: 2, lbl: "B2" }, { v: 3, lbl: "B3" },
       { v: 4, lbl: "B4" }, { v: 5, lbl: "B5" }, { v: 6, lbl: "B6" }, { v: 7, lbl: "B7" },
       { v: -2, lbl: "Quái (19)" },
@@ -1174,6 +1183,7 @@ export class ModalsController {
 
     const isMonsterTab = this.fishFilterTier === -2;
     const isBossTab = this.fishFilterTier === -3;
+    const isOwnedTab = this.fishFilterTier === -4;
 
     let list = [];
     if (isBossTab) {
@@ -1202,9 +1212,25 @@ export class ModalsController {
         dodge: 4,
       }));
     } else {
+      const ownedSet = new Set(this.store.state.owned_fish || []);
       list = this.store.data.playerFish
-        .filter((f) => this.fishFilterTier === -1 || f.tier === this.fishFilterTier)
+        .filter((f) => isOwnedTab ? ownedSet.has(f.id) : (this.fishFilterTier === -1 || f.tier === this.fishFilterTier))
         .map((f) => ({ ...f, kind: "player", thumb: `assets/fish/player/${f.id}.png` }));
+    }
+
+    // Sort fish cleanly according to user's selected sort mode
+    const ownedSetAll = new Set(this.store.state.owned_fish || []);
+    const sortMode = this.fishSortMode || "default";
+    if (sortMode === "owned_first") {
+      list.sort((a, b) => {
+        const oa = a.kind === "player" && ownedSetAll.has(a.id) ? 1 : 0;
+        const ob = b.kind === "player" && ownedSetAll.has(b.id) ? 1 : 0;
+        return (ob - oa) || (b.tier - a.tier) || ((b.power || 0) - (a.power || 0));
+      });
+    } else if (sortMode === "tier_desc") {
+      list.sort((a, b) => (b.tier - a.tier) || ((b.power || 0) - (a.power || 0)));
+    } else if (sortMode === "power_desc") {
+      list.sort((a, b) => ((b.power || 0) - (a.power || 0)) || (b.tier - a.tier));
     }
 
     let feat = list.find((x) => x.id === this.fishSelectedId) || list[0];
@@ -1225,11 +1251,19 @@ export class ModalsController {
     ];
 
     this.bodyEl.innerHTML = `
-      <div class="tab-bar" style="justify-content:flex-start;gap:5px">
-        ${filterItems.map((fi) => {
-          const actCls = this.fishFilterTier === fi.v ? (fi.v === -3 ? "active-cyan" : "active-gold") : "";
-          return `<button class="btn-tab ${actCls}" data-ft="${fi.v}" style="padding:5px 10px;font-size:11.5px">${fi.lbl}</button>`;
-        }).join("")}
+      <div class="fish-toolbar-row">
+        <div class="tab-bar" style="justify-content:flex-start;gap:5px;flex:1;flex-wrap:wrap">
+          ${filterItems.map((fi) => {
+            const actCls = this.fishFilterTier === fi.v ? (fi.v === -3 ? "active-cyan" : fi.v === -4 ? "active-cyan" : "active-gold") : "";
+            return `<button class="btn-tab ${actCls}" data-ft="${fi.v}" style="padding:5px 9px;font-size:11px">${fi.lbl}</button>`;
+          }).join("")}
+        </div>
+        <select class="bag-sort-select" id="fish-sort-sel" aria-label="Sắp xếp danh sách cá">
+          <option value="default" ${sortMode === "default" ? "selected" : ""}>Sắp xếp: B0 → B7</option>
+          <option value="owned_first" ${sortMode === "owned_first" ? "selected" : ""}>Sắp xếp: Đã sở hữu trước</option>
+          <option value="tier_desc" ${sortMode === "tier_desc" ? "selected" : ""}>Sắp xếp: Bậc cao → thấp</option>
+          <option value="power_desc" ${sortMode === "power_desc" ? "selected" : ""}>Sắp xếp: Lực chiến ▼</option>
+        </select>
       </div>
       <div class="fish-split">
         <div class="fish-grid-box">
@@ -1293,6 +1327,8 @@ export class ModalsController {
       </div>
     `;
     this.bodyEl.querySelectorAll("[data-ft]").forEach((b) => (b.onclick = () => { this.fishFilterTier = Number(b.dataset.ft); this.render(); }));
+    const fishSortSel = this.bodyEl.querySelector("#fish-sort-sel");
+    if (fishSortSel) fishSortSel.onchange = () => { this.fishSortMode = fishSortSel.value; this.render(); };
     this.bodyEl.querySelectorAll("[data-fid]").forEach((b) => (b.onclick = () => { this.fishSelectedId = b.dataset.fid; this.render(); }));
     this.bodyEl.querySelectorAll("[data-fmode]").forEach((b) => (b.onclick = () => {
       this.fishPreviewMode = b.dataset.fmode;
@@ -1689,54 +1725,80 @@ export class ModalsController {
   }
 
   // =========================================================================
-  // 7. BẢNG XẾP HẠNG (1-to-1 Image 3: Sculpted Dragon/Winged Podiums + Winged Medals!)
+  // 7. BẢNG XẾP HẠNG (3 Categories: Điểm Số / Lực Chiến / Level — Real Players Only!)
   // =========================================================================
   _renderLeaderboard() {
-    this.store.submitLeaderboardScore(this.store.state.best_score);
-    const lb = this.store.leaderboard;
+    const mode = ["score", "power", "level"].includes(this.lbTab) ? this.lbTab : "score";
+    const lb = this.store.getLeaderboard(mode);
+    const fmtMetric = (r) => {
+      if (mode === "power") return `${formatNum(r.power || 0)} PR`;
+      if (mode === "level") return `LV.${Math.max(1, Number(r.level) || 1)}`;
+      return `${formatNum(r.score || 0)} điểm`;
+    };
+    const fmtShort = (r) => {
+      if (mode === "power") return `${formatNum(r.power || 0)} PR`;
+      if (mode === "level") return `LV.${Math.max(1, Number(r.level) || 1)}`;
+      return formatNum(r.score || 0);
+    };
+
+    const tabs = [
+      { key: "score", lbl: "🏆 ĐIỂM SỐ" },
+      { key: "power", lbl: "⚔️ LỰC CHIẾN" },
+      { key: "level", lbl: "⭐ LEVEL" },
+    ];
+
     const order = [1, 0, 2]; // #2 Left, #1 Center (Tall Gold Dragon), #3 Right
     const podiumHtml = order.map((idx) => {
       const r = lb[idx];
-      if (!r) return "";
+      if (!r) return `<div class="podium-col rank-${idx + 1} empty-podium"></div>`;
       const rank = idx + 1;
       return `
         <div class="podium-col rank-${rank}">
           <div class="podium-beam"></div>
           <div class="podium-head">
             <img class="podium-medal-img" src="assets/ui/rank/medal_${rank}.png?v=9" alt="#${rank}" />
-            <div class="podium-name">${esc(r.name)}</div>
-            <div class="podium-score">${formatNum(r.score)}</div>
-            <div class="podium-fish">${esc(r.fish)}</div>
+            <div class="podium-name">${esc(r.name)}${r.isMe ? " ★" : ""}</div>
+            <div class="podium-score">${fmtShort(r)}</div>
+            <div class="podium-fish">${esc(r.fish || "")}</div>
           </div>
           <img class="podium-art" src="assets/ui/rank/podium_${rank}.png?v=9" alt="" />
         </div>
       `;
     }).join("");
 
-    const rowsHtml = lb.map((r, i) => {
-      const rank = i + 1;
-      const rowCls = rank <= 5 ? `rank-${rank}` : "";
-      const badgeHtml = rank <= 3
-        ? `<img class="lb-row-medal" src="assets/ui/rank/medal_${rank}.png?v=9" alt="#${rank}" />`
-        : `<div class="lb-badge ${rank <= 5 ? `b${rank}` : "bn"}">${rank}</div>`;
-      return `
-        <div class="lb-row ${rowCls}">
-          ${badgeHtml}
-          <div class="lb-info">
-            <div class="lb-name">${esc(r.name)}</div>
-            <div class="lb-fish">${esc(r.fish)}</div>
-          </div>
-          <div class="lb-score">${formatNum(r.score)} điểm</div>
-        </div>
-      `;
-    }).join("");
+    const rowsHtml = lb.length === 0
+      ? `<div style="text-align:center;color:#9fc2d4;padding:24px">Chưa có người chơi nào trên bảng xếp hạng.</div>`
+      : lb.map((r, i) => {
+          const rank = i + 1;
+          const rowCls = `${rank <= 5 ? `rank-${rank}` : ""} ${r.isMe ? "is-me" : ""}`.trim();
+          const badgeHtml = rank <= 3
+            ? `<img class="lb-row-medal" src="assets/ui/rank/medal_${rank}.png?v=9" alt="#${rank}" />`
+            : `<div class="lb-badge ${rank <= 5 ? `b${rank}` : "bn"}">${rank}</div>`;
+          return `
+            <div class="lb-row ${rowCls}">
+              ${badgeHtml}
+              <div class="lb-info">
+                <div class="lb-name">${esc(r.name)} ${r.isMe ? `<span class="lb-me-tag">BẠN</span>` : ""}</div>
+                <div class="lb-fish">${esc(r.fish || "")} • LV.${Math.max(1, Number(r.level) || 1)} • ${formatNum(r.power || 0)} PR</div>
+              </div>
+              <div class="lb-score">${fmtMetric(r)}</div>
+            </div>
+          `;
+        }).join("");
 
     this.bodyEl.innerHTML = `
+      <div class="tab-bar lb-tabs-bar">
+        ${tabs.map((t) => `<button type="button" class="btn-tab ${mode === t.key ? "active-gold" : ""}" data-lbtab="${t.key}" style="min-width:154px;height:36px">${t.lbl}</button>`).join("")}
+      </div>
       <div class="lb-wrap">
         <div class="podium-stage">${podiumHtml}</div>
         <div class="lb-rows">${rowsHtml}</div>
       </div>
     `;
+    this.bodyEl.querySelectorAll("[data-lbtab]").forEach((b) => (b.onclick = () => {
+      this.lbTab = b.dataset.lbtab;
+      this.render();
+    }));
   }
 
   // =========================================================================
@@ -1947,35 +2009,45 @@ export class ModalsController {
       return;
     }
 
-    // --- PUBLIC CHANNELS (Thế Giới / Bang Hội / Hệ Thống with Avatars & Emoji Picker!) ---
+    // --- PUBLIC CHANNELS (Thế Giới / Bang Hội [gated on guild] / Hệ Thống [read-only for players!]) ---
     const msgs = this.store.chatMessages[this.chatChannel] || [];
-    const readOnly = this.chatChannel === "Hệ Thống" && !isAdmin;
+    const needGuild = this.chatChannel === "Bang Hội" && !this.store.state.guild_name;
+    const isSystemChannel = this.chatChannel === "Hệ Thống";
+    const readOnly = isSystemChannel || needGuild;
 
     this.bodyEl.innerHTML = `
       ${tabsHtml}
       <div class="chat-panel" id="chat-feed">
-        ${msgs.length === 0 ? `<div style="font-size:13px;color:#8cb0c4;text-align:center;padding:24px">Chưa có tin nhắn trong kênh này.</div>` : msgs.map((m, idx) => {
-          const isSys = !!m.system;
-          const isMine = !!m.mine;
-          const senderLabel = isSys ? `[${esc(m.sender)}]` : esc(m.sender);
-          const avSrc = isSys ? "assets/ui/icons/nav_events.png?v=11" : this.store.getAvatarImg(m.avatar_id || (isMine ? this.store.state.avatar_id : `av_0${1 + (idx % 9)}`));
-          return `
-            <div class="chat-bar-v2 ${isSys ? "sys" : isMine ? "mine" : ""}">
-              <img class="chat-av" src="${avSrc}" alt="" />
-              <div class="chat-bar-body">
-                <div class="chat-bar-top">
-                  <span class="sender ${!isSys && !isMine && idx % 2 === 0 ? "gold-name" : ""}">${senderLabel}</span>
-                  <span class="chat-ts">${esc(m.time || "")}</span>
-                  ${isAdmin ? `<button class="chat-del-btn" data-del-chat="${idx}" data-del-id="${esc(m.id || "")}" title="Admin xóa tin nhắn">✕ Xóa</button>` : ""}
-                </div>
-                <div class="chat-msg-txt">${esc(m.text)}</div>
-              </div>
-            </div>
-          `;
-        }).join("")}
+        ${needGuild
+          ? `<div class="chat-lock-box">
+              <div style="font-size:15px;font-weight:800;color:#fde047">Bạn chưa tham gia Bang Hội</div>
+              <div style="font-size:12.5px;color:#b8d4e3">Hãy gia nhập hoặc tạo Bang Hội để mở kênh chat Bang Hội!</div>
+              <button type="button" class="btn-gold" id="chat-open-guild" style="padding:7px 20px">MỞ BANG HỘI</button>
+            </div>`
+          : msgs.length === 0
+            ? `<div style="font-size:13px;color:#8cb0c4;text-align:center;padding:28px">${isSystemChannel ? "Chưa có thông báo hệ thống nào." : "Chưa có tin nhắn nào. Hãy là người đầu tiên trò chuyện!"}</div>`
+            : msgs.map((m, idx) => {
+                const isSys = !!m.system;
+                const isMine = !!m.mine;
+                const senderLabel = isSys ? `[${esc(m.sender)}]` : esc(m.sender);
+                const avSrc = isSys ? "assets/ui/icons/nav_events.png?v=11" : this.store.getAvatarImg(m.avatar_id || (isMine ? this.store.state.avatar_id : "av_01"));
+                return `
+                  <div class="chat-bar-v2 ${isSys ? "sys" : isMine ? "mine" : ""}">
+                    <img class="chat-av" src="${avSrc}" alt="" />
+                    <div class="chat-bar-body">
+                      <div class="chat-bar-top">
+                        <span class="sender ${!isSys && !isMine ? "gold-name" : ""}">${senderLabel}</span>
+                        <span class="chat-ts">${esc(m.time || "")}</span>
+                        ${isAdmin ? `<button class="chat-del-btn" data-del-chat="${idx}" data-del-id="${esc(m.id || "")}" title="Admin xóa tin nhắn">✕ Xóa</button>` : ""}
+                      </div>
+                      <div class="chat-msg-txt">${esc(m.text)}</div>
+                    </div>
+                  </div>
+                `;
+              }).join("")}
       </div>
       ${readOnly
-        ? `<div style="font-size:12px;color:#9db6c4;text-align:center">[Chỉ đọc] Kênh Hệ Thống chỉ nhận thông báo tự động từ máy chủ &amp; Admin.</div>`
+        ? `<div class="chat-readonly-bar">${isSystemChannel ? "🔒 Kênh Hệ Thống chỉ hiển thị thông báo máy chủ — người chơi không thể nhắn tin." : "🔒 Gia nhập hoặc tạo Bang Hội để mở khung chat Bang Hội."}</div>`
         : `<div class="chat-compose-wrap">
             ${this._emojiPopoverHtml()}
             <div class="chat-input-row">
@@ -1990,6 +2062,8 @@ export class ModalsController {
 
     const feed = this.bodyEl.querySelector("#chat-feed");
     if (feed) feed.scrollTop = feed.scrollHeight;
+    const goGuildBtn = this.bodyEl.querySelector("#chat-open-guild");
+    if (goGuildBtn) goGuildBtn.onclick = () => this.open("Bang Hội");
     this.bodyEl.querySelectorAll("[data-ch]").forEach((b) => (b.onclick = () => {
       this.chatChannel = b.dataset.ch;
       this.chatEmojiOpen = false;
@@ -2007,15 +2081,6 @@ export class ModalsController {
       this.render();
     };
     this._bindChatInputAndEmoji(async (text) => {
-      if (this.chatChannel === "Hệ Thống" && isAdmin) {
-        const clean = text.trim().slice(0, 180);
-        if (!clean) return;
-        this.store.chatMessages["Hệ Thống"].push({ sender: "Hệ Thống", text: clean, system: true });
-        await this.firebase.pushChat("Hệ Thống", clean, true);
-        this.chatEmojiOpen = false;
-        this.render();
-        return;
-      }
       const res = this.store.sendChat(this.chatChannel, text);
       if (!res.ok) return this.onToast(res.msg);
       if (this.firebase) await this.firebase.pushChat(this.chatChannel, res.text);
@@ -2481,10 +2546,8 @@ export class ModalsController {
       ` : `
         <div style="display:grid;grid-template-columns:1fr 320px;gap:14px">
           <div class="section-card">
-            <div class="section-divider"><span>THÀNH VIÊN ONLINE (14/40)</span></div>
-            ${[[st.player_name, `${st.guild_role || "Thành Viên"} • Online`], ["CáMậpBạcVN", "94K PR"], ["DeepHunter99", "68K PR"], ["LeviathanX", "51K PR"]].map(([n, p]) => `
-              <div class="item-row"><div class="info"><div class="name">${esc(n)}</div></div><b style="color:#fde047">${esc(p)}</b></div>
-            `).join("")}
+            <div class="section-divider"><span>THÀNH VIÊN BANG HỘI</span></div>
+            <div class="item-row"><div class="info"><div class="name">${esc(st.player_name)}</div></div><b style="color:#fde047">${esc(st.guild_role || "Thành Viên")} • Online</b></div>
           </div>
           <div class="section-card" style="align-items:center;text-align:center">
             <div class="section-divider"><span>BOSS BANG TUẦN</span></div>
@@ -2584,9 +2647,6 @@ export class ModalsController {
             <img class="overhead-sprite-preview ${showOverhead ? "" : "dimmed"}" src="${prevDef.img}" alt="${esc(prevDef.name)}" />
             <img class="title-preview-fish" src="assets/fish/player/${fish.id}.png" alt="${esc(fish.name)}" />
             <div class="tp-lv-pill">Lv.${this.store.state.level} • ${esc(fish.name)} • <b style="color:#fde047">${esc(prevDef.bonus)}</b></div>
-          </div>
-          <div class="title-nostack-note">
-            ⚖ <b>Cân bằng:</b> Đeo danh hiệu nào <u>chỉ kích hoạt chỉ số của danh hiệu đó</u> (không buff cộng dồn).
           </div>
           <div class="title-toggle-row">
             <span style="font-size:11.5px;color:#cde4f0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Đang đeo: <b style="color:#fde047">${esc(eqDef.name)}</b></span>

@@ -65,13 +65,18 @@ rules_version = '2';
 //         not banned/deleted, pending=0); admin update (uid immutable) or active
 //         unbanned owner update (role/identity/ban/deleted immutable, pending non-increasing);
 //         admin delete.
-// Fields (all 17 required; no extraneous fields allowed):
+// Fields (17 required + 5 optional; no extraneous fields allowed):
 //   - uid: string (required, immutable, 1..128 chars, == doc {uid})
 //   - username: string (required, immutable for owner, 3..24 chars, non-blank)
 //   - email: string (required, immutable for owner, 5..64 chars, valid email syntax)
 //   - player_name: string (required, 1..24 chars, non-blank)
 //   - role: string (required, immutable for owner, in ['player', 'admin'])
 //   - level: int (required, 1..100)
+//   - power: int (optional, 0..1000000000)
+//   - fish_name: string (optional, 0..40 chars)
+//   - starfish_total: int (optional, 0..120)
+//   - avatar_id: string (optional, 0..24 chars)
+//   - guild_name: string (optional, 0..24 chars)
 //   - gold: int (required, 0..100000000000)
 //   - gems: int (required, 0..100000000)
 //   - best_score: int (required, 0..100000000000)
@@ -126,10 +131,12 @@ rules_version = '2';
 // Document ID: {uid} (player UID)
 // Access: authenticated read (supports orderBy score DESC, limit N);
 //         owner create/update (score non-decreasing) or admin create/update; admin delete.
-// Fields (all 6 required; no extraneous fields allowed):
+// Fields (6 required + 2 optional; no extraneous fields allowed):
 //   - uid: string (required, immutable, 1..128 chars, == doc {uid})
 //   - name: string (required, 1..24 chars, non-blank)
 //   - score: int (required, 0..100000000000; non-decreasing for owner update)
+//   - power: int (optional, 0..1000000000)
+//   - level: int (optional, 1..100)
 //   - fish: string (required, 1..40 chars, non-blank)
 //   - starfish: int (required, 0..10000)
 //   - updated_at: int (required, Unix seconds within [now - 24h, now + 5m])
@@ -138,10 +145,11 @@ rules_version = '2';
 // Document ID: {msgId} (1..128 chars)
 // Access: authenticated read (supports where channel == X, orderBy created_at DESC, limit N);
 //         authenticated create ('Hệ Thống' restricted to admin); update denied; admin delete.
-// Fields (all 5 required; no extraneous fields allowed):
+// Fields (5 required + 1 optional; no extraneous fields allowed):
 //   - uid: string (required, 1..128 chars, == request.auth.uid)
 //   - channel: string (required, ['Thế Giới', 'Bang Hội', 'Riêng'] or admin 'Hệ Thống')
 //   - sender: string (required, 1..24 chars, non-blank)
+//   - avatar_id: string (optional, 0..24 chars)
 //   - text: string (required, 1..200 chars, non-blank)
 //   - created_at: int (required, Unix seconds within [now - 5m, now + 5m])
 //
@@ -231,6 +239,16 @@ service cloud.firestore {
       return val is int && val >= minVal && val <= maxVal;
     }
 
+    // Validate an optional string field (omitted is allowed; if present, bounded string).
+    function isOptionalString(data, field, minLen, maxLen) {
+      return !(field in data) || isValidString(data[field], minLen, maxLen);
+    }
+
+    // Validate an optional integer field (omitted is allowed; if present, int in range).
+    function isOptionalIntInRange(data, field, minVal, maxVal) {
+      return !(field in data) || isIntInRange(data[field], minVal, maxVal);
+    }
+
     // Validate Unix epoch seconds (int) falls in a plausible range (2023..2100).
     function isValidUnixSec(ts) {
       return isIntInRange(ts, 1700000000, 4102444800);
@@ -280,15 +298,23 @@ service cloud.firestore {
     }
 
     function isValidAccount(data, docUid) {
-      let fields = [
+      let requiredFields = [
         'uid', 'username', 'email', 'player_name', 'role',
         'level', 'gold', 'gems', 'best_score',
         'banned_until', 'ban_reason', 'deleted',
         'save_json', 'claimed_gift_ids',
         'pending_gold', 'pending_gems', 'updated_at'
       ];
-      return hasOnlyAllowedFields(fields) &&
-        hasRequiredFields(fields) &&
+      let allowedFields = [
+        'uid', 'username', 'email', 'player_name', 'role',
+        'level', 'power', 'fish_name', 'starfish_total', 'avatar_id', 'guild_name',
+        'gold', 'gems', 'best_score',
+        'banned_until', 'ban_reason', 'deleted',
+        'save_json', 'claimed_gift_ids',
+        'pending_gold', 'pending_gems', 'updated_at'
+      ];
+      return hasOnlyAllowedFields(allowedFields) &&
+        hasRequiredFields(requiredFields) &&
         isValidString(data.uid, 1, 128) &&
         data.uid == docUid &&
         isNonBlankString(data.username, 3, 24) &&
@@ -296,6 +322,11 @@ service cloud.firestore {
         isNonBlankString(data.player_name, 1, 24) &&
         data.role is string && data.role in ['player', 'admin'] &&
         isIntInRange(data.level, 1, 100) &&
+        isOptionalIntInRange(data, 'power', 0, 1000000000) &&
+        isOptionalString(data, 'fish_name', 0, 40) &&
+        isOptionalIntInRange(data, 'starfish_total', 0, 120) &&
+        isOptionalString(data, 'avatar_id', 0, 24) &&
+        isOptionalString(data, 'guild_name', 0, 24) &&
         isIntInRange(data.gold, 0, 100000000000) &&
         isIntInRange(data.gems, 0, 100000000) &&
         isIntInRange(data.best_score, 0, 100000000000) &&
@@ -354,28 +385,33 @@ service cloud.firestore {
     }
 
     function isValidLeaderboardEntry(data, docUid) {
-      let fields = ['uid', 'name', 'score', 'fish', 'starfish', 'updated_at'];
-      return hasOnlyAllowedFields(fields) &&
-        hasRequiredFields(fields) &&
+      let requiredFields = ['uid', 'name', 'score', 'fish', 'starfish', 'updated_at'];
+      let allowedFields = ['uid', 'name', 'score', 'power', 'level', 'fish', 'starfish', 'updated_at'];
+      return hasOnlyAllowedFields(allowedFields) &&
+        hasRequiredFields(requiredFields) &&
         isValidString(data.uid, 1, 128) &&
         data.uid == docUid &&
         isNonBlankString(data.name, 1, 24) &&
         isIntInRange(data.score, 0, 100000000000) &&
+        isOptionalIntInRange(data, 'power', 0, 1000000000) &&
+        isOptionalIntInRange(data, 'level', 1, 100) &&
         isNonBlankString(data.fish, 1, 40) &&
         isIntInRange(data.starfish, 0, 10000) &&
         isRecentUnixSec(data.updated_at, 86400, 300);
     }
 
     function isValidChatMessage(data) {
-      let fields = ['uid', 'channel', 'sender', 'text', 'created_at'];
+      let requiredFields = ['uid', 'channel', 'sender', 'text', 'created_at'];
+      let allowedFields = ['uid', 'channel', 'sender', 'avatar_id', 'text', 'created_at'];
       let playerChannels = ['Thế Giới', 'Bang Hội', 'Riêng'];
-      return hasOnlyAllowedFields(fields) &&
-        hasRequiredFields(fields) &&
+      return hasOnlyAllowedFields(allowedFields) &&
+        hasRequiredFields(requiredFields) &&
         isValidString(data.uid, 1, 128) &&
         data.uid == request.auth.uid &&
         data.channel is string &&
         (data.channel in playerChannels || (isAdmin() && data.channel == 'Hệ Thống')) &&
         isNonBlankString(data.sender, 1, 24) &&
+        isOptionalString(data, 'avatar_id', 0, 24) &&
         isNonBlankString(data.text, 1, 200) &&
         isRecentUnixSec(data.created_at, 300, 300);
     }

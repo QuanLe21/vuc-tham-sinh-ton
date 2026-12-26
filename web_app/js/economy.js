@@ -24,6 +24,48 @@ export const MAP_WIDTH = 12000;
 export const MAP_HEIGHT = 4000;
 const SAVE_KEY_PREFIX = "vtst_save_v3_";
 
+// Deterministic 120 Fixed Ocean Starfish positions (SF-001 .. SF-120) spread cleanly across all 7 depth zones.
+// Once picked up, an ID is stored permanently in state.collected_starfish and NEVER respawns on reload/re-entry!
+function _seededRand(seed) {
+  let s = seed >>> 0;
+  return () => {
+    s = (s + 0x6d2b79f5) >>> 0;
+    let t = Math.imul(s ^ (s >>> 15), 1 | s);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+export const FIXED_STARFISH_COORDS = (() => {
+  const rng = _seededRand(20261226);
+  const zones = [
+    { minY: 160,  maxY: 480,  count: 20 }, // Vùng Nước Nông
+    { minY: 540,  maxY: 960,  count: 20 }, // Rạn San Hô
+    { minY: 1040, maxY: 1500, count: 18 }, // Rừng Tảo Sâu
+    { minY: 1580, maxY: 2100, count: 18 }, // Đáy Cát Xác Tàu
+    { minY: 2180, maxY: 2700, count: 16 }, // Hẻm Vực Chạng Vạng
+    { minY: 2780, maxY: 3300, count: 14 }, // Miệng Núi Lửa Ngầm
+    { minY: 3380, maxY: 3860, count: 14 }, // Vực Thẳm Cổ Thần
+  ];
+  const list = [];
+  let idx = 1;
+  for (const z of zones) {
+    const stepX = (MAP_WIDTH - 600) / z.count;
+    for (let k = 0; k < z.count; k++) {
+      const x = Math.round(300 + k * stepX + rng() * Math.max(40, stepX * 0.65));
+      const y = Math.round(z.minY + rng() * (z.maxY - z.minY));
+      list.push({
+        id: `SF-${String(idx).padStart(3, "0")}`,
+        x: Math.max(220, Math.min(MAP_WIDTH - 220, x)),
+        y: Math.max(150, Math.min(MAP_HEIGHT - 140, y)),
+        rare: idx % 8 === 0,
+      });
+      idx++;
+    }
+  }
+  return list;
+})();
+
 export const GUILD_AVATARS = [
   { id: "guild_01", name: "Thủy Kiếm Hoàng Kim", img: "assets/ui/guild/guild_01.png?v=13" },
   { id: "guild_02", name: "Bạch Tuộc Cổ Đại", img: "assets/ui/guild/guild_02.png?v=13" },
@@ -190,36 +232,15 @@ export class GameStore {
       4: "#a855f7", 5: "#f59e0b", 6: "#f43f5e", 7: "#fbbf24",
     };
 
-    // Social defaults
-    this.leaderboard = [
-      { name: "CáMậpBạcVN", score: 4820500, fish: "Thủy Hoàng Giao Long", starfish: 112 },
-      { name: "DeepHunter99", score: 3190200, fish: "Cự Kình Tinh Nguyệt", starfish: 96 },
-      { name: "LeviathanX", score: 2455800, fish: "Cá Mập Hồng Ngọc Gai", starfish: 84 },
-      { name: "BaoBienPro", score: 842000, fish: "Cá Mập Đầu Búa Lôi Điện", starfish: 62 },
-      { name: "SanBossDem", score: 215400, fish: "Cá Lam Tinh Băng Giá", starfish: 41 },
-      { name: "NgoiSaoBien", score: 48600, fish: "Cá Bò Hoa Văn Ngọc", starfish: 25 },
-    ];
+    // Social defaults (Real players only — ZERO AI bots in Leaderboard or Chat!)
+    this.leaderboard = [];
     this.chatMessages = {
-      "Thế Giới": [
-        { sender: "Hệ Thống", text: "Chào mừng tới Vực Thẳm Sinh Tồn! Săn Boss Bậc 7 để nhận rương Tối Cao! 👑", system: true, time: "14:00" },
-        { sender: "DeepHunter99", avatar_id: "av_04", text: "Ai săn Boss Bậc 5 chưa, mang Set B San Hô Huyết hút máu cực khỏe! 🦈🔥", time: "14:12" },
-        { sender: "CáMậpBạcVN", avatar_id: "av_03", text: "Đập đủ 6 ô lên 12 sao kích cộng hưởng Full Set +12 vào vực sâu cực khỏe! ⚡", time: "14:18" },
-      ],
-      "Bang Hội": [
-        { sender: "Bang Chủ", avatar_id: "av_09", text: "Tham gia Bang Hội để nhận Buff +5% Vàng/EXP và mở Boss Bang hằng tuần! 🏆", time: "14:05" },
-      ],
-      "Hệ Thống": [
-        { sender: "Hệ Thống", text: "[Chúc Mừng] CáMậpBạcVN vừa mở Rương B7 nhận Vũ Khí Lôi Vương Tối Cao! ✨", system: true, time: "14:10" },
-        { sender: "Hệ Thống", text: "[Chúc Mừng] LeviathanX vừa cường hóa Vũ Khí đạt 12 Sao Tử Kim! ⭐", system: true, time: "14:15" },
-      ],
+      "Thế Giới": [],
+      "Bang Hội": [],
+      "Hệ Thống": [],
       "Riêng": [],
     };
-    this.recentOceanPlayers = [
-      { id: "rec_haivuong", name: "HaiVuongPro", avatar_id: "av_08", level: 27, power: 5880, fish: "Cá Đuối Điện Quang", guild: "Hải Quân Sâu", online: true, status_text: "Trực tuyến" },
-      { id: "rec_camaptrang", name: "CaMapTrang", avatar_id: "av_10", level: 15, power: 2840, fish: "Cá Mập Hổ Bãi Đá", guild: "Chưa gia nhập", online: false, status_text: "Gặp 15 phút trước" },
-      { id: "rec_longngu", name: "LongNguVuong", avatar_id: "av_01", level: 21, power: 4120, fish: "Cá Chép Rồng Ngọc", guild: "Long Tộc", online: true, status_text: "Trực tuyến" },
-      { id: "rec_sanho", name: "SanHoDo99", avatar_id: "av_02", level: 33, power: 7620, fish: "Cá Hồng Ngọc Gai", guild: "Hải Tặc Đại Dương", online: false, status_text: "Gặp 1 giờ trước" },
-    ];
+    this.recentOceanPlayers = [];
     this.questDefs = [
       { id: "q_kills_10", tab: 0, title: "Hạ 10 cá quái dưới biển", key: "kills", target: 10, gold: 4500, gems: 15 },
       { id: "q_star_5", tab: 0, title: "Thu thập 5 Sao Biển", key: "starfish", target: 5, gold: 3500, gems: 15 },
@@ -364,6 +385,7 @@ export class GameStore {
       best_score: 0,
       max_depth_m: 0,
       starfish_total: 0,
+      collected_starfish: [],
       selected_fish: "P0-01",
       owned_fish: ["P0-01"],
       monsters_seen: [],
@@ -407,37 +429,9 @@ export class GameStore {
       tank_cleanliness: 92,
       tank_last_cleaned_unix: now - 120,
       tank_dirt_extra: 0,
-      friends: [
-        { id: "f_camap", name: "CáMậpBạcVN", avatar_id: "av_03", level: 42, power: 12480, fish: "Thủy Hoàng Giao Long", guild: "Hải Tặc Đại Dương", online: true, status_text: "Trực tuyến", unread: 0 },
-        { id: "f_deep", name: "DeepHunter99", avatar_id: "av_04", level: 38, power: 9850, fish: "Cự Kình Tinh Nguyệt", guild: "Hải Tặc Đại Dương", online: true, status_text: "Trực tuyến", unread: 2 },
-        { id: "f_levi", name: "LeviathanX", avatar_id: "av_05", level: 35, power: 8210, fish: "Cá Mập Hồng Ngọc Gai", guild: "Long Tộc Vực Sâu", online: false, status_text: "Ngoại tuyến • 2 giờ trước", unread: 0 },
-        { id: "f_baobien", name: "BaoBienPro", avatar_id: "av_06", level: 29, power: 6420, fish: "Cá Mập Đầu Búa Lôi Điện", guild: "Bão Biển", online: false, status_text: "Ngoại tuyến • Hôm qua", unread: 0 },
-        { id: "f_sanboss", name: "SanBossDem", avatar_id: "av_07", level: 24, power: 4910, fish: "Cá Lam Tinh Băng Giá", guild: "Thợ Săn Đêm", online: true, status_text: "Trực tuyến", unread: 0 },
-      ],
-      friend_requests: [
-        { id: "req_ngoisao", name: "NgoiSaoBien", avatar_id: "av_02", level: 18, power: 3420, fish: "Cá Bò Hoa Văn Ngọc", guild: "San Hô Xanh", online: true, note: "Kết bạn săn Boss Bậc 3 cùng mình nhé! 🦈" },
-        { id: "req_thuythan", name: "ThuyThan99", avatar_id: "av_09", level: 31, power: 7150, fish: "Cá Kiếm Hoàng Kim", guild: "Thủy Thần Điện", online: true, note: "Giao lưu cách đúc Set D Lôi Vương ⚡" },
-      ],
-      dm_threads: {
-        f_camap: [
-          { sender: "CáMậpBạcVN", avatar_id: "av_03", text: "Chào bạn, bạn đã săn Boss Bậc 3 chưa?", time: "14:20", mine: false },
-          { sender: "Bạn", avatar_id: "av_01", text: "Mình mới lên cấp, đang gom đá đúc Set A!", time: "14:21", mine: true },
-          { sender: "CáMậpBạcVN", avatar_id: "av_03", text: "Đợi xíu mình vào săn Boss giúp bạn nha 🦈", time: "14:22", mine: false },
-        ],
-        f_deep: [
-          { sender: "DeepHunter99", avatar_id: "av_04", text: "Vừa mở được Rương Bậc 6! 🎁✨", time: "13:55", mine: false },
-          { sender: "DeepHunter99", avatar_id: "av_04", text: "Ra ngay Giáp Huyết San Hô siêu đẹp luôn!", time: "13:56", mine: false },
-        ],
-        f_levi: [
-          { sender: "LeviathanX", avatar_id: "av_05", text: "Cảm ơn bạn nhiều nha 🤝", time: "11:40", mine: false },
-        ],
-        f_baobien: [
-          { sender: "BaoBienPro", avatar_id: "av_06", text: "Tối nay đi hang ẩn nhé 🌊", time: "Hôm qua", mine: false },
-        ],
-        f_sanboss: [
-          { sender: "SanBossDem", avatar_id: "av_07", text: "Boss Bậc 5 sắp hồi sinh rồi đó!", time: "10:15", mine: false },
-        ],
-      },
+      friends: [],
+      friend_requests: [],
+      dm_threads: {},
       auto_settings: { skip_pack: true, skip_boss: true, prefer_starfish: true, flank_mode: true, retreat_hp_pct: 25 },
       prefs: { sfxVol: 0.75, bgmVol: 0.45, enabled: true, fps: 60, touchControls: true },
     };
@@ -485,9 +479,13 @@ export class GameStore {
     }
     if (!merged.player_uid) merged.player_uid = def.player_uid;
     if (typeof merged.max_depth_m !== "number") merged.max_depth_m = 0;
-    if (!Array.isArray(merged.friends)) merged.friends = def.friends;
-    if (!Array.isArray(merged.friend_requests)) merged.friend_requests = def.friend_requests;
-    if (!merged.dm_threads || typeof merged.dm_threads !== "object") merged.dm_threads = def.dm_threads;
+    if (!Array.isArray(merged.collected_starfish)) merged.collected_starfish = [];
+    merged.collected_starfish = [...new Set(merged.collected_starfish.filter((id) => typeof id === "string" && id.startsWith("SF-")))];
+    // Sync legacy starfish_total cleanly to max of saved or collected length (capped at 120!)
+    merged.starfish_total = Math.min(120, Math.max(merged.collected_starfish.length, Number(merged.starfish_total) || 0));
+    if (!Array.isArray(merged.friends)) merged.friends = [];
+    if (!Array.isArray(merged.friend_requests)) merged.friend_requests = [];
+    if (!merged.dm_threads || typeof merged.dm_threads !== "object") merged.dm_threads = {};
     if (!merged.guild_avatar) merged.guild_avatar = "guild_01";
     if (!merged.guild_join_mode) merged.guild_join_mode = "Tự Do";
     if (typeof merged.guild_req_level !== "number") merged.guild_req_level = 1;
@@ -1358,6 +1356,26 @@ export class GameStore {
     return fish.tier === 0 ? 0 : Math.round(3000 * Math.pow(3.2, fish.tier - 1));
   }
 
+  // --- FIXED PERMANENT 120 OCEAN STARFISH ---
+  getOceanStarfish() {
+    const collected = new Set(this.state.collected_starfish || []);
+    return FIXED_STARFISH_COORDS.map((sf) => ({
+      ...sf,
+      collected: collected.has(sf.id),
+    }));
+  }
+
+  collectStarfish(sfId) {
+    if (!sfId) return false;
+    if (!Array.isArray(this.state.collected_starfish)) this.state.collected_starfish = [];
+    if (this.state.collected_starfish.includes(sfId)) return false;
+    this.state.collected_starfish.push(sfId);
+    this.state.starfish_total = Math.min(120, this.state.collected_starfish.length);
+    this.state.quest_progress.starfish = (this.state.quest_progress.starfish || 0) + 1;
+    this.save();
+    return true;
+  }
+
   // --- RUN FINALIZATION (60% death score + drop carried chests; 100% HOME return) ---
   finalizeRun(runScore, runGold, runExp, runStarfish, carriedChests, safeReturn, maxDepthM = 0) {
     const tMods = this.getActiveTitleMods();
@@ -1365,9 +1383,16 @@ export class GameStore {
     const boostedGold = Math.round(runGold * (1 + (tMods.goldPct || 0) / 100));
     const boostedExp = Math.round(runExp * (1 + (tMods.expPct || 0) / 100));
     this.state.gold += boostedGold;
-    this.state.starfish_total += runStarfish;
+    // Note: fixed ocean starfish picked up via collectStarfish() are already saved permanently!
+    // For callers passing runStarfish directly without SF-id (e.g. unit tests), keep delta safely capped at 120.
+    const collectedLen = (this.state.collected_starfish || []).length;
+    if (runStarfish > 0 && collectedLen === 0) {
+      this.state.starfish_total = Math.min(120, (this.state.starfish_total || 0) + runStarfish);
+      this.state.quest_progress.starfish = (this.state.quest_progress.starfish || 0) + runStarfish;
+    } else {
+      this.state.starfish_total = Math.min(120, Math.max(collectedLen, this.state.starfish_total || 0));
+    }
     this.state.max_depth_m = Math.max(this.state.max_depth_m || 0, Math.round(maxDepthM || 0));
-    this.state.quest_progress.starfish = (this.state.quest_progress.starfish || 0) + runStarfish;
     this.addExp(boostedExp);
 
     let isRecord = false;
@@ -1393,19 +1418,46 @@ export class GameStore {
     return { keptScore, runGold: boostedGold, runExp: boostedExp, runStarfish, storedChests, lostChests, isRecord };
   }
 
-  // --- SOCIAL ---
+  // --- SOCIAL (Real players ONLY — 3 Leaderboard Categories: score | power | level) ---
+  getLeaderboard(mode = "score") {
+    this.submitLeaderboardScore(this.state.best_score);
+    const list = [...(this.leaderboard || [])];
+    if (mode === "power") {
+      list.sort((a, b) => (Number(b.power || 0) - Number(a.power || 0)) || (Number(b.level || 1) - Number(a.level || 1)));
+    } else if (mode === "level") {
+      list.sort((a, b) => (Number(b.level || 1) - Number(a.level || 1)) || (Number(b.power || 0) - Number(a.power || 0)));
+    } else {
+      list.sort((a, b) => (Number(b.score || 0) - Number(a.score || 0)) || (Number(b.power || 0) - Number(a.power || 0)));
+    }
+    return list;
+  }
+
   submitLeaderboardScore(score) {
     const name = this.state.player_name || "Thợ Săn Biển";
     const fishName = this.getSelectedFish().name;
+    const eff = this.getEffectiveStats();
+    const lv = Math.max(1, Number(this.state.level) || 1);
+    const best = Math.max(Number(this.state.best_score) || 0, Number(score) || 0);
     const existing = this.leaderboard.find((x) => x.isMe || x.name === name);
     if (existing) {
-      existing.score = Math.max(existing.score, score);
+      existing.score = Math.max(Number(existing.score) || 0, best);
+      existing.power = eff.power;
+      existing.level = lv;
       existing.fish = fishName;
       existing.starfish = this.state.starfish_total;
-    } else if (score > 0) {
-      this.leaderboard.push({ name, score, fish: fishName, starfish: this.state.starfish_total, isMe: true });
+      existing.isMe = true;
+    } else {
+      this.leaderboard.push({
+        name,
+        score: best,
+        power: eff.power,
+        level: lv,
+        fish: fishName,
+        starfish: this.state.starfish_total,
+        isMe: true,
+      });
     }
-    this.leaderboard.sort((a, b) => b.score - a.score);
+    this.leaderboard.sort((a, b) => (Number(b.score || 0) - Number(a.score || 0)));
   }
 
   claimQuest(qid) {
@@ -1609,7 +1661,11 @@ export class GameStore {
   }
 
   sendChat(channel, text) {
-    if (channel === "Hệ Thống") return { ok: false, msg: "Kênh Hệ Thống chỉ đọc!" };
+    if (channel === "Hệ Thống") return { ok: false, msg: "Kênh Hệ Thống chỉ đọc — người chơi không thể chat!" };
+    if (channel === "Bang Hội" && !this.state.guild_name) {
+      return { ok: false, msg: "Bạn cần gia nhập hoặc tạo Bang Hội để chat trong kênh Bang Hội!" };
+    }
+    if (channel === "Riêng") return { ok: false, msg: "Hãy chọn một người bạn để nhắn tin riêng!" };
     const clean = String(text || "").trim().slice(0, 180);
     if (!clean) return { ok: false, msg: "Tin nhắn trống!" };
     if (!this.chatMessages[channel]) this.chatMessages[channel] = [];

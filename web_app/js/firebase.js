@@ -1,6 +1,6 @@
 // Full Firebase Email/Password Auth + Firestore Cloud Sync + Admin GM Panel + VietQR Top-Up Queue
 // Dual-mode resilient: uses real Firebase Auth/Firestore online AND mirrors into local shared registry if offline.
-import { formatNum } from "./economy.js?v=22";
+import { formatNum } from "./economy.js?v=23";
 
 const SESSION_KEY = "vtst_session_v1";
 const LOCAL_DB_KEY = "vtst_local_server_db_v1";
@@ -425,6 +425,7 @@ export class FirebaseOnline {
 
   _buildAccountPayload(playerName, role, bannedUntil, banReason, deleted, pendingGold, pendingGems) {
     const st = this.store.state;
+    const eff = this.store.getEffectiveStats();
     return {
       uid: this.uid,
       username: this.username,
@@ -432,6 +433,11 @@ export class FirebaseOnline {
       player_name: String(playerName || st.player_name || this.username).slice(0, 24),
       role: role || this.role,
       level: Math.max(1, Math.min(100, Number(st.level) || 1)),
+      power: Math.max(0, Math.floor(Number(eff.power) || 0)),
+      fish_name: String(this.store.getSelectedFish().name || "Cá Bảy Màu Xanh").slice(0, 40),
+      starfish_total: Math.min(120, Math.max(0, Math.floor(Number(st.starfish_total) || 0))),
+      avatar_id: st.avatar_id || "av_01",
+      guild_name: String(st.guild_name || "").slice(0, 24),
       gold: Math.max(0, Math.floor(Number(st.gold) || 0)),
       gems: Math.max(0, Math.floor(Number(st.gems) || 0)),
       best_score: Math.max(0, Math.floor(Number(st.best_score) || 0)),
@@ -595,51 +601,104 @@ export class FirebaseOnline {
     await this.fetchChatMessages().catch(() => {});
   }
 
-  // ---- LEADERBOARD ----
+  // ---- LEADERBOARD (Real Players ONLY — Score / Power / Level!) ----
   async fetchLeaderboard() {
-    if (!this.online) return;
-    const resp = await fetch(`${this._fsBase()}:runQuery`, {
-      method: "POST",
-      headers: this._authHeaders(),
-      body: JSON.stringify({
-        structuredQuery: {
-          from: [{ collectionId: "leaderboard" }],
-          orderBy: [{ field: { fieldPath: "score" }, direction: "DESCENDING" }],
-          limit: 12,
-        },
-      }),
-    });
-    this._syncClock(resp);
-    if (!resp.ok) return;
-    const rows = await resp.json();
-    if (!Array.isArray(rows)) return;
-    const live = [];
-    for (const r of rows) {
-      const f = fromFsDoc(r?.document);
-      if (!f || !f.score || f.score <= 0) continue;
-      live.push({
-        name: f.name || f.player_name || "Thợ Săn",
-        score: Number(f.score),
-        fish: f.fish || "Cá Bảy Màu Xanh",
-        starfish: Number(f.starfish || 0),
+    const byUid = new Map();
+    // Always merge real local registry accounts first (useful offline or single-browser)
+    const db = this._ensureLocalDb();
+    for (const acc of Object.values(db.accounts || {})) {
+      if (!acc || acc.deleted) continue;
+      byUid.set(acc.uid || acc.username, {
+        uid: acc.uid || acc.username,
+        name: acc.player_name || acc.username || "Thợ Săn",
+        score: Math.max(0, Number(acc.best_score) || 0),
+        power: Math.max(0, Number(acc.power) || 0),
+        level: Math.max(1, Number(acc.level) || 1),
+        fish: acc.fish_name || "Cá Bảy Màu Xanh",
+        starfish: Math.min(120, Math.max(0, Number(acc.starfish_total) || 0)),
+        isMe: acc.uid === this.uid || acc.username === this.username,
       });
     }
-    if (live.length > 0) {
-      for (const item of live) {
-        if (!this.store.leaderboard.some((x) => x.name === item.name && x.score === item.score)) {
-          this.store.leaderboard.push(item);
+
+    if (this.online) {
+      // 1. Read leaderboard collection (public real player scores/power/level)
+      const resp = await fetch(`${this._fsBase()}/leaderboard?pageSize=50`, {
+        headers: { Authorization: `Bearer ${this.idToken}` },
+      }).catch(() => null);
+      if (resp && resp.ok) {
+        this._syncClock(resp);
+        const data = await resp.json();
+        for (const doc of data.documents || []) {
+          const f = fromFsDoc(doc);
+          if (!f) continue;
+          const uid = f.uid || f._docId;
+          if (!uid) continue;
+          byUid.set(uid, {
+            uid,
+            name: f.name || f.player_name || "Thợ Săn",
+            score: Math.max(0, Number(f.score) || 0),
+            power: Math.max(0, Number(f.power) || 0),
+            level: Math.max(1, Number(f.level) || 1),
+            fish: f.fish || "Cá Bảy Màu Xanh",
+            starfish: Math.min(120, Math.max(0, Number(f.starfish) || 0)),
+            isMe: uid === this.uid,
+          });
         }
       }
-      this.store.leaderboard.sort((a, b) => b.score - a.score);
-      this.store.leaderboard = this.store.leaderboard.slice(0, 12);
-      this.store.emit();
+      // 2. Admin-only enrichment from accounts collection so players with 0 score appear in Power/Level rankings
+      // without exposing email PII or causing 403 noise for normal players.
+      if (this.isAdmin()) {
+        const accResp = await fetch(`${this._fsBase()}/accounts?pageSize=60`, {
+          headers: { Authorization: `Bearer ${this.idToken}` },
+        }).catch(() => null);
+        if (accResp && accResp.ok) {
+          const accData = await accResp.json();
+          for (const doc of accData.documents || []) {
+            const a = fromFsDoc(doc);
+            if (!a || a.deleted) continue;
+            const uid = a.uid || a._docId;
+            if (!uid) continue;
+            const prev = byUid.get(uid) || {};
+            byUid.set(uid, {
+              uid,
+              name: a.player_name || a.username || prev.name || "Thợ Săn",
+              score: Math.max(Number(prev.score) || 0, Number(a.best_score) || 0),
+              power: Math.max(Number(prev.power) || 0, Number(a.power) || 0),
+              level: Math.max(Number(prev.level) || 1, Number(a.level) || 1),
+              fish: a.fish_name || prev.fish || "Cá Bảy Màu Xanh",
+              starfish: Math.max(Number(prev.starfish) || 0, Number(a.starfish_total) || 0),
+              isMe: uid === this.uid,
+            });
+          }
+        }
+      }
     }
+
+    // Ensure current player's live stats are always authoritative
+    const meEff = this.store.getEffectiveStats();
+    byUid.set(this.uid || this.username, {
+      uid: this.uid || this.username,
+      name: this.store.state.player_name || this.username || "Thợ Săn Biển",
+      score: Math.max(0, Number(this.store.state.best_score) || 0),
+      power: meEff.power,
+      level: Math.max(1, Number(this.store.state.level) || 1),
+      fish: this.store.getSelectedFish().name,
+      starfish: Math.min(120, Math.max(0, Number(this.store.state.starfish_total) || 0)),
+      isMe: true,
+    });
+
+    this.store.leaderboard = Array.from(byUid.values());
+    this.store.leaderboard.sort((a, b) => (b.score || 0) - (a.score || 0));
+    this.store.emit();
   }
 
   async pushScore(score) {
-    if (!this.online || !this.loggedIn || score <= 0) return;
+    if (!this.online || !this.loggedIn) return;
     const pname = String(this.store.state.player_name || this.username || "Thợ Săn Biển").trim().slice(0, 24) || "Thợ Săn Biển";
     const fish = String(this.store.getSelectedFish().name || "Cá Bảy Màu Xanh").slice(0, 40);
+    const eff = this.store.getEffectiveStats();
+    const lv = Math.max(1, Math.min(100, Math.floor(Number(this.store.state.level) || 1)));
+    const safeScore = Math.max(0, Math.floor(Number(score) || Number(this.store.state.best_score) || 0));
     await fetch(`${this._fsBase()}/leaderboard/${encodeURIComponent(this.uid)}`, {
       method: "PATCH",
       headers: this._authHeaders(),
@@ -647,16 +706,18 @@ export class FirebaseOnline {
         fields: {
           uid: fsVal(this.uid),
           name: fsVal(pname),
-          score: fsVal(Math.floor(score)),
+          score: fsVal(safeScore),
+          power: fsVal(Math.floor(eff.power)),
+          level: fsVal(lv),
           fish: fsVal(fish),
-          starfish: fsVal(this.store.state.starfish_total || 0),
+          starfish: fsVal(Math.min(120, this.store.state.starfish_total || 0)),
           updated_at: fsVal(this.store.nowUnix()),
         },
       }),
     }).catch(() => {});
   }
 
-  // ---- CHAT (with real docIds + Admin Delete!) ----
+  // ---- CHAT (with real docIds + Admin Delete + ZERO AI bots!) ----
   async fetchChatMessages() {
     if (!this.online) return;
     const resp = await fetch(`${this._fsBase()}/chat_messages?pageSize=60`, {
@@ -674,16 +735,15 @@ export class FirebaseOnline {
         id: d._docId,
         uid: d.uid,
         sender: d.sender || "Thợ Săn",
+        avatar_id: d.avatar_id || "av_01",
         text: d.text || "",
         system: d.channel === "Hệ Thống" || d.sender === "Hệ Thống",
         mine: d.uid === this.uid,
         created_at: d.created_at || 0,
       });
     }
-    for (const ch of Object.keys(grouped)) {
-      if (grouped[ch].length > 0) {
-        this.store.chatMessages[ch] = grouped[ch].slice(-40);
-      }
+    for (const ch of ["Thế Giới", "Bang Hội", "Hệ Thống"]) {
+      this.store.chatMessages[ch] = grouped[ch].slice(-40);
     }
     this.store.emit();
   }
@@ -691,6 +751,7 @@ export class FirebaseOnline {
   async pushChat(channel, text, asSystem = false) {
     if (!this.loggedIn) return false;
     if (channel === "Hệ Thống" && !this.isAdmin()) return false;
+    if (channel === "Bang Hội" && !this.store.state.guild_name) return false;
     const sender = asSystem ? "Hệ Thống" : (String(this.store.state.player_name || this.username).trim().slice(0, 24) || "Thợ Săn");
     const clean = String(text || "").trim().slice(0, 140);
     if (!clean) return false;
@@ -703,6 +764,7 @@ export class FirebaseOnline {
             uid: fsVal(this.uid),
             channel: fsVal(channel),
             sender: fsVal(sender),
+            avatar_id: fsVal(this.store.state.avatar_id || "av_01"),
             text: fsVal(clean),
             created_at: fsVal(this.store.nowUnix()),
           },
