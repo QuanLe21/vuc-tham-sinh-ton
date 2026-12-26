@@ -340,7 +340,7 @@ ok(cssV21.includes("body.mobile-portrait") && cssV21.includes("100dvh") && cssV2
 ok(cssV21.includes("@keyframes chestShakeGrow") && cssV21.includes("@keyframes lootItemPop"), "style.css includes chest shake/glow opening & staggered loot list keyframes");
 const oceanJsV21 = fs.readFileSync("d:/Fish/web_app/js/ocean_engine.js", "utf8");
 ok(oceanJsV21.includes("syncViewport()") && oceanJsV21.includes("const w = this.viewW, h = this.viewH;"), "OceanEngine dynamically matches real viewport dimensions across portrait & landscape");
-ok(oceanJsV21.includes(", 116, {") && oceanJsV21.includes(", 102, {") && oceanJsV21.includes(", 178, {"), "Ocean combat fish sizes remain unchanged (player 116, monsters 102, bosses 178)");
+ok(oceanJsV21.includes("getFishSizeForTier(this.pFish ? this.pFish.tier : 0") && oceanJsV21.includes("getFishSizeForTier(m.tier") && oceanJsV21.includes("getFishSizeForTier(b.tier"), "Ocean combat fish sizes match Home Aquarium tier-based sizing (player, monsters & bosses)");
 // Verify inspect helper returns real companion stats vs equipped main stats
 store.state.owned_fish = ["P0-01", "P1-02"];
 const insMain = store.getFishInspectStats("P0-01");
@@ -388,6 +388,8 @@ const manifestObj = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
 ok(manifestObj.icons.some((ic) => ic.src.includes("assets/ui/logo/icon-512.png")), "manifest.json uses official 512px logo icon");
 ok(cssV21.includes("width: 648px;") && cssV21.includes("font-size: 36px;") && cssV21.includes("font-size: 17.5px;"), "Auth screen card & typography enlarged for PC and Mobile");
 ok(modalsSrc.includes('k: "vturn"') && modalsSrc.includes("QUAY ĐẦU 3D: LÊN → XUỐNG"), "CÁ showcase includes 3D Vertical Turn-Around preview mode");
+ok(cssV21.includes("body.mobile-portrait .equip-paperdoll-v2") && cssV21.includes("body.mobile-portrait .forge-side-list") && cssV21.includes("body.mobile-landscape .modal-backdrop"), "Mobile full-screen responsive CSS covers Trang Bị, Rèn & all modals with zero overflow");
+ok(store.titleDefs.every((t) => String(t.img || "").includes("?v=27")), "All 64 Kiếm Hiệp Tu Tiên overhead title assets bumped to v27");
 
 console.log(`HTML5 ENGINE TESTS DONE — PASS: ${pass}, FAIL: ${fail}`);
 process.exit(fail);

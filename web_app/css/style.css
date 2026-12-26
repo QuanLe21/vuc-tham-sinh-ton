@@ -5178,26 +5178,57 @@ body.mobile-portrait .bottom-bar .nav-tile {
 body.mobile-portrait .bottom-bar .nav-tile img { width: 24px; height: 24px; }
 body.mobile-portrait .bottom-bar .nav-tile span { font-size: 8.5px; letter-spacing: 0.1px; }
 
-/* Modals -> Full-screen Mobile Overlay + Responsive Stacked Grids */
+/* Modals -> Full-screen Mobile Overlay + Responsive Stacked Grids (ZERO horizontal overflow on any phone!) */
+body.mobile-landscape .modal-backdrop {
+  top: 0;
+  bottom: 0;
+  padding: 8px;
+  z-index: 50;
+}
 body.mobile-portrait .modal-backdrop {
   top: 0;
   bottom: 0;
   padding: calc(env(safe-area-inset-top) + 4px) 4px calc(env(safe-area-inset-bottom) + 4px) 4px;
   z-index: 50;
 }
-body.mobile-portrait .modal-window { border-width: 2px; border-radius: 12px; }
+body.mobile-portrait .modal-window { border-width: 2px; border-radius: 12px; width: 100%; max-width: 100%; }
 body.mobile-portrait .modal-header { height: 46px; padding: 0 10px; }
 body.mobile-portrait .modal-title-group img { width: 24px; height: 24px; }
-body.mobile-portrait .modal-title-group h2 { font-size: 16px; letter-spacing: 0.4px; }
+body.mobile-portrait .modal-title-group h2 { font-size: 15.5px; letter-spacing: 0.4px; }
 body.mobile-portrait .modal-window.header-winged .modal-title-group { padding: 3px 22px; }
 body.mobile-portrait .modal-back-btn { left: 8px; font-size: 11px; padding: 3px 8px; }
-body.mobile-portrait .modal-body { padding: 10px 9px; gap: 9px; }
+body.mobile-portrait .modal-body {
+  padding: 9px 8px 14px 8px;
+  gap: 9px;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+body.mobile-portrait .modal-body > * { min-width: 0; max-width: 100%; }
+body.mobile-portrait .section-card,
+body.mobile-portrait .ornate-card { min-width: 0; max-width: 100%; }
+body.mobile-portrait .section-divider { max-width: 100%; }
+body.mobile-portrait .section-divider span {
+  white-space: normal !important;
+  text-align: center;
+  font-size: 11px;
+  padding: 3px 10px;
+  line-height: 1.25;
+  max-width: 100%;
+}
+body.mobile-portrait .btn-gold,
+body.mobile-portrait .btn-cyan,
+body.mobile-portrait .btn-green,
+body.mobile-portrait .btn-red,
+body.mobile-portrait .btn-gold-oct,
+body.mobile-portrait .btn-cyan-gold,
+body.mobile-portrait .btn-green-gold { max-width: 100%; }
 
 body.mobile-portrait .tab-bar { flex-wrap: wrap; gap: 5px; }
 body.mobile-portrait .tab-bar .btn-tab { min-width: 0 !important; flex: 1 1 auto; padding: 5px 8px; font-size: 10.5px; height: 32px !important; }
 
 body.mobile-portrait .equip-top-split,
 body.mobile-portrait .equip-top-split-v4,
+body.mobile-portrait .equip-inspector,
 body.mobile-portrait .forge-split,
 body.mobile-portrait .forge-enhance-layout,
 body.mobile-portrait .forge-chamber-grid,
@@ -5211,24 +5242,153 @@ body.mobile-portrait .guild-create-split,
 body.mobile-portrait .titles-v2-split,
 body.mobile-portrait .col-3grid,
 body.mobile-portrait .qr-pay-split {
-  grid-template-columns: 1fr !important;
-  gap: 10px;
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: 9px;
+  flex: none !important;
+  min-height: auto !important;
 }
-body.mobile-portrait .altar-flow-row { grid-template-columns: 1fr !important; gap: 6px; justify-items: center; }
+
+/* TRANG BỊ Mobile Full Fit (Paperdoll + Center Fish + Inspector + Bag) */
+body.mobile-portrait .equip-paperdoll-v2 {
+  grid-template-columns: 76px minmax(0, 1fr) 76px !important;
+  gap: 6px;
+}
+body.mobile-portrait .equip-col { gap: 6px; }
+body.mobile-portrait .eq-slot { height: 78px; padding: 2px; }
+body.mobile-portrait .eq-slot-lbl { font-size: 7.5px; top: 4px; letter-spacing: 0.1px; }
+body.mobile-portrait .eq-slot-img { width: 40px; height: 40px; margin-top: 6px; }
+body.mobile-portrait .eq-slot-star { font-size: 8.5px; right: 5px; bottom: 4px; padding: 0 4px; }
+body.mobile-portrait .eq-center-showcase { padding: 6px 5px; min-width: 0; }
+body.mobile-portrait .res-top-row { flex-wrap: wrap; justify-content: center; gap: 3px; }
+body.mobile-portrait .res-tier-ribbon { padding: 2px 5px; font-size: 8.5px; text-align: center; }
+body.mobile-portrait .res-crest-badge { padding: 2px 5px; }
+body.mobile-portrait .res-crest-badge b { font-size: 8px; }
+body.mobile-portrait .res-center-plaque { font-size: 8px; padding: 1px 6px; white-space: normal; text-align: center; }
+body.mobile-portrait .res-fish-stage { min-height: 92px; }
+body.mobile-portrait .res-fish-stage .eq-center-fish-img { width: 88px; height: 88px; }
+body.mobile-portrait .res-halo-ring { width: 96px; height: 96px; }
+body.mobile-portrait .res-water-ripple { width: 92px; height: 18px; }
+body.mobile-portrait .res-status-box { padding: 3px 4px; }
+body.mobile-portrait .res-st-line1 { font-size: 8.5px; }
+body.mobile-portrait .res-st-line2 { font-size: 8px; }
+body.mobile-portrait .eq-ins-right {
+  padding-left: 0;
+  border-left: none;
+  padding-top: 8px;
+  border-top: 1px solid rgba(114, 178, 206, 0.32);
+}
+body.mobile-portrait .equip-inspector { padding: 10px; }
+body.mobile-portrait .bag-toolbar { flex-direction: column; align-items: stretch; gap: 6px; }
+body.mobile-portrait .bag-sort-select { width: 100%; }
+body.mobile-portrait .bag-grid-2,
+body.mobile-portrait .inv-grid { grid-template-columns: minmax(0, 1fr) !important; max-height: none; overflow: visible; }
+body.mobile-portrait .bag-item-card { padding: 7px 8px; gap: 7px; }
+body.mobile-portrait .bag-thumb { width: 38px; height: 38px; }
+body.mobile-portrait .set-crest-row { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+
+/* RÈN Mobile Full Fit (Cường Hóa 15 Sao + Đúc & Ghép Đá) */
+body.mobile-portrait .forge-sidebar { overflow: visible; padding: 8px; gap: 6px; }
+body.mobile-portrait .forge-side-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+}
+body.mobile-portrait .forge-side-row { padding: 4px 6px; gap: 6px; }
+body.mobile-portrait .fside-name { font-size: 11px; }
+body.mobile-portrait .fside-sub { font-size: 8.5px; }
+body.mobile-portrait .fside-pill { font-size: 8px; padding: 1px 4px; }
+body.mobile-portrait .forge-chamber { overflow: visible; padding: 10px 10px 12px 10px; }
+body.mobile-portrait .runic-portal-stage { width: 176px; height: 176px; }
+body.mobile-portrait .runic-gear-float { width: 96px; height: 96px; }
+body.mobile-portrait .forge-info-col { padding-right: 0; width: 100%; gap: 7px; }
+body.mobile-portrait .forge-up-title { font-size: 14.5px; }
+body.mobile-portrait .forge-15-stars { flex-wrap: wrap; gap: 2px; max-width: 100%; }
+body.mobile-portrait .forge-15-stars img { width: 15px; height: 15px; }
+body.mobile-portrait .forge-15-stars img.star-15 { width: 19px; height: 19px; }
+body.mobile-portrait .forge-compare-card { padding: 8px 8px; grid-template-columns: 1fr 22px 1fr; }
+body.mobile-portrait .fc-val { font-size: 12px; }
+body.mobile-portrait .fc-arrow { font-size: 18px; }
+body.mobile-portrait .forge-rate-row { flex-wrap: wrap; gap: 8px; }
+body.mobile-portrait .forge-warn-badge { font-size: 10.5px; padding: 5px 9px; text-align: center; }
+body.mobile-portrait .fcost-row { grid-template-columns: 1fr; gap: 7px; }
+body.mobile-portrait .forge-upgrade-cta { width: 100%; min-width: 0; height: 42px; font-size: 15px !important; }
+body.mobile-portrait .forge-v6-panel { overflow: visible; padding: 8px 8px 10px 8px; }
+body.mobile-portrait .altar-flow-row {
+  grid-template-columns: minmax(0, 1fr) 72px minmax(0, 1fr) !important;
+  gap: 3px;
+  justify-items: center;
+  align-items: center;
+}
+body.mobile-portrait .socket-circle { width: 58px; height: 58px; }
+body.mobile-portrait .socket-circle img { width: 38px; height: 38px; }
+body.mobile-portrait .socket-square-result { width: 62px; height: 62px; }
+body.mobile-portrait .socket-square-result img { width: 48px; height: 48px; }
+body.mobile-portrait .vortex-art { width: 48px; height: 48px; }
+body.mobile-portrait .anvil-furnace-art { width: 54px; height: 46px; }
+body.mobile-portrait .energy-arrow { font-size: 14px; }
+body.mobile-portrait .altar-lbl { font-size: 9px; }
+body.mobile-portrait .socket-sub { font-size: 9.5px; }
+body.mobile-portrait .altar-action-bar { flex-direction: column; align-items: stretch; gap: 6px; padding: 7px 8px; }
+body.mobile-portrait .altar-action-bar > button { width: 100%; }
 body.mobile-portrait .merge-chain-row,
-body.mobile-portrait .stone-merge-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 6px; }
-body.mobile-portrait .shop-grid-4,
-body.mobile-portrait .shop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px; }
-body.mobile-portrait .fish-grid-box { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; max-height: 280px; }
-body.mobile-portrait .fish-tile img { width: 54px; height: 54px; }
-body.mobile-portrait .titles-v2-grid,
-body.mobile-portrait .titles-grid { grid-template-columns: 1fr !important; max-height: none; }
-body.mobile-portrait .titles-progress-box { width: 100%; }
-body.mobile-portrait .avatar-picker-split > div:first-child { grid-template-columns: repeat(3, 1fr) !important; }
-body.mobile-portrait .guild-emblem-grid-8 { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
-body.mobile-portrait .emoji-grid { grid-template-columns: repeat(6, 1fr) !important; }
+body.mobile-portrait .stone-merge-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 5px; }
+body.mobile-portrait .chain-stone-tile img { width: 32px; height: 32px; }
 body.mobile-portrait .craft-set-row { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
 body.mobile-portrait .craft-piece-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+body.mobile-portrait .craft-piece-tile { padding: 5px; gap: 5px; }
+body.mobile-portrait .craft-piece-tile img { width: 32px; height: 32px; }
+body.mobile-portrait .salvage-row,
+body.mobile-portrait .item-row { flex-wrap: wrap; gap: 8px; padding: 8px 10px; }
+
+/* CỬA HÀNG, NHIỆM VỤ, THƯ, CÁ, CHAT, BẠN BÈ, BANG HỘI, DANH HIỆU, SƯU TẬP, CÀI ĐẶT, HỒ SƠ */
+body.mobile-portrait .shop-grid-4,
+body.mobile-portrait .shop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 7px; }
+body.mobile-portrait .shop-card { padding: 8px 6px 9px 6px; }
+body.mobile-portrait .shop-card .sname { font-size: 12px; }
+body.mobile-portrait .shop-qty-card { padding: 14px 12px; }
+body.mobile-portrait .sq-presets { flex-wrap: wrap; gap: 5px; }
+body.mobile-portrait .quest-row { flex-wrap: wrap; gap: 9px; padding: 10px 11px; }
+body.mobile-portrait .quest-icon-box { width: 48px; height: 48px; }
+body.mobile-portrait .quest-icon-box img { width: 38px; height: 38px; }
+body.mobile-portrait .quest-top-line { flex-wrap: wrap; gap: 5px; }
+body.mobile-portrait .quest-title { font-size: 14px; }
+body.mobile-portrait .quest-row > button { width: 100%; }
+body.mobile-portrait .mail-row { flex-wrap: wrap; gap: 9px; padding: 12px; }
+body.mobile-portrait .mail-art { width: 54px; height: 48px; }
+body.mobile-portrait .mail-title { font-size: 15px; }
+body.mobile-portrait .mail-row > button { width: 100%; }
+body.mobile-portrait .fish-grid-box { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; max-height: 230px; }
+body.mobile-portrait .fish-tile img { width: 52px; height: 52px; }
+body.mobile-portrait #fish-3d-canvas { width: 100%; max-width: 260px; height: auto; aspect-ratio: 248 / 118; }
+body.mobile-portrait .titles-v2-grid,
+body.mobile-portrait .titles-grid { grid-template-columns: minmax(0, 1fr) !important; max-height: none; overflow: visible; }
+body.mobile-portrait .title-fish-viewport { min-height: 170px; }
+body.mobile-portrait .title-preview-fish { width: 112px; height: 112px; }
+body.mobile-portrait .titles-progress-box { width: 100%; }
+body.mobile-portrait .avatar-picker-split > div:first-child { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+body.mobile-portrait .guild-emblem-grid-8 { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+body.mobile-portrait .guild-join-box { min-height: 260px; padding: 16px 12px; }
+body.mobile-portrait .guild-crest-halo { width: 118px; height: 118px; }
+body.mobile-portrait .gc-row-inline { flex-wrap: wrap; }
+body.mobile-portrait .col-card.v13 { padding: 12px; }
+body.mobile-portrait .col-starfish-art.v13 { width: 132px; height: 132px; }
+body.mobile-portrait .col-chest-grid.v13 img { width: 72px; height: 72px; }
+body.mobile-portrait .mini-fish-grid.v13 img { width: 58px; height: 58px; }
+body.mobile-portrait .emoji-grid { grid-template-columns: repeat(6, 1fr) !important; }
+body.mobile-portrait .chat-panel { min-height: 210px; padding: 10px; }
+body.mobile-portrait .chat-bar-v2,
+body.mobile-portrait .chat-bar { width: 100%; padding: 8px 10px; }
+body.mobile-portrait .chat-emoji-pop { left: 0; right: 0; width: auto; bottom: 48px; }
+body.mobile-portrait .dm-right-col { min-height: 270px; padding: 9px 10px; }
+body.mobile-portrait .chat-dm-split .dm-left-col { max-height: 165px; }
+body.mobile-portrait .friends-top-bar { flex-wrap: wrap; gap: 6px; }
+body.mobile-portrait .friends-search-bar { flex-wrap: wrap; }
+body.mobile-portrait .friend-row-card { flex-wrap: wrap; padding: 9px 10px; gap: 8px; }
+body.mobile-portrait .fr-actions { width: 100%; justify-content: flex-end; }
+body.mobile-portrait .fp-card { width: calc(100% - 16px); max-width: 380px; }
+body.mobile-portrait .profile-avatar-stage { width: 132px; height: 132px; }
+body.mobile-portrait .profile-avatar-stage img { width: 126px; height: 126px; }
+body.mobile-portrait .cyan-slider { width: 100% !important; }
 body.mobile-portrait .shield-row { grid-template-columns: repeat(5, 1fr) !important; gap: 3px; }
 body.mobile-portrait .podium-stage { gap: 6px; height: 146px; }
 body.mobile-portrait .podium-col { width: 32% !important; min-width: 0; }
@@ -5239,7 +5399,6 @@ body.mobile-portrait .podium-col.rank-1 .podium-medal-img { width: 42px; height:
 body.mobile-portrait .podium-name { font-size: 10px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 body.mobile-portrait .podium-score { font-size: 11px; }
 body.mobile-portrait .podium-fish { display: none; }
-body.mobile-portrait .chat-dm-split .dm-left-col { max-height: 170px; }
 body.mobile-portrait .gm-acc-row { flex-direction: column; align-items: stretch; gap: 8px; }
 body.mobile-portrait .setting-row { flex-direction: column; align-items: stretch; gap: 6px; }
 body.mobile-portrait .toast {
@@ -5265,7 +5424,7 @@ body.mobile-portrait .oc-score { font-size: 11.5px; }
 body.mobile-portrait .oc-depth { font-size: 9.5px; }
 body.mobile-portrait .oc-bag { font-size: 9.5px; }
 body.mobile-portrait .ocean-zone-banner {
-  top: calc(env(safe-area-inset-top) + 114px);
+  top: calc(env(safe-area-inset-top) + 128px);
   font-size: 10px;
   padding: 3px 12px;
   white-space: nowrap;

@@ -22,7 +22,7 @@ import {
   getResonanceTierInfo,
   formatNum,
   formatDuration,
-} from "./economy.js?v=23";
+} from "./economy.js?v=27";
 import {
   hasSpriteSheet,
   createFishAnimState,

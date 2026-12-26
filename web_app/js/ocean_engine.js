@@ -1,6 +1,6 @@
 // Seamless 12,000 x 4,000m Ocean Survival 60fps HiDPI Canvas Engine
-import { MAP_WIDTH, MAP_HEIGHT, calcDamage, formatNum } from "./economy.js?v=23";
-import { drawOverheadTitle } from "./ui_home.js?v=25";
+import { MAP_WIDTH, MAP_HEIGHT, calcDamage, formatNum } from "./economy.js?v=27";
+import { drawOverheadTitle, getFishSizeForTier } from "./ui_home.js?v=27";
 import { createFishAnimState, updateFishAnim, drawAnimatedFish } from "./fish_animator.js?v=25";
 
 const BOSS_SPRITE_MAP = { 1: "B-01", 2: "B-02", 3: "B-03", 4: "B-04", 5: "B-05", 6: "B-06", 7: "B-07" };
@@ -488,10 +488,14 @@ export class OceanEngine {
       this._spawnMonsterNear(p.x + Math.cos(ang) * 780, p.y + Math.sin(ang) * 520);
     }
 
+    const compact = this.viewW < 460;
+    const playerDrawSize = getFishSizeForTier(this.pFish ? this.pFish.tier : 0, compact);
+    const starPickupDist = Math.max(38, playerDrawSize * 0.48);
+
     // Fixed Permanent Starfish pickups — saved immediately so re-entering never respawns them!
     for (const sf of this.starfish) {
       if (sf.collected) continue;
-      if (Math.hypot(sf.x - p.x, sf.y - p.y) < 52) {
+      if (Math.hypot(sf.x - p.x, sf.y - p.y) < starPickupDist) {
         sf.collected = true;
         this.store.collectStarfish(sf.id);
         const pts = sf.rare ? 250 : 80;
@@ -531,7 +535,9 @@ export class OceanEngine {
       if (Math.hypot(m.vx, m.vy) > 6) m.angle = Math.atan2(m.vy, m.vx);
       if (m.anim) updateFishAnim(m.anim, m.vx, m.vy, dt, { turnDuration: 0.34, flipDeadzone: 8 });
 
-      if (dist < 64 && p.biteCd <= 0) {
+      const mDrawSize = getFishSizeForTier(m.tier, compact);
+      const biteDist = Math.max(46, (playerDrawSize + mDrawSize) * 0.34);
+      if (dist < biteDist && p.biteCd <= 0) {
         this._resolveBite(m, false);
         if (m.hp <= 0) {
           this.runScore += m.score;
@@ -591,7 +597,9 @@ export class OceanEngine {
           }
         }
       }
-      if (dist < 84 && p.biteCd <= 0) {
+      const bDrawSize = Math.round(getFishSizeForTier(b.tier, compact) * 1.15);
+      const bossBiteDist = Math.max(58, (playerDrawSize + bDrawSize) * 0.34);
+      if (dist < bossBiteDist && p.biteCd <= 0) {
         this._resolveBite(b, true);
         if (b.hp <= 0) {
           b.alive = false;
@@ -790,21 +798,24 @@ export class OceanEngine {
       ctx.restore();
     }
 
-    // Bosses & Chests (with subtle tier-colored abyssal aura!)
+    // Bosses & Chests (tier-matched to Home Aquarium scale + subtle abyssal aura!)
+    const compactView = w < 460;
     for (const b of this.bosses) {
       const sx = b.x - ox, sy = b.y - oy;
-      if (sx < -160 || sx > w + 160 || sy < -160 || sy > h + 160) continue;
+      if (sx < -180 || sx > w + 180 || sy < -180 || sy > h + 180) continue;
       if (b.alive) {
+        const bSize = Math.round(getFishSizeForTier(b.tier, compactView) * 1.15);
         const pulse = 1 + Math.sin(this.t * 3.0 + b.tier) * 0.08;
-        const ag = ctx.createRadialGradient(sx, sy, 18, sx, sy, 92 * pulse);
+        const auraR = Math.round(bSize * 0.54 * pulse);
+        const ag = ctx.createRadialGradient(sx, sy, Math.max(10, bSize * 0.12), sx, sy, auraR);
         ag.addColorStop(0, b.tier >= 6 ? "rgba(255, 85, 110, 0.34)" : b.tier >= 4 ? "rgba(192, 110, 255, 0.30)" : "rgba(250, 204, 21, 0.26)");
         ag.addColorStop(1, "rgba(0, 0, 0, 0)");
         ctx.fillStyle = ag;
         ctx.beginPath();
-        ctx.arc(sx, sy, 92 * pulse, 0, Math.PI * 2);
+        ctx.arc(sx, sy, auraR, 0, Math.PI * 2);
         ctx.fill();
 
-        drawAnimatedFish(ctx, b.spriteId, b.anim, sx, sy, 178, {
+        drawAnimatedFish(ctx, b.spriteId, b.anim, sx, sy, bSize, {
           isMonster: true,
           baseFacesLeft: true,
           hitFlash: b.hitFlash,
@@ -812,24 +823,26 @@ export class OceanEngine {
           shadowBlur: 18,
           shadowOffsetY: 10,
         });
-        // Boss crown above head
+        // Boss crown above head scaled cleanly to boss size
+        const crownY = -Math.round(bSize * 0.44);
         ctx.save();
         ctx.translate(sx, sy);
         ctx.fillStyle = "#fbbf24";
         ctx.beginPath();
-        ctx.moveTo(-14, -74);
-        ctx.lineTo(-7, -88);
-        ctx.lineTo(0, -78);
-        ctx.lineTo(7, -88);
-        ctx.lineTo(14, -74);
+        ctx.moveTo(-13, crownY);
+        ctx.lineTo(-6, crownY - 13);
+        ctx.lineTo(0, crownY - 4);
+        ctx.lineTo(6, crownY - 13);
+        ctx.lineTo(13, crownY);
         ctx.closePath();
         ctx.fill();
         ctx.restore();
-        const bw = 104;
+        const bw = Math.max(70, Math.round(bSize * 0.64));
+        const barY = sy + crownY - 22;
         ctx.fillStyle = "rgba(0,0,0,0.72)";
-        ctx.fillRect(sx - bw / 2, sy - 96, bw, 8);
+        ctx.fillRect(sx - bw / 2, barY, bw, 7);
         ctx.fillStyle = "#fbbf24";
-        ctx.fillRect(sx - bw / 2, sy - 96, bw * Math.max(0, b.hp / b.maxHp), 8);
+        ctx.fillRect(sx - bw / 2, barY, bw * Math.max(0, b.hp / b.maxHp), 7);
       } else if (b.chestReady) {
         const cx = b.homeX - ox, cy = b.homeY - oy;
         const ci = this.chestImgs[Math.min(7, Math.max(1, b.tier || 1))];
@@ -837,16 +850,19 @@ export class OceanEngine {
       }
     }
 
-    // Normal Monsters (uniform 104x104 size across all tiers!)
+    // Normal Monsters (exact same tier-based size as Home Aquarium!)
     for (const m of this.monsters) {
       const sx = m.x - ox, sy = m.y - oy;
-      if (sx < -100 || sx > w + 100 || sy < -100 || sy > h + 100) continue;
-      drawAnimatedFish(ctx, m.id, m.anim, sx, sy, 102, { isMonster: true, baseFacesLeft: true, hitFlash: m.hitFlash });
+      if (sx < -120 || sx > w + 120 || sy < -120 || sy > h + 120) continue;
+      const mSize = getFishSizeForTier(m.tier, compactView);
+      drawAnimatedFish(ctx, m.id, m.anim, sx, sy, mSize, { isMonster: true, baseFacesLeft: true, hitFlash: m.hitFlash });
       if (m.hp < m.maxHp) {
+        const mbw = Math.max(36, Math.round(mSize * 0.48));
+        const mby = sy - Math.round(mSize * 0.48);
         ctx.fillStyle = "rgba(0,0,0,0.68)";
-        ctx.fillRect(sx - 24, sy - 48, 48, 5);
+        ctx.fillRect(sx - mbw / 2, mby, mbw, 5);
         ctx.fillStyle = "#ef4444";
-        ctx.fillRect(sx - 24, sy - 48, 48 * Math.max(0, m.hp / m.maxHp), 5);
+        ctx.fillRect(sx - mbw / 2, mby, mbw * Math.max(0, m.hp / m.maxHp), 5);
       }
     }
 
@@ -858,9 +874,10 @@ export class OceanEngine {
       ctx.fill();
     }
 
-    // Player Fish (uniform 116x116 with true HD 160px 4-direction 3D Sprite Sheet + 3D Turn-Around!) + Winged Overhead Title!
+    // Player Fish (exact same tier-based size as Home Aquarium!) + Xianxia Overhead Title!
     const p = this.player;
-    drawAnimatedFish(ctx, this.pFish.id, p.anim, p.x - ox, p.y - oy, 116, {
+    const pSize = getFishSizeForTier(this.pFish ? this.pFish.tier : 0, compactView);
+    drawAnimatedFish(ctx, this.pFish.id, p.anim, p.x - ox, p.y - oy, pSize, {
       biteSnap: p.biteSnap,
       hitFlash: p.hitFlash,
       shadowColor: "rgba(0, 12, 26, 0.55)",
@@ -869,7 +886,7 @@ export class OceanEngine {
     });
     if (this.store.state.show_title_overhead !== false) {
       const td = this.store.getTitleDef(this.store.state.equipped_title);
-      if (td) drawOverheadTitle(ctx, p.x - ox, p.y - oy - 64, td, this.t);
+      if (td) drawOverheadTitle(ctx, p.x - ox, p.y - oy - Math.round(pSize * 0.52) - 14, td, this.t, compactView ? 0.72 : 0.90);
     }
 
     // Shockwave Rings

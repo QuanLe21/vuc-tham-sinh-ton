@@ -1,6 +1,6 @@
 // Home Aquarium Lobby Renderer — Interactive 3-Fish Tank (Feed / Poke / Pet / Clean)
 // + Live Winged Overhead Title Banner + 2x2 Chest Grid + Top HUD!
-import { formatNum, formatDuration, MAX_CHEST_SLOTS, MAX_TANK_FISH, SLOT_LABELS } from "./economy.js?v=23";
+import { formatNum, formatDuration, MAX_CHEST_SLOTS, MAX_TANK_FISH, SLOT_LABELS } from "./economy.js?v=27";
 import { createFishAnimState, updateFishAnim, drawAnimatedFish, triggerTurn3D } from "./fish_animator.js?v=25";
 
 // Home Aquarium Tier-Based Sizing ONLY (Ocean Combat sizes stay untouched at 116 / 102 / 178!)
@@ -39,42 +39,53 @@ export function drawOverheadTitle(ctx, cx, cy, titleDef, timeSec = 0, scale = 1)
   if (scale !== 1) ctx.scale(scale, scale);
 
   if (im && im.complete && im.naturalWidth > 0) {
-    // All 64 t_XX.png are 360x102 with exact 260x44 inner pill centered at (180, 60)!
-    const drawW = 216;
-    const drawH = 61.2;
-    const anchorY = 60 / 102; // Align vertical center of inner capsule with (0, 0)
+    // All 64 Xianxia t_XX.png are 360x102 with exact 256x42 sword-plaque centered at (180, 61)!
+    const drawW = 228;
+    const drawH = 64.6;
+    const anchorY = 61 / 102;
 
-    // Subtle live animated rarity accents behind/around the crisp PNG banner
+    // Live Kiếm Hiệp Tu Tiên animated aura & floating sword-qi sparks around the overhead plaque
     if (q === "Huyền Thoại") {
-      const pulse = 0.72 + Math.sin(timeSec * 3.6) * 0.28;
-      const g = ctx.createRadialGradient(0, -4, 12, 0, -4, 108);
-      g.addColorStop(0, `rgba(255, 236, 132, ${(0.34 * pulse).toFixed(3)})`);
-      g.addColorStop(0.55, `rgba(116, 234, 255, ${(0.18 * pulse).toFixed(3)})`);
+      const pulse = 0.72 + Math.sin(timeSec * 3.8) * 0.28;
+      const g = ctx.createRadialGradient(0, -4, 12, 0, -4, 114);
+      g.addColorStop(0, `rgba(255, 228, 108, ${(0.38 * pulse).toFixed(3)})`);
+      g.addColorStop(0.55, `rgba(255, 138, 42, ${(0.20 * pulse).toFixed(3)})`);
       g.addColorStop(1, "rgba(0,0,0,0)");
       ctx.fillStyle = g;
       ctx.beginPath();
-      ctx.ellipse(0, -4, 106, 36, 0, 0, Math.PI * 2);
+      ctx.ellipse(0, -4, 112, 38, 0, 0, Math.PI * 2);
       ctx.fill();
-    } else if (q === "Sử Thi") {
-      // Twinkling violet/gold sparkle motes drifting around winged epic title
-      for (let i = 0; i < 3; i++) {
-        const ph = timeSec * 2.8 + i * 2.1;
-        const sx = Math.sin(ph) * 68;
-        const sy = -14 + Math.cos(ph * 1.4) * 10;
-        const alpha = 0.4 + Math.abs(Math.sin(ph * 1.7)) * 0.55;
-        ctx.fillStyle = i % 2 === 0 ? `rgba(255, 232, 136, ${alpha.toFixed(2)})` : `rgba(226, 152, 255, ${alpha.toFixed(2)})`;
+      // Orbiting golden celestial flame sparks
+      for (let i = 0; i < 4; i++) {
+        const ph = timeSec * 2.6 + i * 1.57;
+        const sx = Math.cos(ph) * 86;
+        const sy = -6 + Math.sin(ph * 1.5) * 16;
+        const al = 0.45 + Math.abs(Math.sin(ph * 1.9)) * 0.55;
+        ctx.fillStyle = i % 2 === 0 ? `rgba(255, 246, 178, ${al.toFixed(2)})` : `rgba(142, 244, 255, ${al.toFixed(2)})`;
         ctx.beginPath();
-        ctx.arc(sx, sy, 2.2, 0, Math.PI * 2);
+        ctx.arc(sx, sy, 2.3, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    } else if (q === "Sử Thi") {
+      // Drifting amethyst-gold sword-qi motes
+      for (let i = 0; i < 4; i++) {
+        const ph = timeSec * 2.9 + i * 1.65;
+        const sx = Math.sin(ph) * 78;
+        const sy = -12 + Math.cos(ph * 1.4) * 12;
+        const alpha = 0.42 + Math.abs(Math.sin(ph * 1.7)) * 0.55;
+        ctx.fillStyle = i % 2 === 0 ? `rgba(255, 232, 136, ${alpha.toFixed(2)})` : `rgba(222, 136, 255, ${alpha.toFixed(2)})`;
+        ctx.beginPath();
+        ctx.arc(sx, sy, 2.1, 0, Math.PI * 2);
         ctx.fill();
       }
     } else if (q === "Hiếm") {
-      // Gentle rising water bubble accent
-      const by = 10 - ((timeSec * 14) % 28);
-      ctx.fillStyle = "rgba(165, 248, 255, 0.35)";
-      ctx.strokeStyle = "rgba(218, 255, 255, 0.65)";
+      // Gentle rising spirit-jade qi pearls
+      const by = 10 - ((timeSec * 15) % 28);
+      ctx.fillStyle = "rgba(155, 252, 255, 0.38)";
+      ctx.strokeStyle = "rgba(218, 255, 255, 0.72)";
       ctx.lineWidth = 1;
       ctx.beginPath();
-      ctx.arc(62 + Math.sin(timeSec * 3) * 4, by, 2.8, 0, Math.PI * 2);
+      ctx.arc(68 + Math.sin(timeSec * 3.2) * 5, by, 2.8, 0, Math.PI * 2);
       ctx.fill();
       ctx.stroke();
     }
