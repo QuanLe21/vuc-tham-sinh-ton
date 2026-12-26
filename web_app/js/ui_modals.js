@@ -22,14 +22,14 @@ import {
   getResonanceTierInfo,
   formatNum,
   formatDuration,
-} from "./economy.js?v=20";
+} from "./economy.js?v=22";
 import {
   hasSpriteSheet,
   createFishAnimState,
   updateFishAnim,
   drawAnimatedFish,
   triggerTurn3D,
-} from "./fish_animator.js?v=20";
+} from "./fish_animator.js?v=22";
 
 const NAV_ICON_MAP = {
   "Cửa hàng": "assets/ui/icons/nav_shop.png?v=11",
@@ -2520,7 +2520,7 @@ export class ModalsController {
   }
 
   // =========================================================================
-  // 10. DANH HIỆU — 1-to-1 Image 5 (24 Designed Titles + Live Overhead Fish Preview!)
+  // 10. DANH HIỆU — 64 Uniform Overhead Fish Banners (NO Stacking!)
   // =========================================================================
   _renderTitles() {
     const allTitles = this.store.titleDefs;
@@ -2535,25 +2535,23 @@ export class ModalsController {
 
     const qRank = { "Huyền Thoại": 4, "Sử Thi": 3, "Hiếm": 2, "Thường": 1 };
     const qCss = { "Thường": "q-common", "Hiếm": "q-rare", "Sử Thi": "q-epic", "Huyền Thoại": "q-legend" };
-    const qIc = { "Thường": "🏆", "Hiếm": "💎", "Sử Thi": "⚡", "Huyền Thoại": "👑" };
 
     let list = allTitles.filter((t) => this.titleCat === "all" || t.cat === this.titleCat);
     if (this.titleSort === "quality") {
-      list = [...list].sort((a, b) => (qRank[b.quality] - qRank[a.quality]) || (this.store.isTitleUnlocked(b) - this.store.isTitleUnlocked(a)));
+      list = [...list].sort((a, b) => (qRank[b.quality] - qRank[a.quality]) || (this.store.isTitleUnlocked(b) - this.store.isTitleUnlocked(a)) || ((a.num || 0) - (b.num || 0)));
     } else if (this.titleSort === "unlocked") {
-      list = [...list].sort((a, b) => (this.store.isTitleUnlocked(b) - this.store.isTitleUnlocked(a)) || (qRank[b.quality] - qRank[a.quality]));
+      list = [...list].sort((a, b) => (this.store.isTitleUnlocked(b) - this.store.isTitleUnlocked(a)) || (qRank[b.quality] - qRank[a.quality]) || ((a.num || 0) - (b.num || 0)));
+    } else if (this.titleSort === "num") {
+      list = [...list].sort((a, b) => (a.num || 0) - (b.num || 0));
     }
 
     const cats = [
       { key: "all", lbl: `TẤT CẢ (${allTitles.length})` },
-      { key: "combat", lbl: "CHIẾN ĐẤU" },
-      { key: "explore", lbl: "KHÁM PHÁ" },
-      { key: "collect", lbl: "THU THẬP" },
-      { key: "special", lbl: "ĐẶC BIỆT" },
+      { key: "explore", lbl: "KHÁM PHÁ (16)" },
+      { key: "combat", lbl: "CHIẾN ĐẤU (16)" },
+      { key: "collect", lbl: "THU THẬP (16)" },
+      { key: "special", lbl: "ĐẶC BIỆT (16)" },
     ];
-
-    const pCls = qCss[prevDef.quality] || "q-common";
-    const pIc = qIc[prevDef.quality] || "🏆";
 
     this.bodyEl.innerHTML = `
       <div class="titles-v2-top">
@@ -2563,47 +2561,44 @@ export class ModalsController {
             <b style="color:#7fe4ff">${colPct}%</b>
           </div>
           <div class="quest-bar-track" style="height:8px"><div class="quest-bar-fill" style="width:${colPct}%"></div></div>
-          <div style="font-size:11.5px;color:#cde4f0">Đang đeo: <b style="color:#4ade80">${esc(eqDef.name)} (${esc(eqDef.bonus)})</b></div>
+          <div style="font-size:11.5px;color:#cde4f0">Đang kích hoạt duy nhất: <b style="color:#4ade80">${esc(eqDef.name)} (${esc(eqDef.bonus)})</b></div>
         </div>
 
         <div class="titles-filter-bar">
           ${cats.map((c) => `
-            <button type="button" class="bag-pill ${this.titleCat === c.key ? "active" : ""}" data-tcat="${c.key}" style="padding:5px 11px;font-size:11.5px">${c.lbl}</button>
+            <button type="button" class="bag-pill ${this.titleCat === c.key ? "active" : ""}" data-tcat="${c.key}" style="padding:5px 10px;font-size:11px">${c.lbl}</button>
           `).join("")}
           <select class="bag-sort-select" id="title-sort-sel">
             <option value="quality" ${this.titleSort === "quality" ? "selected" : ""}>Sắp xếp: Phẩm chất ▼</option>
             <option value="unlocked" ${this.titleSort === "unlocked" ? "selected" : ""}>Sắp xếp: Đã mở khóa</option>
+            <option value="num" ${this.titleSort === "num" ? "selected" : ""}>Sắp xếp: #01 → #64</option>
           </select>
         </div>
       </div>
 
       <div class="titles-v2-split">
-        <!-- Left: Live Overhead Preview on Player's Equipped Fish! -->
+        <!-- Left: Live Uniform Overhead PNG Sprite Preview on Player's Equipped Fish! -->
         <div class="section-card title-preview-col">
-          <div class="section-divider"><span>🐟 XEM TRƯỚC TRÊN CÁ CỦA BẠN</span></div>
+          <div class="section-divider"><span>🐟 XEM TRƯỚC TRÊN ĐẦU CÁ</span></div>
           <div class="title-fish-viewport">
-            <div class="overhead-banner-preview ${pCls} ${showOverhead ? "" : "dimmed"}">
-              <span class="ob-wing l"></span>
-              <span class="ob-txt">${pIc} ${esc(prevDef.name.toUpperCase())} ${pIc}</span>
-              <span class="ob-wing r"></span>
-            </div>
+            <img class="overhead-sprite-preview ${showOverhead ? "" : "dimmed"}" src="${prevDef.img}" alt="${esc(prevDef.name)}" />
             <img class="title-preview-fish" src="assets/fish/player/${fish.id}.png" alt="${esc(fish.name)}" />
-            <div class="tp-lv-pill">Cá của bạn (Lv.${this.store.state.level}) • ${esc(fish.name)}</div>
+            <div class="tp-lv-pill">Lv.${this.store.state.level} • ${esc(fish.name)} • <b style="color:#fde047">${esc(prevDef.bonus)}</b></div>
           </div>
-          <div class="title-ok-note">
-            ✓ Danh hiệu trang bị sẽ hiển thị trực tiếp trên đầu con cá của bạn khi bơi &amp; chiến đấu!
+          <div class="title-nostack-note">
+            ⚖ <b>Cân bằng:</b> Đeo danh hiệu nào <u>chỉ kích hoạt chỉ số của danh hiệu đó</u> (không buff cộng dồn).
           </div>
           <div class="title-toggle-row">
-            <span style="font-size:11.5px;color:#cde4f0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Đang hiển thị: <b style="color:#fde047">${esc(eqDef.name)}</b></span>
+            <span style="font-size:11.5px;color:#cde4f0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Đang đeo: <b style="color:#fde047">${esc(eqDef.name)}</b></span>
             <label style="display:inline-flex;align-items:center;gap:5px;font-size:11.5px;cursor:pointer;white-space:nowrap;color:#8ee4ff">
-              <input type="checkbox" id="chk-show-overhead" ${showOverhead ? "checked" : ""} /> Hiển thị trên đầu cá
+              <input type="checkbox" id="chk-show-overhead" ${showOverhead ? "checked" : ""} /> Hiện trên đầu cá
             </label>
           </div>
         </div>
 
-        <!-- Right: 3-Column Scrollable Grid of 24 Designed Titles -->
+        <!-- Right: 3-Column Scrollable Grid of ALL 64 Designed Uniform Titles -->
         <div class="section-card title-list-col">
-          <div class="section-divider"><span>DANH SÁCH DANH HIỆU (${list.length})</span></div>
+          <div class="section-divider"><span>DANH SÁCH 64 DANH HIỆU (${list.length}) • ĐỒNG KÍCH THƯỚC</span></div>
           <div class="titles-v2-grid">
             ${list.map((td) => {
               const unlocked = this.store.isTitleUnlocked(td);
@@ -2611,19 +2606,18 @@ export class ModalsController {
               const isPrev = td.name === prevDef.name;
               const qc = qCss[td.quality] || "q-common";
               return `
-                <div class="title-v2-card ${qc} ${isEq ? "equipped" : ""} ${isPrev ? "previewing" : ""} ${unlocked ? "" : "locked"}" data-tprev="${esc(td.name)}">
-                  <span class="tv2-qbadge ${qc}">${esc(td.quality)}</span>
+                <div class="title-v2-card v21 ${qc} ${isEq ? "equipped" : ""} ${isPrev ? "previewing" : ""} ${unlocked ? "" : "locked"}" data-tprev="${esc(td.name)}">
+                  <span class="tv2-qbadge ${qc}">#${String(td.num || 0).padStart(2, "0")} • ${esc(td.quality)}</span>
                   ${isEq ? `<span class="tv2-eqtag">ĐANG ĐEO</span>` : ""}
-                  <div class="tv2-top">
-                    <img class="tv2-crest" src="${td.img}" alt="" />
-                    <div class="tv2-info">
-                      <div class="tv2-name">${esc(td.name)}</div>
-                      <div class="tv2-bonus">${esc(td.bonus)}</div>
-                      <div class="tv2-desc">${esc(td.desc)}</div>
-                    </div>
+                  <div class="tv2-banner-wrap">
+                    <img class="tv2-banner-img" src="${td.img}" alt="${esc(td.name)}" loading="lazy" />
+                  </div>
+                  <div class="tv2-meta-line">
+                    <div class="tv2-bonus">${esc(td.bonus)}</div>
+                    <div class="tv2-desc">${esc(td.desc)}</div>
                   </div>
                   ${isEq
-                    ? `<button type="button" class="btn-gold full tv2-btn" disabled>ĐANG ĐEO</button>`
+                    ? `<button type="button" class="btn-gold full tv2-btn" disabled>ĐANG KÍCH HOẠT</button>`
                     : unlocked
                     ? `<button type="button" class="btn-cyan-gold full tv2-btn" data-tequip="${esc(td.name)}">TRANG BỊ</button>`
                     : `<button type="button" class="btn-equipped-muted tv2-btn" disabled>🔒 CHƯA MỞ</button>`}

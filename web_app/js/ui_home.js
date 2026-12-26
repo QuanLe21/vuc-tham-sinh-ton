@@ -1,100 +1,105 @@
 // Home Aquarium Lobby Renderer — Interactive 3-Fish Tank (Feed / Poke / Pet / Clean)
 // + Live Winged Overhead Title Banner + 2x2 Chest Grid + Top HUD!
-import { formatNum, formatDuration, MAX_CHEST_SLOTS, MAX_TANK_FISH } from "./economy.js?v=20";
-import { createFishAnimState, updateFishAnim, drawAnimatedFish, triggerTurn3D } from "./fish_animator.js?v=20";
+import { formatNum, formatDuration, MAX_CHEST_SLOTS, MAX_TANK_FISH, SLOT_LABELS } from "./economy.js?v=22";
+import { createFishAnimState, updateFishAnim, drawAnimatedFish, triggerTurn3D } from "./fish_animator.js?v=22";
 
-export const HOME_TANK_FISH_SIZE = 112;
-export const HOME_TANK_FISH_SIZE_COMPACT = 82;
+// Home Aquarium Tier-Based Sizing ONLY (Ocean Combat sizes stay untouched at 116 / 102 / 178!)
+export function getFishSizeForTier(tier, compact = false) {
+  const t = Math.max(0, Math.min(7, Number(tier) || 0));
+  return compact ? Math.round(52 + t * 9) : Math.round(74 + t * 13);
+}
+
+const titleImgCache = new Map();
+function getOverheadTitleImg(titleDef) {
+  if (!titleDef || !titleDef.img) return null;
+  const src = titleDef.img;
+  if (!titleImgCache.has(src)) {
+    const im = new Image();
+    im.decoding = "async";
+    im.src = src;
+    titleImgCache.set(src, im);
+  }
+  return titleImgCache.get(src);
+}
 
 function chestImgForTier(tier) {
   const t = Math.min(7, Math.max(1, Number(tier) || 1));
   return `assets/ui/chests/chest_b${t}.png?v=13`;
 }
 
+// UNIFORM OVERHEAD TITLE RENDERER (All 64 titles draw at EXACT identical sprite dimensions!)
 export function drawOverheadTitle(ctx, cx, cy, titleDef, timeSec = 0, scale = 1) {
   if (!titleDef || !titleDef.name) return;
-  const text = titleDef.name.toUpperCase();
   const q = titleDef.quality || "Thường";
-  const pal =
-    q === "Huyền Thoại"
-      ? { bg1: "#4d2c08", bg2: "#261203", rim: "#ffe77a", wing1: "#fff2a8", wing2: "#f59e0b", txt: "#fff4b8", glow: "rgba(255,218,74,0.75)", ic: "👑" }
-      : q === "Sử Thi"
-      ? { bg1: "#3b175c", bg2: "#1b092d", rim: "#dfa1ff", wing1: "#f3d4ff", wing2: "#a855f7", txt: "#f6e0ff", glow: "rgba(192,110,255,0.7)", ic: "⚡" }
-      : q === "Hiếm"
-      ? { bg1: "#113e59", bg2: "#072030", rim: "#72e8ff", wing1: "#d6faff", wing2: "#22b8cf", txt: "#dcfaff", glow: "rgba(75,232,255,0.65)", ic: "💎" }
-      : { bg1: "#3a2a14", bg2: "#1f1508", rim: "#e8bd6a", wing1: "#ffe7a8", wing2: "#c28428", txt: "#fff2d0", glow: "rgba(240,192,90,0.55)", ic: "🏆" };
+  const im = getOverheadTitleImg(titleDef);
+  const bob = Math.sin(timeSec * 3.1) * 2.0;
 
   ctx.save();
-  const bob = Math.sin(timeSec * 3.1) * 2.2;
   ctx.translate(cx, cy + bob);
   if (scale !== 1) ctx.scale(scale, scale);
 
-  ctx.font = '800 12px "KanitGame", "Segoe UI", sans-serif';
-  const tw = ctx.measureText(text).width;
-  const padX = 24;
-  const boxW = Math.max(108, tw + padX * 2);
-  const boxH = 24;
+  if (im && im.complete && im.naturalWidth > 0) {
+    // All 64 t_XX.png are 360x102 with exact 260x44 inner pill centered at (180, 60)!
+    const drawW = 216;
+    const drawH = 61.2;
+    const anchorY = 60 / 102; // Align vertical center of inner capsule with (0, 0)
 
-  ctx.shadowColor = pal.glow;
-  ctx.shadowBlur = 10;
+    // Subtle live animated rarity accents behind/around the crisp PNG banner
+    if (q === "Huyền Thoại") {
+      const pulse = 0.72 + Math.sin(timeSec * 3.6) * 0.28;
+      const g = ctx.createRadialGradient(0, -4, 12, 0, -4, 108);
+      g.addColorStop(0, `rgba(255, 236, 132, ${(0.34 * pulse).toFixed(3)})`);
+      g.addColorStop(0.55, `rgba(116, 234, 255, ${(0.18 * pulse).toFixed(3)})`);
+      g.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.ellipse(0, -4, 106, 36, 0, 0, Math.PI * 2);
+      ctx.fill();
+    } else if (q === "Sử Thi") {
+      // Twinkling violet/gold sparkle motes drifting around winged epic title
+      for (let i = 0; i < 3; i++) {
+        const ph = timeSec * 2.8 + i * 2.1;
+        const sx = Math.sin(ph) * 68;
+        const sy = -14 + Math.cos(ph * 1.4) * 10;
+        const alpha = 0.4 + Math.abs(Math.sin(ph * 1.7)) * 0.55;
+        ctx.fillStyle = i % 2 === 0 ? `rgba(255, 232, 136, ${alpha.toFixed(2)})` : `rgba(226, 152, 255, ${alpha.toFixed(2)})`;
+        ctx.beginPath();
+        ctx.arc(sx, sy, 2.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    } else if (q === "Hiếm") {
+      // Gentle rising water bubble accent
+      const by = 10 - ((timeSec * 14) % 28);
+      ctx.fillStyle = "rgba(165, 248, 255, 0.35)";
+      ctx.strokeStyle = "rgba(218, 255, 255, 0.65)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.arc(62 + Math.sin(timeSec * 3) * 4, by, 2.8, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+    }
 
-  // Ornate swept wings on left & right of banner
-  for (const dir of [-1, 1]) {
-    ctx.save();
-    ctx.translate(dir * (boxW * 0.5 - 3), 0);
-    ctx.scale(dir, 1);
-    const wg = ctx.createLinearGradient(0, -10, 22, 8);
-    wg.addColorStop(0, pal.wing1);
-    wg.addColorStop(1, pal.wing2);
-    ctx.fillStyle = wg;
-    ctx.beginPath();
-    ctx.moveTo(0, -5);
-    ctx.quadraticCurveTo(14, -14, 23, -10);
-    ctx.quadraticCurveTo(17, -2, 19, 1);
-    ctx.quadraticCurveTo(12, 4, 15, 7);
-    ctx.quadraticCurveTo(6, 7, 0, 5);
-    ctx.closePath();
-    ctx.fill();
+    ctx.drawImage(im, -drawW * 0.5, -drawH * anchorY, drawW, drawH);
     ctx.restore();
+    return;
   }
 
-  // Main hexagonal plaque
-  const grad = ctx.createLinearGradient(0, -boxH / 2, 0, boxH / 2);
-  grad.addColorStop(0, pal.bg1);
-  grad.addColorStop(1, pal.bg2);
-  ctx.fillStyle = grad;
-  ctx.strokeStyle = pal.rim;
+  // Minimal fallback while image loads
+  const text = titleDef.name;
+  ctx.font = '700 11px "KanitGame", "Segoe UI", sans-serif';
+  const boxW = 148;
+  const boxH = 24;
+  ctx.fillStyle = q === "Huyền Thoại" ? "#925c0b" : q === "Sử Thi" ? "#4b2273" : q === "Hiếm" ? "#0d576c" : "#102838";
+  ctx.strokeStyle = q === "Huyền Thoại" ? "#ffe77a" : q === "Sử Thi" ? "#dfa1ff" : q === "Hiếm" ? "#6ef0ff" : "#caa059";
   ctx.lineWidth = 1.8;
-  const hw = boxW / 2;
-  const hh = boxH / 2;
   ctx.beginPath();
-  ctx.moveTo(-hw + 8, -hh);
-  ctx.lineTo(hw - 8, -hh);
-  ctx.lineTo(hw, 0);
-  ctx.lineTo(hw - 8, hh);
-  ctx.lineTo(-hw + 8, hh);
-  ctx.lineTo(-hw, 0);
-  ctx.closePath();
+  ctx.roundRect(-boxW / 2, -boxH / 2, boxW, boxH, 12);
   ctx.fill();
   ctx.stroke();
-
-  // Top center crown diamond jewel
-  ctx.fillStyle = pal.wing1;
-  ctx.beginPath();
-  ctx.moveTo(0, -hh - 5);
-  ctx.lineTo(5, -hh);
-  ctx.lineTo(0, -hh + 4);
-  ctx.lineTo(-5, -hh);
-  ctx.closePath();
-  ctx.fill();
-
-  // Crisp title text with twin icons
-  ctx.shadowBlur = 3;
-  ctx.shadowColor = "rgba(0,0,0,0.95)";
-  ctx.fillStyle = pal.txt;
+  ctx.fillStyle = "#fff8dc";
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
-  ctx.fillText(`${pal.ic} ${text} ${pal.ic}`, 0, 0.5);
+  ctx.fillText(text, 0, 0.5);
   ctx.restore();
 }
 
@@ -142,16 +147,26 @@ export class HomeUI {
     this.fxParticles = []; // hearts, sparkles, splash bubbles, floating text
     this.ripples = [];     // expanding poke water rings
     this.cleanWave = 0;    // 0..1 sweeping sparkle wave
+    this.inspectedFishId = null; // null => follow selected_fish
+    this.showFishStatsPill = true;
+    this.chestAnimating = false;
+    this.chestRevealTimer = null;
     this.t = 0;
     this.active = true;
 
     this._syncCanvasSize();
     this._bindTankControls();
+    this._bindChestOverlays();
     this._syncSwimmers();
   }
 
+  getSwimmerDrawSize(sw) {
+    const fdef = sw ? this.store.playerById.get(sw.id) : this.store.getSelectedFish();
+    return getFishSizeForTier(fdef ? fdef.tier : 0, this.viewW < 460);
+  }
+
   getTankFishSize() {
-    return this.viewW < 460 ? HOME_TANK_FISH_SIZE_COMPACT : HOME_TANK_FISH_SIZE;
+    return this.getSwimmerDrawSize(null);
   }
 
   getTankBounds() {
@@ -191,7 +206,22 @@ export class HomeUI {
       pickerPop.onclick = (e) => { if (e.target === pickerPop) pickerPop.classList.add("hidden"); };
     }
 
-    // Direct tap/click on ANY swimming fish inside the aquarium pokes & interacts with it!
+    const hidePillBtn = document.getElementById("btn-hide-fish-pill");
+    const showPillBtn = document.getElementById("btn-show-fish-pill");
+    if (hidePillBtn) {
+      hidePillBtn.onclick = () => {
+        this.showFishStatsPill = false;
+        this.renderFishStatsPill();
+      };
+    }
+    if (showPillBtn) {
+      showPillBtn.onclick = () => {
+        this.showFishStatsPill = true;
+        this.renderFishStatsPill();
+      };
+    }
+
+    // Direct tap/click on ANY swimming fish inside the aquarium selects its stats pill & pokes it!
     if (this.canvas) {
       this.canvas.style.cursor = "pointer";
       this.canvas.addEventListener("pointerdown", (e) => {
@@ -203,18 +233,160 @@ export class HomeUI {
     }
   }
 
-  _handleTankCanvasTap(x, y) {
-    const fSize = this.getTankFishSize();
-    const { minX, maxX, minY, maxY } = this.getTankBounds();
-    // Find closest swimmer within uniform fish hit radius
-    let hit = null;
-    let bestD = Math.max(52, fSize * 0.62);
-    for (const sw of this.swimmers) {
-      const d = Math.hypot(sw.x - x, sw.y - y);
-      if (d < bestD) { bestD = d; hit = sw; }
+  _bindChestOverlays() {
+    const dlg = document.getElementById("chest-dialog-overlay");
+    const cancelBtn = document.getElementById("cd-btn-cancel");
+    const rev = document.getElementById("chest-reveal-overlay");
+    const doneBtn = document.getElementById("cr-btn-done");
+
+    if (cancelBtn && dlg) cancelBtn.onclick = () => dlg.classList.add("hidden");
+    if (dlg) dlg.onclick = (e) => { if (e.target === dlg) dlg.classList.add("hidden"); };
+    if (doneBtn && rev) {
+      doneBtn.onclick = () => {
+        rev.classList.add("hidden");
+        const stage = document.getElementById("chest-anim-stage");
+        if (stage) stage.classList.remove("phase-opening", "phase-revealed");
+        this.chestAnimating = false;
+      };
     }
-    this.ripples.push({ x, y, r: 8, maxR: fSize * 0.68, life: 1, col: "rgba(110, 240, 255, 0.85)" });
+  }
+
+  openChestConfirm(action, slotIdx) {
+    if (this.chestAnimating) return;
+    const sl = this.store.state.chest_slots[slotIdx];
+    if (!sl || !sl.tier) return;
+    const dlg = document.getElementById("chest-dialog-overlay");
+    const titleEl = document.getElementById("cd-title");
+    const imgEl = document.getElementById("cd-chest-img");
+    const msgEl = document.getElementById("cd-msg");
+    const subEl = document.getElementById("cd-sub");
+    const okBtn = document.getElementById("cd-btn-ok");
+    if (!dlg || !okBtn) return;
+
+    const tier = sl.tier;
+    const tc = this.store.getTierColor(tier);
+    const openSec = this.store.getChestOpenSec(tier);
+    if (imgEl) imgEl.src = chestImgForTier(tier);
+
+    if (action === "start") {
+      if (titleEl) { titleEl.textContent = `BẮT ĐẦU MỞ RƯƠNG BẬC ${tier}`; titleEl.style.color = tc; }
+      if (msgEl) msgEl.textContent = `Bạn có muốn mở Rương Bậc ${tier} không?`;
+      if (subEl) subEl.textContent = `Thời gian chạy: ${formatDuration(openSec)} (mỗi lần chỉ mở 1 rương)`;
+      okBtn.textContent = "BẮT ĐẦU MỞ";
+      okBtn.className = "btn-gold full";
+      okBtn.onclick = () => {
+        dlg.classList.add("hidden");
+        const res = this.store.startOpeningChest(slotIdx);
+        this.onToast(res.msg);
+      };
+    } else {
+      if (titleEl) { titleEl.textContent = `XÁC NHẬN MỞ RƯƠNG BẬC ${tier}`; titleEl.style.color = "#6ef0ff"; }
+      if (msgEl) msgEl.textContent = `Rương Bậc ${tier} đã chạy xong thời gian! Xác nhận mở để nhận thưởng?`;
+      if (subEl) subEl.textContent = "Nhận ngẫu nhiên Vàng, Đá Đúc & Trang Bị cùng bậc!";
+      okBtn.textContent = "XÁC NHẬN MỞ";
+      okBtn.className = "btn-cyan full";
+      okBtn.onclick = () => {
+        dlg.classList.add("hidden");
+        this.playChestOpenSequence(slotIdx);
+      };
+    }
+    dlg.classList.remove("hidden");
+  }
+
+  playChestOpenSequence(slotIdx, claimedRes = null) {
+    if (this.chestAnimating) return;
+    const res = claimedRes || this.store.claimChest(slotIdx);
+    if (!res || !res.ok) {
+      if (res && res.msg) this.onToast(res.msg);
+      return;
+    }
+
+    const rev = document.getElementById("chest-reveal-overlay");
+    const stage = document.getElementById("chest-anim-stage");
+    const sprite = document.getElementById("cr-chest-sprite");
+    const statusLbl = document.getElementById("cr-status-lbl");
+    const lootTitle = document.getElementById("cr-loot-title");
+    const lootList = document.getElementById("cr-loot-list");
+    if (!rev || !stage || !lootList) {
+      this.onToast(res.msg);
+      return;
+    }
+
+    this.chestAnimating = true;
+    const tier = res.tier || 1;
+    const tc = this.store.getTierColor(tier);
+    if (sprite) sprite.src = chestImgForTier(tier);
+    stage.style.setProperty("--chest-glow-col", tc);
+    if (statusLbl) statusLbl.textContent = `ĐANG MỞ RƯƠNG BẬC ${tier}...`;
+    if (lootTitle) {
+      lootTitle.textContent = `🎉 PHẦN THƯỞNG RƯƠNG BẬC ${tier}`;
+      lootTitle.style.color = tc;
+    }
+
+    // Build rich staggered loot item list!
+    const items = [];
+    items.push(`
+      <div class="cr-loot-item" style="animation-delay:0.06s;border-color:#d4a74a">
+        <div class="cr-item-ic"><img src="assets/ui/cur_gold_coin.svg" alt="Vàng" /></div>
+        <div class="cr-item-info">
+          <div class="cr-item-name" style="color:#fde047">+${formatNum(res.goldGain)} Vàng</div>
+          <div class="cr-item-sub">Tiền tệ cường hóa &amp; nâng cấp</div>
+        </div>
+      </div>
+    `);
+    items.push(`
+      <div class="cr-loot-item" style="animation-delay:0.16s;border-color:${tc}">
+        <div class="cr-item-ic"><img src="assets/ui/stones/stone_b${tier}.png?v=13" alt="Đá B${tier}" /></div>
+        <div class="cr-item-info">
+          <div class="cr-item-name" style="color:${tc}">+${formatNum(res.stoneGain)} Đá Hải Tinh Bậc ${tier}</div>
+          <div class="cr-item-sub">Dùng ghép đá (10→1) hoặc đúc đồ (50→1)</div>
+        </div>
+      </div>
+    `);
+    if (res.dropped) {
+      const p = res.dropped;
+      const s = res.droppedSet || this.store.setById.get(p.setId);
+      const ptc = this.store.getTierColor(p.tier);
+      items.push(`
+        <div class="cr-loot-item highlight" style="animation-delay:0.28s;border-color:${ptc}">
+          <div class="cr-item-ic"><img src="${p.img}?v=11" alt="${p.name}" /></div>
+          <div class="cr-item-info">
+            <div class="cr-item-name" style="color:${ptc}">${p.name}</div>
+            <div class="cr-item-sub">Bậc ${p.tier} • ${SLOT_LABELS[p.slot] || p.slot} • <b style="color:${s?.color || "#fde047"}">${s ? `Set ${s.setCode}: ${s.name}` : ""}</b> • PR +${formatNum(p.power)}</div>
+          </div>
+        </div>
+      `);
+    }
+    lootList.innerHTML = items.join("");
+
+    // Reset & trigger shake + glow ramp animation!
+    stage.classList.remove("phase-opening", "phase-revealed");
+    rev.classList.remove("hidden");
+    void stage.offsetWidth; // Force CSS reflow so keyframes replay cleanly every time
+    stage.classList.add("phase-opening");
+
+    clearTimeout(this.chestRevealTimer);
+    this.chestRevealTimer = setTimeout(() => {
+      stage.classList.remove("phase-opening");
+      stage.classList.add("phase-revealed");
+      if (this.store.audio) this.store.audio.playSfx("levelup");
+    }, 1350);
+  }
+
+  _handleTankCanvasTap(x, y) {
+    const { minX, maxX, minY, maxY } = this.getTankBounds();
+    // Find closest swimmer using each fish's real tier-scaled hit radius!
+    let hit = null;
+    let bestD = Infinity;
+    for (const sw of this.swimmers) {
+      const swSize = this.getSwimmerDrawSize(sw);
+      const hitR = Math.max(46, swSize * 0.58);
+      const d = Math.hypot(sw.x - x, sw.y - y);
+      if (d < hitR && d < bestD) { bestD = d; hit = sw; }
+    }
+    this.ripples.push({ x, y, r: 8, maxR: 64, life: 1, col: "rgba(110, 240, 255, 0.85)" });
     if (hit) {
+      this.inspectFish(hit.id);
       this._pokeSwimmer(hit);
     } else {
       // Gently lure fish toward tapped ripple!
@@ -225,9 +397,15 @@ export class HomeUI {
     }
   }
 
+  inspectFish(fishId) {
+    this.inspectedFishId = fishId;
+    this.showFishStatsPill = true;
+    this.renderFishStatsPill();
+  }
+
   _pokeSwimmer(sw) {
     const { minX, maxX, minY, maxY } = this.getTankBounds();
-    const fSize = this.getTankFishSize();
+    const fSize = this.getSwimmerDrawSize(sw);
     const fdef = this.store.playerById.get(sw.id);
     const res = this.store.pokeTankFish(fdef ? fdef.name : "");
     sw.pokeTimer = 0.72;
@@ -449,14 +627,16 @@ export class HomeUI {
       if (fid) {
         const f = this.store.playerById.get(fid);
         const card = document.createElement("div");
-        card.className = `tank-slot-card ${i === 0 ? "main" : ""}`;
-        card.title = i === 0 ? `Cá chính: ${f?.name || fid}` : `Cá đồng hành: ${f?.name || fid} (Nhấn vào cá để chọc!)`;
+        const activeInspectId = this._resolveInspectedFishId();
+        card.className = `tank-slot-card ${i === 0 ? "main" : ""} ${fid === activeInspectId && this.showFishStatsPill ? "inspected" : ""}`;
+        card.title = i === 0 ? `Cá chính: ${f?.name || fid} (Nhấn để xem thông số!)` : `Cá đồng hành: ${f?.name || fid} (Nhấn để xem thông số!)`;
         card.innerHTML = `
           <img src="assets/fish/player/${fid}.png" alt="" />
           <span class="ts-tier" style="color:${this.store.getTierColor(f?.tier || 0)}">B${f?.tier || 0}</span>
           ${i > 0 ? `<button class="ts-rem-btn" type="button" title="Đưa khỏi bể">✕</button>` : ""}
         `;
         card.onclick = () => {
+          this.inspectFish(fid);
           const sw = this.swimmers.find((s) => s.id === fid);
           if (sw) this._pokeSwimmer(sw);
         };
@@ -528,10 +708,60 @@ export class HomeUI {
     }
   }
 
+  _resolveInspectedFishId() {
+    const inTank = this.store.getTankFishIds();
+    if (this.inspectedFishId && inTank.includes(this.inspectedFishId)) return this.inspectedFishId;
+    return this.store.state.selected_fish || inTank[0] || "P0-01";
+  }
+
+  renderFishStatsPill() {
+    const pillEl = document.getElementById("aq-fish-pill");
+    const showBtn = document.getElementById("btn-show-fish-pill");
+    const roleEl = document.getElementById("hud-fish-role");
+    const nameEl = document.getElementById("hud-fish-name");
+    const statsEl = document.getElementById("hud-fish-stats");
+    const passiveEl = document.getElementById("hud-fish-passive");
+
+    if (pillEl) pillEl.classList.toggle("hidden", !this.showFishStatsPill);
+    if (showBtn) showBtn.classList.toggle("hidden", this.showFishStatsPill);
+    if (passiveEl) passiveEl.classList.toggle("hidden", !this.showFishStatsPill);
+
+    const fid = this._resolveInspectedFishId();
+    const info = this.store.getFishInspectStats(fid);
+    const fish = info.fish;
+    if (roleEl) {
+      roleEl.textContent = info.roleLabel;
+      roleEl.className = `aq-fish-role ${info.isMain ? "main" : "buddy"}`;
+    }
+    if (nameEl) {
+      nameEl.textContent = `${fish.name} (Bậc ${fish.tier})`;
+      nameEl.style.color = this.store.getTierColor(fish.tier);
+    }
+    if (statsEl) {
+      if (info.isMain) {
+        statsEl.textContent =
+          `Lực chiến ${formatNum(info.power)} • HP ${formatNum(info.hp)} • ATK ${formatNum(info.atk)} • DEF ${formatNum(info.def)} • CH ${info.minStar}★ (+${info.resPct}%)`;
+      } else {
+        statsEl.textContent =
+          `Lực chiến ${formatNum(info.power)} • HP ${formatNum(info.hp)} • ATK ${formatNum(info.atk)} • DEF ${formatNum(info.def)} • Tốc ${info.spd} • CRIT ${info.crit}%`;
+      }
+    }
+    if (passiveEl) {
+      passiveEl.textContent = `Nội tại — ${fish.passiveName}: ${fish.passiveDesc}`;
+    }
+
+    // Sync active highlight inside Tank Dock cards
+    const listEl = document.getElementById("tank-slot-list");
+    if (listEl) {
+      const ids = this.store.getTankFishIds();
+      listEl.querySelectorAll(".tank-slot-card").forEach((card, idx) => {
+        card.classList.toggle("inspected", this.showFishStatsPill && ids[idx] === fid);
+      });
+    }
+  }
+
   renderHud() {
     const st = this.store.state;
-    const eff = this.store.getEffectiveStats();
-    const fish = this.store.getSelectedFish();
     const expRow = this.store.data.expTable[st.level] || { expToNext: st.level * 220 };
     const pct = Math.min(100, Math.max(4, Math.round((st.exp / Math.max(1, expRow.expToNext || 200)) * 100)));
 
@@ -552,14 +782,7 @@ export class HomeUI {
       avWrap.className = `avatar-ring ${fr.cssClass}`;
     }
 
-    const nameEl = document.getElementById("hud-fish-name");
-    nameEl.textContent = `${fish.name} (Bậc ${fish.tier})`;
-    nameEl.style.color = this.store.getTierColor(fish.tier);
-    document.getElementById("hud-fish-stats").textContent =
-      `Lực chiến ${formatNum(eff.power)} • HP ${formatNum(eff.hp)} • ATK ${formatNum(eff.atk)} • DEF ${formatNum(eff.def)} • Cộng hưởng ${eff.minStar} Sao (+${eff.resPct}%)`;
-    document.getElementById("hud-fish-passive").textContent =
-      `Nội tại — ${fish.passiveName}: ${fish.passiveDesc}`;
-
+    this.renderFishStatsPill();
     this.renderTankDock();
   }
 
@@ -595,10 +818,7 @@ export class HomeUI {
       `;
 
       if (readyClaim) {
-        const doClaim = () => {
-          const res = this.store.claimChest(i);
-          this.onToast(res.msg);
-        };
+        const doClaim = () => this.openChestConfirm("claim", i);
         card.onclick = doClaim;
         const btn = document.createElement("button");
         btn.className = "btn-cyan full";
@@ -619,7 +839,8 @@ export class HomeUI {
         skipBtn.onclick = (e) => {
           e.stopPropagation();
           const res = this.store.skipChestWithGems(i);
-          this.onToast(res.msg);
+          if (res.ok) this.playChestOpenSequence(i, res);
+          else this.onToast(res.msg);
         };
         card.onclick = () => this.onToast(`Rương B${tier} đang chạy thời gian — còn ${formatDuration(rem)}!`);
         row.appendChild(clock);
@@ -627,15 +848,12 @@ export class HomeUI {
         card.appendChild(row);
       } else {
         const openSec = this.store.getChestOpenSec(tier);
-        const doStart = () => {
-          const res = this.store.startOpeningChest(i);
-          this.onToast(res.msg);
-        };
+        const doStart = () => this.openChestConfirm("start", i);
         card.onclick = doStart;
         const btn = document.createElement("button");
         btn.className = "chest-timer-btn";
         btn.innerHTML = `<span>${formatDuration(openSec)}</span>`;
-        btn.title = "Nhấn để bắt đầu chạy thời gian mở rương";
+        btn.title = "Nhấn để hỏi xác nhận mở rương";
         btn.onclick = (e) => { e.stopPropagation(); doStart(); };
         card.appendChild(btn);
       }
@@ -651,7 +869,7 @@ export class HomeUI {
     const w = this.viewW;
     const h = this.viewH;
     const { minX, maxX, minY, maxY, compact } = this.getTankBounds();
-    const drawSize = this.getTankFishSize(); // UNIFORM crisp size for ALL 1–3 fish in the tank!
+    const activeInspectId = this._resolveInspectedFishId();
 
     if (this.bgImg.complete && this.bgImg.naturalWidth > 0) {
       // Aspect-preserving COVER crop so background never stretches on tall phones or wide screens!
@@ -747,6 +965,7 @@ export class HomeUI {
     // Sort so companions draw behind main fish
     const ordered = [...this.swimmers].sort((a, b) => (a.isMain ? 1 : 0) - (b.isMain ? 1 : 0));
     for (const sw of ordered) {
+      const drawSize = this.getSwimmerDrawSize(sw); // Tier-based size in Home Aquarium ONLY!
       if (sw.pokeTimer > 0) sw.pokeTimer = Math.max(0, sw.pokeTimer - dt);
       if (sw.happyTimer > 0) sw.happyTimer = Math.max(0, sw.happyTimer - dt);
       if (sw.glideTimer > 0) sw.glideTimer = Math.max(0, sw.glideTimer - dt);
@@ -863,9 +1082,22 @@ export class HomeUI {
         }
       );
 
-      // Winged Overhead Title Banner floating right above the Main Fish's head!
+      // Subtle glowing selection halo around currently inspected fish (when stats pill is visible & >1 fish in tank)
+      if (this.showFishStatsPill && this.swimmers.length > 1 && sw.id === activeInspectId) {
+        ctx.save();
+        const sp = 1 + Math.sin(this.t * 4.2) * 0.06;
+        ctx.strokeStyle = "rgba(110, 240, 255, 0.85)";
+        ctx.lineWidth = 2;
+        ctx.setLineDash([6, 4]);
+        ctx.beginPath();
+        ctx.ellipse(sw.x, sw.y, drawSize * 0.56 * sp, drawSize * 0.42 * sp, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Winged Overhead Title Banner (uniform size across ALL 64 titles!) floating above the Main Fish!
       if (sw.isMain && activeTitle) {
-        drawOverheadTitle(ctx, sw.x, sw.y - drawSize * 0.50 - 8, activeTitle, this.t, compact ? 0.78 : 0.92);
+        drawOverheadTitle(ctx, sw.x, sw.y - drawSize * 0.52 - 12, activeTitle, this.t, compact ? 0.72 : 0.90);
       }
     }
 

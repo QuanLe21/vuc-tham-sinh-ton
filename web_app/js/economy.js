@@ -233,34 +233,77 @@ export class GameStore {
       { id: "m_v2_equip", title: "Cập Nhật 168 Trang Bị & 28 Huy Hiệu Set", body: "Tặng thêm 1 Rương Bậc 2 và 10 Đá Bậc 1 để trải nghiệm bộ trang bị mới!", gold: 6000, gems: 40, stones1: 10 },
     ];
     this.titleDefs = [
-      // CHIẾN ĐẤU (Combat — 6 titles)
-      { id: "t_01", name: "Thợ Săn Tân Thủ", cat: "combat", quality: "Thường", bonus: "+3% HP", desc: "Hoàn thành chuyến đi săn đầu tiên.", img: "assets/ui/titles/title_01.png?v=13", defaultUnlocked: true },
-      { id: "t_02", name: "Kẻ Phá Rạn", cat: "combat", quality: "Thường", bonus: "+4% ATK", desc: "Hạ gục Boss Canh Rương Bậc 1.", img: "assets/ui/titles/title_02.png?v=13", defaultUnlocked: true },
-      { id: "t_03", name: "Sát Thủ Đại Dương", cat: "combat", quality: "Sử Thi", bonus: "+7% Xuyên Giáp", desc: "Hạ gục 50 Boss Đại Dương Bậc 3+.", img: "assets/ui/titles/title_08.png?v=13", defaultUnlocked: true },
-      { id: "t_04", name: "Bá Chủ San Hô", cat: "combat", quality: "Hiếm", bonus: "+5% DEF", desc: "Đạt cộng hưởng 6 ô 3 Sao.", img: "assets/ui/titles/title_03.png?v=13", defaultUnlocked: true },
-      { id: "t_05", name: "Chiến Thần Cắn Trộm", cat: "combat", quality: "Hiếm", bonus: "+6% ST Đuôi", desc: "Tấn công từ phía sau 100 lần.", img: "assets/ui/guild/guild_07.png?v=13", reqKills: 30 },
-      { id: "t_06", name: "Đồ Tể Vực Thẳm", cat: "combat", quality: "Sử Thi", bonus: "+9% ATK Boss", desc: "Hạ gục 5 Boss Canh Rương khác nhau.", img: "assets/ui/guild/guild_09.png?v=13", reqBosses: 5 },
-      // KHÁM PHÁ (Explore — 6 titles)
-      { id: "t_07", name: "Thợ Săn Vực Sâu", cat: "explore", quality: "Hiếm", bonus: "+6% CRIT", desc: "Chạm độ sâu 2,500m dưới vực thẳm.", img: "assets/ui/titles/title_04.png?v=13", defaultUnlocked: true },
-      { id: "t_08", name: "Kẻ Chinh Phục Hầm Ngục", cat: "explore", quality: "Hiếm", bonus: "+5% Tốc Độ", desc: "Khám phá hầm ngục bí ẩn tầng sâu.", img: "assets/ui/guild/guild_05.png?v=13", reqDepth: 800 },
-      { id: "t_09", name: "Bá Chủ Hang Hải Tặc", cat: "explore", quality: "Sử Thi", bonus: "+6% Tốc Độ Đánh", desc: "Vượt ải Hang Hải Tặc Bậc 6.", img: "assets/ui/titles/title_10.png?v=13", reqDepth: 2200 },
-      { id: "t_10", name: "Kẻ Cưỡi Sóng Thần", cat: "explore", quality: "Sử Thi", bonus: "+8% Né Tránh", desc: "Chạm độ sâu 3,200m an toàn trở về.", img: "assets/ui/guild/guild_06.png?v=13", reqDepth: 3200 },
-      { id: "t_11", name: "Thống Trị Vực Thẳm", cat: "explore", quality: "Huyền Thoại", bonus: "+10% Sát Thương Boss", desc: "Đạt độ sâu 3,800m & hạ Leviathan.", img: "assets/ui/titles/title_11.png?v=13", reqDepth: 3800 },
-      { id: "t_12", name: "Nhà Thám Hiểm Hải Dương", cat: "explore", quality: "Thường", bonus: "+4% EXP", desc: "Bơi qua 4 tầng biển sâu khác nhau.", img: "assets/ui/guild/guild_13.png?v=13", defaultUnlocked: true },
-      // THU THẬP (Collect — 6 titles)
-      { id: "t_13", name: "Ngư Thủ Lão Luyện", cat: "collect", quality: "Hiếm", bonus: "+5% Tỉ lệ Rơi Đá", desc: "Sưu tập đa dạng các loài cá biển.", img: "assets/ui/titles/title_07.png?v=13", defaultUnlocked: true },
-      { id: "t_14", name: "Kẻ Săn Kho Báu", cat: "collect", quality: "Hiếm", bonus: "+8% Nhận Vàng", desc: "Mở Rương Báu Đại Dương tại Hồ riêng.", img: "assets/ui/titles/title_09.png?v=13", defaultUnlocked: true },
-      { id: "t_15", name: "Triệu Phú San Hô", cat: "collect", quality: "Hiếm", bonus: "+6% Vàng Săn", desc: "Tích lũy trên 50,000 Vàng.", img: "assets/ui/guild/guild_10.png?v=13", reqGold: 50000 },
-      { id: "t_16", name: "Chúa Tể Lôi Vương", cat: "collect", quality: "Sử Thi", bonus: "+8% Lực Chiến", desc: "Sở hữu trọn bộ 6 món Set Bậc 5+.", img: "assets/ui/titles/title_05.png?v=13", defaultUnlocked: true },
-      { id: "t_17", name: "Người Gác Sao Biển", cat: "collect", quality: "Sử Thi", bonus: "+10% May Mắn", desc: "Thu thập 60 Sao Biển dưới đáy biển.", img: "assets/ui/guild/guild_14.png?v=13", reqStarfish: 60 },
-      { id: "t_18", name: "Bậc Thầy Rèn Cổ Đại", cat: "collect", quality: "Sử Thi", bonus: "+5% Tỉ lệ Đập Sao", desc: "Đạt cộng hưởng 6 ô từ +9 Sao trở lên.", img: "assets/ui/guild/guild_15.png?v=13", reqResStar: 9 },
-      // ĐẶC BIỆT (Special — 6 titles)
-      { id: "t_19", name: "Hải Vương Tối Cao", cat: "special", quality: "Huyền Thoại", bonus: "+12% Toàn Chỉ Số", desc: "Sở hữu cá Bậc 7 & cộng hưởng 12 Sao.", img: "assets/ui/titles/title_06.png?v=13", defaultUnlocked: true },
-      { id: "t_20", name: "Thần Biển Khải Hoàn", cat: "special", quality: "Huyền Thoại", bonus: "+15% HP & ATK", desc: "Đạt cộng hưởng 6 ô 15 Sao tối cao.", img: "assets/ui/titles/title_12.png?v=13", reqResStar: 15 },
-      { id: "t_21", name: "Long Vương Đại Dương", cat: "special", quality: "Huyền Thoại", bonus: "+14% Lực Chiến", desc: "Triệu hồi Thủy Hoàng Giao Long Bậc 7.", img: "assets/ui/guild/guild_03.png?v=13", reqFish: "P7-03" },
-      { id: "t_22", name: "Huyền Thoại Bang Hội", cat: "special", quality: "Sử Thi", bonus: "+7% HP & DEF", desc: "Lập hoặc gia nhập Bang Hội Đại Dương.", img: "assets/ui/guild/guild_01.png?v=13", reqGuild: true },
-      { id: "t_23", name: "Hải Tặc Vô Song", cat: "special", quality: "Sử Thi", bonus: "+8% ST Chí Mạng", desc: "Đạt 100,000 điểm kỷ lục sinh tồn.", img: "assets/ui/guild/guild_04.png?v=13", reqScore: 100000 },
-      { id: "t_24", name: "Chúa Tể Thủy Cung", cat: "special", quality: "Hiếm", bonus: "+5% Tốc Độ Bơi", desc: "Chăm sóc bể cá đạt 3 loài cá cùng bơi.", img: "assets/ui/guild/guild_16.png?v=13", reqTankFull: true },
+      // ==================== NHÓM 1: KHÁM PHÁ (01 - 16) ====================
+      { id: "t_01", num: 1,  name: "Người Nhặt Sao Biển",     cat: "explore", quality: "Thường",      bonus: "HP +1.5%",                    desc: "Thu thập 10/120 Sao Biển",                           img: "assets/ui/titles/overhead/t_01.png?v=21", stats: { hpPct: 1.5 }, reqStarfish: 10 },
+      { id: "t_02", num: 2,  name: "Thợ Lặn Ánh Sao",         cat: "explore", quality: "Thường",      bonus: "Tốc Độ Bơi +2%",              desc: "Thu thập 30/120 Sao Biển",                           img: "assets/ui/titles/overhead/t_02.png?v=21", stats: { spdPct: 2 }, reqStarfish: 30 },
+      { id: "t_03", num: 3,  name: "Nhà Sưu Tập San Hô",      cat: "explore", quality: "Hiếm",        bonus: "Vàng +3%",                    desc: "Thu thập 60/120 Sao Biển",                           img: "assets/ui/titles/overhead/t_03.png?v=21", stats: { goldPct: 3 }, reqStarfish: 60 },
+      { id: "t_04", num: 4,  name: "Kẻ Săn Tinh Tú",          cat: "explore", quality: "Sử Thi",      bonus: "HP +4% | Tốc Độ Bơi +2%",     desc: "Thu thập 90/120 Sao Biển",                           img: "assets/ui/titles/overhead/t_04.png?v=21", stats: { hpPct: 4, spdPct: 2 }, reqStarfish: 90 },
+      { id: "t_05", num: 5,  name: "Tinh Hải Chí Tôn",        cat: "explore", quality: "Huyền Thoại", bonus: "Toàn Chỉ Số +5%",             desc: "Thu thập đủ 120/120 Sao Biển dưới 7 tầng biển",      img: "assets/ui/titles/overhead/t_05.png?v=21", stats: { allPct: 5 }, reqStarfish: 120 },
+      { id: "t_06", num: 6,  name: "Lính Mới Biển Nông",      cat: "explore", quality: "Thường",      bonus: "Tốc Độ Bơi +1.5%",            desc: "Chạm độ sâu 1,000m",                                 img: "assets/ui/titles/overhead/t_06.png?v=21", stats: { spdPct: 1.5 }, reqDepth: 1000 },
+      { id: "t_07", num: 7,  name: "Thợ Săn Vực Sâu",         cat: "explore", quality: "Hiếm",        bonus: "Rơi Rương +3%",               desc: "Chạm độ sâu 2,500m dưới vực thẳm",                   img: "assets/ui/titles/overhead/t_07.png?v=21", stats: { chestDropPct: 3 }, reqDepth: 2500 },
+      { id: "t_08", num: 8,  name: "Kẻ Xuyên Màn Đêm",        cat: "explore", quality: "Sử Thi",      bonus: "Kháng Sát Thương +4%",        desc: "Chạm độ sâu 4,000m",                                 img: "assets/ui/titles/overhead/t_08.png?v=21", stats: { dmgReducePct: 4 }, reqDepth: 4000 },
+      { id: "t_09", num: 9,  name: "Thống Trị Vực Thẳm",      cat: "explore", quality: "Huyền Thoại", bonus: "Sát Thương Boss +5%",         desc: "Đạt độ sâu 5,000m & hạ Boss sâu",                    img: "assets/ui/titles/overhead/t_09.png?v=21", stats: { bossDmgPct: 5 }, reqDepth: 5000, reqBossId: "B-07" },
+      { id: "t_10", num: 10, name: "Thợ Mở Rương",            cat: "explore", quality: "Thường",      bonus: "Vàng +1.5%",                  desc: "Mở 20 Rương Kho Báu",                                img: "assets/ui/titles/overhead/t_10.png?v=21", stats: { goldPct: 1.5 }, reqChestsOpened: 20 },
+      { id: "t_11", num: 11, name: "Kẻ Săn Kho Báu",          cat: "explore", quality: "Hiếm",        bonus: "Vàng +3%",                    desc: "Mở 100 Rương Kho Báu Bậc 4+",                        img: "assets/ui/titles/overhead/t_11.png?v=21", stats: { goldPct: 3 }, reqChestsB4: 100 },
+      { id: "t_12", num: 12, name: "Vua Phá Khóa Đại Dương",  cat: "explore", quality: "Sử Thi",      bonus: "Vàng +4% | Rơi Đá +2%",       desc: "Mở 500 Rương Kho Báu",                               img: "assets/ui/titles/overhead/t_12.png?v=21", stats: { goldPct: 4, stoneDropPct: 2 }, reqChestsOpened: 500 },
+      { id: "t_13", num: 13, name: "Bá Chủ Hang Hải Tặc",     cat: "explore", quality: "Sử Thi",      bonus: "Sát Thương Lan +4%",          desc: "Vượt ải Hang Hải Tặc Bậc 6",                         img: "assets/ui/titles/overhead/t_13.png?v=21", stats: { splashPct: 4 }, reqBossId: "B-06" },
+      { id: "t_14", num: 14, name: "Người Đi Qua Bảy Biển",   cat: "explore", quality: "Sử Thi",      bonus: "HP +3% | Tốc Độ Bơi +3%",     desc: "Mở khóa & thám hiểm cả 7 tầng biển sâu",             img: "assets/ui/titles/overhead/t_14.png?v=21", stats: { hpPct: 3, spdPct: 3 }, reqDepth: 3350 },
+      { id: "t_15", num: 15, name: "Hải Đồ Thám Hiểm",        cat: "explore", quality: "Thường",      bonus: "Tầm Nhìn +2%",                desc: "Khám phá 50% bản đồ vùng nước nông",                 img: "assets/ui/titles/overhead/t_15.png?v=21", stats: { visionPct: 2 }, reqDepth: 350 },
+      { id: "t_16", num: 16, name: "Sứ Giả Hải Vực",          cat: "explore", quality: "Hiếm",        bonus: "EXP +3%",                     desc: "Hoàn thành 10 nhiệm vụ thám hiểm hàng ngày",         img: "assets/ui/titles/overhead/t_16.png?v=21", stats: { expPct: 3 }, reqDailyQuests: 10 },
+
+      // ==================== NHÓM 2: CHIẾN ĐẤU (17 - 32) ====================
+      { id: "t_17", num: 17, name: "Kẻ Phá Rạn Thiết",        cat: "combat",  quality: "Thường",      bonus: "ATK +2%",                     desc: "Hạ gục Boss Cá Mập Thiết Hòm Gai (Bậc 1)",           img: "assets/ui/titles/overhead/t_17.png?v=21", stats: { atkPct: 2 }, reqBossId: "B-01" },
+      { id: "t_18", num: 18, name: "Khắc Tinh Quỷ Nóc",       cat: "combat",  quality: "Thường",      bonus: "DEF +2%",                     desc: "Hạ gục Boss Quỷ Nóc Bảo Khố (Bậc 2)",                img: "assets/ui/titles/overhead/t_18.png?v=21", stats: { defPct: 2 }, reqBossId: "B-02" },
+      { id: "t_19", num: 19, name: "Trảm Xà Trầm Bảo",        cat: "combat",  quality: "Hiếm",        bonus: "ATK +3%",                     desc: "Hạ gục Boss Hải Xà Trầm Bảo (Bậc 3)",                img: "assets/ui/titles/overhead/t_19.png?v=21", stats: { atkPct: 3 }, reqBossId: "B-03" },
+      { id: "t_20", num: 20, name: "Đoạt Đèn Vực Thẳm",       cat: "combat",  quality: "Hiếm",        bonus: "CRIT +3.5%",                  desc: "Hạ gục Boss Ngư Ma Vực Thẳm (Bậc 4)",                img: "assets/ui/titles/overhead/t_20.png?v=21", stats: { critPct: 3.5 }, reqBossId: "B-04" },
+      { id: "t_21", num: 21, name: "Cự Kình Phá Bảo",         cat: "combat",  quality: "Sử Thi",      bonus: "HP +4% | ATK +2%",            desc: "Hạ gục Boss Cự Kình Trấn Bảo (Bậc 5)",               img: "assets/ui/titles/overhead/t_21.png?v=21", stats: { hpPct: 4, atkPct: 2 }, reqBossId: "B-05" },
+      { id: "t_22", num: 22, name: "Phục Quy Long Hải",       cat: "combat",  quality: "Sử Thi",      bonus: "DEF +4% | Kháng CRIT +2%",    desc: "Hạ gục Boss Hải Vương Long Quy (Bậc 6)",             img: "assets/ui/titles/overhead/t_22.png?v=21", stats: { defPct: 4, critResPct: 2 }, reqBossId: "B-06" },
+      { id: "t_23", num: 23, name: "Đồ Long Trấn Hải",        cat: "combat",  quality: "Huyền Thoại", bonus: "ATK +5% | Sát Thương Boss +3%", desc: "Hạ gục Boss Thần Long Trấn Hải (Bậc 7)",           img: "assets/ui/titles/overhead/t_23.png?v=21", stats: { atkPct: 5, bossDmgPct: 3 }, reqBossId: "B-07" },
+      { id: "t_24", num: 24, name: "Thợ Săn Đủ Bộ Boss",      cat: "combat",  quality: "Huyền Thoại", bonus: "Sát Thương Boss +5% | Rơi Rương +3%", desc: "Hạ gục trọn bộ 7/7 Boss Canh Rương (B1 → B7)", img: "assets/ui/titles/overhead/t_24.png?v=21", stats: { bossDmgPct: 5, chestDropPct: 3 }, reqBosses: 7 },
+      { id: "t_25", num: 25, name: "Thợ Săn Tân Thủ",         cat: "combat",  quality: "Thường",      bonus: "ATK +1.5%",                   desc: "Hoàn thành chuyến đi săn đầu tiên (Mặc định mở)",    img: "assets/ui/titles/overhead/t_25.png?v=21", stats: { atkPct: 1.5 }, defaultUnlocked: true },
+      { id: "t_26", num: 26, name: "Sát Thủ Đại Dương",       cat: "combat",  quality: "Sử Thi",      bonus: "ATK +4%",                     desc: "Hạ gục 50 Boss Đại Dương Bậc 3+",                    img: "assets/ui/titles/overhead/t_26.png?v=21", stats: { atkPct: 4 }, reqBossB3Kills: 50 },
+      { id: "t_27", num: 27, name: "Chiến Thần Vực Thẳm",     cat: "combat",  quality: "Sử Thi",      bonus: "Sát Thương Boss +4%",         desc: "Săn đủ 100 Boss Canh Rương bất kỳ",                  img: "assets/ui/titles/overhead/t_27.png?v=21", stats: { bossDmgPct: 4 }, reqBossKills: 100 },
+      { id: "t_28", num: 28, name: "Kẻ Hủy Diệt Chớp Nhoáng", cat: "combat",  quality: "Hiếm",        bonus: "Tốc Độ Đánh +3%",             desc: "Hạ 1 Boss Canh Rương trong vòng 30 giây",            img: "assets/ui/titles/overhead/t_28.png?v=21", stats: { atkSpdPct: 3 }, reqBoss30s: true },
+      { id: "t_29", num: 29, name: "Đấu Sĩ Bất Khuất",        cat: "combat",  quality: "Hiếm",        bonus: "DEF +3%",                     desc: "Sống sót & hạ Boss khi HP dưới 15%",                 img: "assets/ui/titles/overhead/t_29.png?v=21", stats: { defPct: 3 }, reqLowHpBoss: true },
+      { id: "t_30", num: 30, name: "Thợ Săn Không Vết Xước",  cat: "combat",  quality: "Huyền Thoại", bonus: "Né Tránh +5%",                desc: "Solo hạ 1 Boss B5+ mà không mất quá 10% HP",         img: "assets/ui/titles/overhead/t_30.png?v=21", stats: { dodgePct: 5 }, reqCleanBossB5: true },
+      { id: "t_31", num: 31, name: "Kẻ Quét Sạch Đáy Bùn",    cat: "combat",  quality: "Thường",      bonus: "Sát Thương Quái +1.5%",       desc: "Hạ 500 cá quái biển thường",                         img: "assets/ui/titles/overhead/t_31.png?v=21", stats: { monsterDmgPct: 1.5 }, reqKills: 500 },
+      { id: "t_32", num: 32, name: "Thợ Săn Cổ Thần",         cat: "combat",  quality: "Huyền Thoại", bonus: "Xuyên Giáp +5%",              desc: "Hạ gục Huyết Ngư Vực Thẳm & Hắc Thiết Cổ Thần Ngư (B7)", img: "assets/ui/titles/overhead/t_32.png?v=21", stats: { armorPenPct: 5 }, reqMonsters: ["M7-01", "M7-02"] },
+
+      // ==================== NHÓM 3: THU THẬP (33 - 48) ====================
+      { id: "t_33", num: 33, name: "Bách Khoa Hải Tộc",       cat: "collect", quality: "Huyền Thoại", bonus: "Toàn Chỉ Số +5%",             desc: "Sưu tập đủ 41/41 loài cá (22 người chơi + 19 quái)", img: "assets/ui/titles/overhead/t_33.png?v=21", stats: { allPct: 5 }, reqAllSpecies: 41 },
+      { id: "t_34", num: 34, name: "Chủ Nhân Vạn Bộ",         cat: "collect", quality: "Huyền Thoại", bonus: "HP +5% | ATK +3%",            desc: "Mở khóa đủ 28 bộ Set (168 món trang bị)",            img: "assets/ui/titles/overhead/t_34.png?v=21", stats: { hpPct: 5, atkPct: 3 }, reqUniqueGear: 168 },
+      { id: "t_35", num: 35, name: "Đại Tông Sư Rèn",         cat: "collect", quality: "Sử Thi",      bonus: "Chỉ Số Trang Bị +4%",         desc: "Ghép đá & đúc thành công trang bị Bậc 7 (50 đá)",    img: "assets/ui/titles/overhead/t_35.png?v=21", stats: { gearPct: 4 }, reqCraftedB7: true },
+      { id: "t_36", num: 36, name: "Người Yêu Cá",            cat: "collect", quality: "Thường",      bonus: "EXP +1.5%",                   desc: "Sưu tập 10 loài cá bất kỳ",                          img: "assets/ui/titles/overhead/t_36.png?v=21", stats: { expPct: 1.5 }, reqSpecies: 10 },
+      { id: "t_37", num: 37, name: "Chuyên Gia Thủy Sinh",    cat: "collect", quality: "Hiếm",        bonus: "HP +3%",                      desc: "Sưu tập 20 loài cá bất kỳ",                          img: "assets/ui/titles/overhead/t_37.png?v=21", stats: { hpPct: 3 }, reqSpecies: 20 },
+      { id: "t_38", num: 38, name: "Ngư Thủ Lão Luyện",       cat: "collect", quality: "Hiếm",        bonus: "Kháng Hiệu Ứng +3%",          desc: "Sưu tập 30 loài cá khác nhau",                       img: "assets/ui/titles/overhead/t_38.png?v=21", stats: { ccResPct: 3 }, reqSpecies: 30 },
+      { id: "t_39", num: 39, name: "Đế Vương Thủy Tộc",       cat: "collect", quality: "Sử Thi",      bonus: "ATK +4% | Tốc Độ Bơi +2%",    desc: "Sở hữu đủ 22/22 Cá Người Chơi (B0 → B7)",            img: "assets/ui/titles/overhead/t_39.png?v=21", stats: { atkPct: 4, spdPct: 2 }, reqPlayerFishCount: 22 },
+      { id: "t_40", num: 40, name: "Nhà Hải Dương Học",       cat: "collect", quality: "Sử Thi",      bonus: "Sát Thương Quái Biển +4%",    desc: "Chạm trán & ghi nhận đủ 19/19 Cá Quái Biển",         img: "assets/ui/titles/overhead/t_40.png?v=21", stats: { monsterDmgPct: 4 }, reqMonsterCount: 19 },
+      { id: "t_41", num: 41, name: "Bá Chủ San Hô",           cat: "collect", quality: "Thường",      bonus: "DEF +1.5%",                   desc: "Kích hoạt cộng hưởng Full Set 6 ô +3 Đồng",           img: "assets/ui/titles/overhead/t_41.png?v=21", stats: { defPct: 1.5 }, reqResStar: 3 },
+      { id: "t_42", num: 42, name: "Chiến Binh Ngân Giáp",    cat: "collect", quality: "Hiếm",        bonus: "DEF +3%",                     desc: "Kích hoạt cộng hưởng Full Set 6 ô +6 Bạc",            img: "assets/ui/titles/overhead/t_42.png?v=21", stats: { defPct: 3 }, reqResStar: 6 },
+      { id: "t_43", num: 43, name: "Kiêu Hãnh Hoàng Kim",     cat: "collect", quality: "Sử Thi",      bonus: "ATK +4%",                     desc: "Kích hoạt cộng hưởng Full Set 6 ô +9 Vàng",           img: "assets/ui/titles/overhead/t_43.png?v=21", stats: { atkPct: 4 }, reqResStar: 9 },
+      { id: "t_44", num: 44, name: "Tông Sư Tử Kim",          cat: "collect", quality: "Sử Thi",      bonus: "HP +4% | DEF +2%",            desc: "Kích hoạt cộng hưởng Full Set 6 ô +12 Tử Kim",        img: "assets/ui/titles/overhead/t_44.png?v=21", stats: { hpPct: 4, defPct: 2 }, reqResStar: 12 },
+      { id: "t_45", num: 45, name: "Thần Biển Khải Hoàn",     cat: "collect", quality: "Huyền Thoại", bonus: "Toàn Chỉ Số +5%",             desc: "Kích hoạt cộng hưởng Full Set 6 ô +15 Tối Cao",       img: "assets/ui/titles/overhead/t_45.png?v=21", stats: { allPct: 5 }, reqResStar: 15 },
+      { id: "t_46", num: 46, name: "Chúa Tể Lôi Vương",       cat: "collect", quality: "Sử Thi",      bonus: "Tốc Độ Đánh +4%",             desc: "Sở hữu trọn bộ 6 món Set D: Lôi Vương Bậc 5+",       img: "assets/ui/titles/overhead/t_46.png?v=21", stats: { atkSpdPct: 4 }, reqFullSetCode: "4", reqSetMinTier: 5 },
+      { id: "t_47", num: 47, name: "Chủ Nhân Triều Cường",    cat: "collect", quality: "Hiếm",        bonus: "Tốc Độ Bơi +3%",              desc: "Sở hữu trọn bộ 6 món Set A: Triều Cường bất kỳ",     img: "assets/ui/titles/overhead/t_47.png?v=21", stats: { spdPct: 3 }, reqFullSetCode: "1", reqSetMinTier: 1 },
+      { id: "t_48", num: 48, name: "Huyết San Hô Bất Tử",     cat: "collect", quality: "Hiếm",        bonus: "Hồi Phục HP +3%",             desc: "Sở hữu trọn bộ 6 món Set B: San Hô Huyết bất kỳ",    img: "assets/ui/titles/overhead/t_48.png?v=21", stats: { regenPct: 3 }, reqFullSetCode: "2", reqSetMinTier: 1 },
+
+      // ==================== NHÓM 4: ĐẶC BIỆT (49 - 64) ====================
+      { id: "t_49", num: 49, name: "Độc Tôn Ngai Vàng",       cat: "special", quality: "Huyền Thoại", bonus: "ATK +5% | HP +3%",            desc: "Đạt Top 1 Bảng Xếp Hạng",                            img: "assets/ui/titles/overhead/t_49.png?v=21", stats: { atkPct: 5, hpPct: 3 }, reqRank: 1 },
+      { id: "t_50", num: 50, name: "Chí Tôn Vô Thượng",       cat: "special", quality: "Huyền Thoại", bonus: "Toàn Chỉ Số +6%",             desc: "Đồng thời đạt Full Set +15 và Top 1 Bảng Xếp Hạng",  img: "assets/ui/titles/overhead/t_50.png?v=21", stats: { allPct: 6 }, reqResStar: 15, reqRank: 1 },
+      { id: "t_51", num: 51, name: "Thủy Tổ Bang Hội",        cat: "special", quality: "Sử Thi",      bonus: "HP +4%",                      desc: "Chi 5,000 Vàng sáng lập Bang & dẫn dắt trên 20 thành viên", img: "assets/ui/titles/overhead/t_51.png?v=21", stats: { hpPct: 4 }, reqGuildFounder: true },
+      { id: "t_52", num: 52, name: "Người Nuôi Cá Tận Tâm",   cat: "special", quality: "Hiếm",        bonus: "EXP +3%",                     desc: "Giữ đủ 3 cá trong Bể đạt Độ vui 100% & Độ no 100%",  img: "assets/ui/titles/overhead/t_52.png?v=21", stats: { expPct: 3 }, reqTankPerfect: true },
+      { id: "t_53", num: 53, name: "Chủ Bể Mới Mở",           cat: "special", quality: "Thường",      bonus: "Vàng +1.5%",                  desc: "Thả đầy 3 con cá vào Bể Cá",                         img: "assets/ui/titles/overhead/t_53.png?v=21", stats: { goldPct: 1.5 }, reqTankFull: true },
+      { id: "t_54", num: 54, name: "Thợ Dọn Bể Gương Mẫu",    cat: "special", quality: "Thường",      bonus: "EXP +1.5%",                   desc: "Dọn bể cá 30 lần",                                   img: "assets/ui/titles/overhead/t_54.png?v=21", stats: { expPct: 1.5 }, reqTankCleans: 30 },
+      { id: "t_55", num: 55, name: "Kẻ Chọc Cá Nghịch Ngợm",  cat: "special", quality: "Thường",      bonus: "CRIT +1.5%",                  desc: "Chọc cá trong bể 50 lần",                            img: "assets/ui/titles/overhead/t_55.png?v=21", stats: { critPct: 1.5 }, reqTankPokes: 50 },
+      { id: "t_56", num: 56, name: "Tân Binh Bang Hội",       cat: "special", quality: "Thường",      bonus: "HP +1.5%",                    desc: "Gia nhập một Bang Hội",                              img: "assets/ui/titles/overhead/t_56.png?v=21", stats: { hpPct: 1.5 }, reqGuild: true },
+      { id: "t_57", num: 57, name: "Dũng Sĩ Săn Boss Bang",   cat: "special", quality: "Hiếm",        bonus: "Sát Thương Boss +3%",         desc: "Tham gia đánh Boss Bang hằng tuần đủ 4 tuần",        img: "assets/ui/titles/overhead/t_57.png?v=21", stats: { bossDmgPct: 3 }, reqGuildBossWeeks: 4 },
+      { id: "t_58", num: 58, name: "Tri Kỷ Đại Dương",        cat: "special", quality: "Thường",      bonus: "Tốc Độ Bơi +2%",              desc: "Kết bạn đủ 10 người & chat riêng với bạn bè",        img: "assets/ui/titles/overhead/t_58.png?v=21", stats: { spdPct: 2 }, reqFriendsDm: 10 },
+      { id: "t_59", num: 59, name: "Chiến Tướng Đồng Triều",  cat: "special", quality: "Sử Thi",      bonus: "Toàn Chỉ Số +4%",             desc: "Đạt Top 3 Bảng Xếp Hạng",                            img: "assets/ui/titles/overhead/t_59.png?v=21", stats: { allPct: 4 }, reqRank: 3 },
+      { id: "t_60", num: 60, name: "Á Quân Ngân Hải",         cat: "special", quality: "Huyền Thoại", bonus: "Toàn Chỉ Số +5%",             desc: "Đạt Top 2 Bảng Xếp Hạng",                            img: "assets/ui/titles/overhead/t_60.png?v=21", stats: { allPct: 5 }, reqRank: 2 },
+      { id: "t_61", num: 61, name: "Hải Vương Tối Cao",       cat: "special", quality: "Huyền Thoại", bonus: "ATK +5% | CRIT +2%",          desc: "Sở hữu cá Bậc 7 & cộng hưởng 12 Sao",                img: "assets/ui/titles/overhead/t_61.png?v=21", stats: { atkPct: 5, critPct: 2 }, reqFishTier7: true, reqResStar: 12 },
+      { id: "t_62", num: 62, name: "Cú Đêm Đáy Biển",         cat: "special", quality: "Hiếm",        bonus: "Né Tránh +3%",                desc: "Đăng nhập & đi săn khung giờ 00:00 - 03:00 đủ 7 ngày", img: "assets/ui/titles/overhead/t_62.png?v=21", stats: { dodgePct: 3 }, reqNightDays: 7 },
+      { id: "t_63", num: 63, name: "Minh Chủ Biển Sâu",       cat: "special", quality: "Sử Thi",      bonus: "Kháng Sát Thương +4%",        desc: "Dẫn dắt Bang Hội đạt Top 1 Lực Chiến Bang",          img: "assets/ui/titles/overhead/t_63.png?v=21", stats: { dmgReducePct: 4 }, reqGuildRank1: true },
+      { id: "t_64", num: 64, name: "Huyền Thoại Bất Diệt",    cat: "special", quality: "Huyền Thoại", bonus: "Toàn Chỉ Số +5%",             desc: "Duy trì Top 10 Bảng Xếp Hạng liên tục trong 30 ngày", img: "assets/ui/titles/overhead/t_64.png?v=21", stats: { allPct: 5 }, reqTop10Days: 30 },
     ];
     this.eventList = [
       { name: "Săn Boss Hàn Trường", time: "Còn 2 ngày 14:30:00", desc: "Tăng x2 tỉ lệ rơi Rương Bậc 4–7 từ Boss Canh Rương & Boss Ẩn.", img: "assets/fish/monsters/M7-02.png", rewards: ["50 KC", "Rương B4"] },
@@ -342,7 +385,11 @@ export class GameStore {
         { tier: 5, status: "idle", finish_unix: 0 },
         { tier: 7, status: "idle", finish_unix: 0 },
       ],
-      quest_progress: { kills: 0, starfish: 0, chests_opened: 0, boss_kills: 0, enhances: 0, claimed: [] },
+      quest_progress: {
+        kills: 0, starfish: 0, chests_opened: 0, chests_b4_opened: 0, boss_kills: 0, boss_b3_kills: 0,
+        enhances: 0, tank_cleans: 0, tank_pokes: 0, crafted_b7: false, daily_quests_done: 0,
+        dm_friends_sent: 0, tank_perfect_reached: false, claimed: [],
+      },
       mail_claimed: [],
       guild_name: "",
       guild_slogan: "",
@@ -423,6 +470,7 @@ export class GameStore {
     if (!this.playerById.has(merged.selected_fish)) merged.selected_fish = "P0-01";
     merged.owned_fish = (merged.owned_fish || ["P0-01"]).filter((id) => this.playerById.has(id));
     if (!merged.owned_fish.includes("P0-01")) merged.owned_fish.unshift("P0-01");
+    merged.quest_progress = { ...def.quest_progress, ...(parsed?.quest_progress || {}) };
     merged.prefs = { ...def.prefs, ...(parsed?.prefs || {}) };
     merged.auto_settings = { ...def.auto_settings, ...(parsed?.auto_settings || {}) };
     merged.slot_stars = { ...def.slot_stars, ...(parsed?.slot_stars || {}) };
@@ -591,15 +639,21 @@ export class GameStore {
   getEffectiveStats() {
     const fish = this.getSelectedFish();
     const lv = this.state.level || 1;
-    let hp = fish.hp * (1 + (lv - 1) * 0.03);
-    let atk = fish.atk * (1 + (lv - 1) * 0.03);
-    let def = fish.def * (1 + (lv - 1) * 0.03);
+    let baseHp = fish.hp * (1 + (lv - 1) * 0.03);
+    let baseAtk = fish.atk * (1 + (lv - 1) * 0.03);
+    let baseDef = fish.def * (1 + (lv - 1) * 0.03);
     let spd = fish.spd;
     let crit = fish.crit;
     let dodge = fish.dodge;
     let luck = fish.luck;
 
+    // STRICTLY NON-STACKING TITLE BONUS: activate ONLY the single currently equipped title!
+    const activeTitle = this.state.equipped_title ? this.getTitleDef(this.state.equipped_title) : null;
+    const titleMods = (activeTitle && this.isTitleUnlocked(activeTitle) && activeTitle.stats) ? { ...activeTitle.stats } : {};
+    const gearMult = 1 + (titleMods.gearPct || 0) / 100;
+
     let minStar = 15;
+    let gearHp = 0, gearAtk = 0, gearDef = 0;
     const setCounts = new Map();
     for (const sk of SLOT_KEYS) {
       const st = Number(this.state.slot_stars[sk] || 0);
@@ -609,9 +663,9 @@ export class GameStore {
       const p = this.pieceById.get(pid);
       if (!p) continue;
       const starMult = 1 + (st > 0 ? (this.getStarRow(st)?.slotStatBonusPct || 0) / 100 : 0);
-      hp += (p.hp || 0) * starMult;
-      atk += (p.atk || 0) * starMult;
-      def += (p.def || 0) * starMult;
+      gearHp += (p.hp || 0) * starMult * gearMult;
+      gearAtk += (p.atk || 0) * starMult * gearMult;
+      gearDef += (p.def || 0) * starMult * gearMult;
       spd += p.spd || 0;
       crit += p.crit || 0;
       dodge += p.dodge || 0;
@@ -626,9 +680,19 @@ export class GameStore {
     const resTierInfo = getResonanceTierInfo(minStar);
     if (resTierInfo.bonusPct > resPct) resPct = resTierInfo.bonusPct;
     const resMult = 1 + resPct / 100;
-    hp = Math.round(hp * resMult);
-    atk = Math.round(atk * resMult);
-    def = Math.round(def * resMult);
+    let hp = (baseHp + gearHp) * resMult;
+    let atk = (baseAtk + gearAtk) * resMult;
+    let def = (baseDef + gearDef) * resMult;
+
+    // Apply ONLY the single equipped title's stat modifiers (NEVER sum unlocked titles!)
+    const allMult = 1 + (titleMods.allPct || 0) / 100;
+    hp = Math.round(hp * (1 + (titleMods.hpPct || 0) / 100) * allMult);
+    atk = Math.round(atk * (1 + (titleMods.atkPct || 0) / 100) * allMult);
+    def = Math.round(def * (1 + (titleMods.defPct || 0) / 100) * allMult);
+    spd = Math.round(spd * (1 + (titleMods.spdPct || 0) / 100) * allMult);
+    crit = Number(((crit + (titleMods.critPct || 0)) * allMult).toFixed(1));
+    dodge = Number(((dodge + (titleMods.dodgePct || 0)) * allMult).toFixed(1));
+    luck = Number((luck * allMult).toFixed(1));
     const power = Math.round(hp * 0.45 + atk * 12 + def * 8 + spd * 0.8 + crit * 14 + dodge * 12);
 
     const activeSets = [];
@@ -636,7 +700,60 @@ export class GameStore {
       const sdef = this.setById.get(sid);
       if (sdef && cnt >= 2) activeSets.push({ set: sdef, count: cnt });
     }
-    return { hp, atk, def, spd: Math.round(spd), crit, dodge, luck, power, minStar, resPct, resTierInfo, activeSets };
+    return {
+      hp, atk, def, spd, crit, dodge, luck, power, minStar, resPct, resTierInfo, activeSets,
+      equippedTitle: (activeTitle && this.isTitleUnlocked(activeTitle)) ? activeTitle : null,
+      titleMods,
+    };
+  }
+
+  getActiveTitleMods() {
+    const t = this.state.equipped_title ? this.getTitleDef(this.state.equipped_title) : null;
+    if (!t || !this.isTitleUnlocked(t) || !t.stats) return {};
+    return { ...t.stats };
+  }
+
+  getFishInspectStats(fishId) {
+    const fid = fishId && this.playerById.has(fishId) ? fishId : this.state.selected_fish;
+    const fish = this.playerById.get(fid) || this.getSelectedFish();
+    const isMain = fish.id === this.state.selected_fish;
+    if (isMain) {
+      const eff = this.getEffectiveStats();
+      return {
+        isMain: true,
+        roleLabel: "CÁ CHÍNH",
+        fish,
+        hp: eff.hp,
+        atk: eff.atk,
+        def: eff.def,
+        spd: eff.spd,
+        crit: eff.crit,
+        dodge: eff.dodge,
+        luck: eff.luck,
+        power: eff.power,
+        minStar: eff.minStar,
+        resPct: eff.resPct,
+        equippedTitle: eff.equippedTitle,
+      };
+    }
+    const lv = this.state.level || 1;
+    const hp = Math.round(fish.hp * (1 + (lv - 1) * 0.03));
+    const atk = Math.round(fish.atk * (1 + (lv - 1) * 0.03));
+    const def = Math.round(fish.def * (1 + (lv - 1) * 0.03));
+    const spd = Math.round(fish.spd);
+    const crit = Number(fish.crit || 0);
+    const dodge = Number(fish.dodge || 0);
+    const luck = Number(fish.luck || 0);
+    const power = Math.round(hp * 0.45 + atk * 12 + def * 8 + spd * 0.8 + crit * 14 + dodge * 12);
+    return {
+      isMain: false,
+      roleLabel: "CÁ ĐỒNG HÀNH",
+      fish,
+      hp, atk, def, spd, crit, dodge, luck, power,
+      minStar: 0,
+      resPct: 0,
+      equippedTitle: null,
+    };
   }
 
   addExp(amount) {
@@ -807,28 +924,35 @@ export class GameStore {
       return { ok: false, msg: "Rương chưa mở xong!" };
     }
     const tier = sl.tier;
+    const tMods = this.getActiveTitleMods();
     const cdef = this.chestByTier.get(tier) || { goldAvg: 900, stonesDrop: "6–12" };
     const gAvg = Number(cdef.goldAvg || 900);
-    const goldGain = Math.round(gAvg * (0.85 + Math.random() * 0.3));
+    const goldGain = Math.round(gAvg * (0.85 + Math.random() * 0.3) * (1 + (tMods.goldPct || 0) / 100));
     const sm = String(cdef.stonesDrop || "6-12").match(/(\d+)\D+(\d+)/);
     const sMin = sm ? Number(sm[1]) : 6;
     const sMax = sm ? Number(sm[2]) : 12;
-    const stoneGain = Math.round(sMin + Math.random() * (sMax - sMin));
+    const stoneGain = Math.round((sMin + Math.random() * (sMax - sMin)) * (1 + (tMods.stoneDropPct || 0) / 100));
     const pool = this.data.equipmentPieces.filter((p) => p.tier === tier);
-    const dropped = pool[Math.floor(Math.random() * pool.length)];
+    const dropped = pool[Math.floor(Math.random() * pool.length)] || null;
+    const droppedSet = dropped ? (this.setById.get(dropped.setId) || null) : null;
 
     this.state.gold += goldGain;
     this.addStones(tier, stoneGain);
     if (dropped) this.state.inventory_gear.push(dropped.id);
     this.state.chest_slots[slotIdx] = null;
     this.state.quest_progress.chests_opened = (this.state.quest_progress.chests_opened || 0) + 1;
+    if (tier >= 4) {
+      this.state.quest_progress.chests_b4_opened = (this.state.quest_progress.chests_b4_opened || 0) + 1;
+    }
     if (this.audio) this.audio.playSfx("chest");
     this.save();
     return {
       ok: true,
+      tier,
       goldGain,
       stoneGain,
       dropped,
+      droppedSet,
       msg: `Mở Rương B${tier}: +${formatNum(goldGain)} Vàng, +${stoneGain} Đá B${tier}${dropped ? `, nhận [${dropped.name}]` : ""}!`,
     };
   }
@@ -903,6 +1027,7 @@ export class GameStore {
     }
     this.addStones(p.tier, -CRAFT_STONE_COST);
     this.state.inventory_gear.push(pieceId);
+    if (p.tier >= 7) this.state.quest_progress.crafted_b7 = true;
     if (this.audio) this.audio.playSfx("upgrade_ok");
     this.save();
     return { ok: true, msg: `Đúc thành công [${p.name}] bằng 50 Đá Bậc ${p.tier}!` };
@@ -1024,6 +1149,9 @@ export class GameStore {
     this.syncTankCleanliness();
     this.state.gold += 30;
     this.addExp(15);
+    if (this.getTankFishIds().length >= MAX_TANK_FISH && this.state.tank_happiness >= 100 && this.state.tank_hunger >= 100) {
+      this.state.quest_progress.tank_perfect_reached = true;
+    }
     if (this.audio) this.audio.playSfx("pickup");
     this.save();
     return { ok: true, msg: "Đã cho cá ăn! Độ no +18%, Độ vui +6%, +30 Vàng & +15 EXP!" };
@@ -1031,6 +1159,10 @@ export class GameStore {
 
   pokeTankFish(fishName = "") {
     this.state.tank_happiness = Math.min(100, (this.state.tank_happiness || 0) + 8);
+    this.state.quest_progress.tank_pokes = (this.state.quest_progress.tank_pokes || 0) + 1;
+    if (this.getTankFishIds().length >= MAX_TANK_FISH && this.state.tank_happiness >= 100 && this.state.tank_hunger >= 100) {
+      this.state.quest_progress.tank_perfect_reached = true;
+    }
     if (this.audio) this.audio.playSfx("click");
     this.save();
     return { ok: true, msg: `${fishName || "Cá trong bể"} giật mình bơi vọt thích thú! Độ vui +8%!` };
@@ -1049,6 +1181,7 @@ export class GameStore {
     this.state.tank_dirt_extra = 0;
     this.state.tank_cleanliness = 100;
     this.state.tank_happiness = Math.min(100, (this.state.tank_happiness || 0) + 10);
+    this.state.quest_progress.tank_cleans = (this.state.quest_progress.tank_cleans || 0) + 1;
     this.state.gold += 50;
     if (this.audio) this.audio.playSfx("chest");
     this.save();
@@ -1113,37 +1246,107 @@ export class GameStore {
     return { ok: true, msg: `Đã rời khỏi Bang Hội [${old}].` };
   }
 
-  // --- TITLES (24 Ocean Titles + Overhead Display Toggle!) ---
-  getTitleDef(name) {
-    return this.titleDefs.find((t) => t.name === name) || this.titleDefs[0];
+  // --- TITLES (64 Balanced Titles — STRICTLY NON-STACKING: only active equipped title applies!) ---
+  getTitleById(id) {
+    return this.titleDefs.find((t) => t.id === id) || null;
+  }
+
+  getTitleDef(nameOrId) {
+    return this.titleDefs.find((t) => t.name === nameOrId || t.id === nameOrId)
+      || this.titleDefs.find((t) => t.id === "t_25")
+      || this.titleDefs[0];
+  }
+
+  _getUniqueGearIds() {
+    const ids = new Set();
+    for (const sk of SLOT_KEYS) {
+      if (this.state.equipped_gear[sk]) ids.add(this.state.equipped_gear[sk]);
+    }
+    for (const pid of this.state.inventory_gear || []) if (pid) ids.add(pid);
+    return ids;
+  }
+
+  _hasFullSet(setCode, minTier = 1) {
+    const owned = this._getUniqueGearIds();
+    for (const s of this.data.equipmentSets) {
+      if (s.tier < minTier) continue;
+      if (!String(s.id).endsWith(`-${setCode}`)) continue;
+      const pieces = this.getPiecesForSet(s.id);
+      if (pieces.length === 6 && pieces.every((p) => owned.has(p.id))) return true;
+    }
+    return false;
+  }
+
+  _getMyRank() {
+    const me = this.state.player_name || "Thợ Săn Biển";
+    const idx = this.leaderboard.findIndex((x) => x.isMe || x.name === me);
+    return idx === -1 ? 999 : idx + 1;
+  }
+
+  _calcMinSlotStar() {
+    let m = 15;
+    for (const sk of SLOT_KEYS) m = Math.min(m, Number(this.state.slot_stars[sk] || 0));
+    return m;
   }
 
   isTitleUnlocked(td) {
     if (!td) return false;
     if (td.defaultUnlocked) return true;
     const st = this.state;
-    const eff = this.getEffectiveStats();
-    if (td.reqKills && (st.quest_progress?.kills || 0) >= td.reqKills) return true;
-    if (td.reqBosses && (st.bosses_defeated?.length || 0) >= td.reqBosses) return true;
-    if (td.reqDepth && (st.max_depth_m || 0) >= td.reqDepth) return true;
-    if (td.reqGold && (st.gold || 0) >= td.reqGold) return true;
-    if (td.reqStarfish && (st.starfish_total || 0) >= td.reqStarfish) return true;
-    if (td.reqResStar && eff.minStar >= td.reqResStar) return true;
-    if (td.reqFish && (st.owned_fish || []).includes(td.reqFish)) return true;
-    if (td.reqGuild && Boolean(st.guild_name)) return true;
-    if (td.reqScore && (st.best_score || 0) >= td.reqScore) return true;
-    if (td.reqTankFull && this.getTankFishIds().length >= MAX_TANK_FISH) return true;
-    return false;
+    const qp = st.quest_progress || {};
+    const bosses = st.bosses_defeated || [];
+    const seenM = st.monsters_seen || [];
+    const ownedF = st.owned_fish || [];
+    const minStar = this._calcMinSlotStar();
+    const speciesCount = ownedF.length + seenM.length;
+
+    // Compound checks must ALL pass when present on a single title definition!
+    if (td.reqStarfish && (st.starfish_total || 0) < td.reqStarfish) return false;
+    if (td.reqDepth && (st.max_depth_m || 0) < td.reqDepth) return false;
+    if (td.reqBossId && !bosses.includes(td.reqBossId)) return false;
+    if (td.reqBosses && bosses.length < td.reqBosses) return false;
+    if (td.reqBossKills && (qp.boss_kills || 0) < td.reqBossKills) return false;
+    if (td.reqBossB3Kills && (qp.boss_b3_kills || 0) < td.reqBossB3Kills) return false;
+    if (td.reqBoss30s && !qp.boss_30s_killed) return false;
+    if (td.reqLowHpBoss && !qp.low_hp_boss_killed) return false;
+    if (td.reqCleanBossB5 && !qp.clean_boss_b5_killed) return false;
+    if (td.reqKills && (qp.kills || 0) < td.reqKills) return false;
+    if (td.reqMonsters && !td.reqMonsters.every((mid) => seenM.includes(mid))) return false;
+    if (td.reqChestsOpened && (qp.chests_opened || 0) < td.reqChestsOpened) return false;
+    if (td.reqChestsB4 && (qp.chests_b4_opened || 0) < td.reqChestsB4) return false;
+    if (td.reqDailyQuests && (qp.daily_quests_done || 0) < td.reqDailyQuests) return false;
+    if (td.reqSpecies && speciesCount < td.reqSpecies) return false;
+    if (td.reqAllSpecies && speciesCount < td.reqAllSpecies) return false;
+    if (td.reqPlayerFishCount && ownedF.length < td.reqPlayerFishCount) return false;
+    if (td.reqMonsterCount && seenM.length < td.reqMonsterCount) return false;
+    if (td.reqUniqueGear && this._getUniqueGearIds().size < td.reqUniqueGear) return false;
+    if (td.reqCraftedB7 && !qp.crafted_b7) return false;
+    if (td.reqResStar && minStar < td.reqResStar) return false;
+    if (td.reqFullSetCode && !this._hasFullSet(td.reqFullSetCode, td.reqSetMinTier || 1)) return false;
+    if (td.reqFishTier7 && !ownedF.some((id) => (this.playerById.get(id)?.tier || 0) >= 7)) return false;
+    if (td.reqRank && (this._getMyRank() > td.reqRank || (st.best_score || 0) <= 0)) return false;
+    if (td.reqGuild && !st.guild_name) return false;
+    if (td.reqGuildFounder && !(st.guild_name && st.guild_role === "Bang Chủ" && (qp.guild_members || 1) > 20)) return false;
+    if (td.reqGuildBossWeeks && (qp.guild_boss_weeks || 0) < td.reqGuildBossWeeks) return false;
+    if (td.reqGuildRank1 && !qp.guild_rank1) return false;
+    if (td.reqTankFull && this.getTankFishIds().length < MAX_TANK_FISH) return false;
+    if (td.reqTankPerfect && !qp.tank_perfect_reached) return false;
+    if (td.reqTankCleans && (qp.tank_cleans || 0) < td.reqTankCleans) return false;
+    if (td.reqTankPokes && (qp.tank_pokes || 0) < td.reqTankPokes) return false;
+    if (td.reqFriendsDm && !((st.friends || []).length >= td.reqFriendsDm && (qp.dm_friends_sent || 0) > 0)) return false;
+    if (td.reqNightDays && (qp.night_hunt_days || 0) < td.reqNightDays) return false;
+    if (td.reqTop10Days && (qp.top10_days || 0) < td.reqTop10Days) return false;
+    return true;
   }
 
   equipTitle(name) {
-    const td = this.titleDefs.find((t) => t.name === name);
+    const td = this.titleDefs.find((t) => t.name === name || t.id === name);
     if (!td) return { ok: false, msg: "Không tìm thấy danh hiệu!" };
     if (!this.isTitleUnlocked(td)) return { ok: false, msg: `Chưa đạt điều kiện mở khóa: ${td.desc}` };
     this.state.equipped_title = td.name;
     if (this.audio) this.audio.playSfx("upgrade_ok");
     this.save();
-    return { ok: true, msg: `Đã trang bị danh hiệu [${td.name}] trên đầu cá!` };
+    return { ok: true, msg: `Đã đeo [${td.name}] (${td.bonus}) — Chỉ kích hoạt danh hiệu đang đeo!` };
   }
 
   setShowTitleOverhead(flag) {
@@ -1157,12 +1360,15 @@ export class GameStore {
 
   // --- RUN FINALIZATION (60% death score + drop carried chests; 100% HOME return) ---
   finalizeRun(runScore, runGold, runExp, runStarfish, carriedChests, safeReturn, maxDepthM = 0) {
+    const tMods = this.getActiveTitleMods();
     const keptScore = safeReturn ? runScore : Math.floor(runScore * DEATH_SCORE_KEEP_RATIO);
-    this.state.gold += runGold;
+    const boostedGold = Math.round(runGold * (1 + (tMods.goldPct || 0) / 100));
+    const boostedExp = Math.round(runExp * (1 + (tMods.expPct || 0) / 100));
+    this.state.gold += boostedGold;
     this.state.starfish_total += runStarfish;
     this.state.max_depth_m = Math.max(this.state.max_depth_m || 0, Math.round(maxDepthM || 0));
     this.state.quest_progress.starfish = (this.state.quest_progress.starfish || 0) + runStarfish;
-    this.addExp(runExp);
+    this.addExp(boostedExp);
 
     let isRecord = false;
     if (keptScore > this.state.best_score) {
@@ -1184,7 +1390,7 @@ export class GameStore {
 
     this.submitLeaderboardScore(this.state.best_score);
     this.save();
-    return { keptScore, runGold, runExp, runStarfish, storedChests, lostChests, isRecord };
+    return { keptScore, runGold: boostedGold, runExp: boostedExp, runStarfish, storedChests, lostChests, isRecord };
   }
 
   // --- SOCIAL ---
@@ -1211,6 +1417,9 @@ export class GameStore {
     if (curr < q.target) return { ok: false, msg: `Chưa hoàn thành (${curr}/${q.target})!` };
     claimed.push(qid);
     this.state.quest_progress.claimed = claimed;
+    if (q.tab === 0) {
+      this.state.quest_progress.daily_quests_done = (this.state.quest_progress.daily_quests_done || 0) + 1;
+    }
     this.state.gold += q.gold;
     this.state.gems += q.gems;
     if (this.audio) this.audio.playSfx("chest");
@@ -1393,6 +1602,7 @@ export class GameStore {
       mine: true,
     });
     if (this.state.dm_threads[friendId].length > 60) this.state.dm_threads[friendId].shift();
+    this.state.quest_progress.dm_friends_sent = (this.state.quest_progress.dm_friends_sent || 0) + 1;
     friend.unread = 0;
     this.save();
     return { ok: true, text: clean };

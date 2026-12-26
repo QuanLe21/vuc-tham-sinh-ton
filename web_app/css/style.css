@@ -723,7 +723,8 @@ html, body {
   border: 1.5px solid rgba(116, 232, 255, 0.45);
   backdrop-filter: blur(4px);
   text-align: center;
-  pointer-events: none;
+  pointer-events: auto;
+  z-index: 15;
   white-space: nowrap;
 }
 .aq-fish-name {
@@ -5264,3 +5265,404 @@ body.mobile-portrait .ocean-hud-br {
 body.mobile-portrait .oc-dash-btn { width: 78px; height: 78px; font-size: 16px; }
 body.mobile-portrait .oc-ctrl-btn { height: 34px; padding: 0 10px; font-size: 10.5px; }
 body.mobile-portrait .oc-popup-card { width: calc(100% - 24px); max-width: 400px; padding: 14px 16px; }
+
+/* ==========================================================================
+   v21: 64 UNIFORM OVERHEAD TITLES + DISMISSIBLE FISH INSPECT PILL +
+        CHEST CONFIRM DIALOGS + SHAKE/GLOW OPENING ANIMATION & LOOT LIST
+   ========================================================================== */
+
+/* --- 1. Dismissible / Inspectable Home Aquarium Fish Stats Pill --- */
+.aq-fish-pill {
+  padding-right: 34px !important;
+}
+.aq-pill-close {
+  pointer-events: auto;
+  position: absolute;
+  top: 6px;
+  right: 7px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 198, 120, 0.72);
+  background: linear-gradient(180deg, rgba(162, 42, 42, 0.92), rgba(88, 18, 18, 0.95));
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 6;
+  transition: transform 0.12s ease, filter 0.14s ease;
+}
+.aq-pill-close:hover { transform: scale(1.1); filter: brightness(1.18); }
+
+.aq-fish-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  flex-wrap: nowrap;
+}
+.aq-fish-role {
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.aq-fish-role.main {
+  background: rgba(180, 120, 14, 0.36);
+  border: 1px solid #fde047;
+  color: #fef08a;
+}
+.aq-fish-role.buddy {
+  background: rgba(14, 116, 144, 0.42);
+  border: 1px solid #67e8f9;
+  color: #cffafe;
+}
+
+.aq-stats-toggle-btn {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 12;
+  padding: 5px 14px;
+  border-radius: 999px;
+  border: 1.5px solid #67e8f9;
+  background: rgba(8, 30, 44, 0.88);
+  color: #e0f9ff;
+  font-family: "KanitGame", sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.52), 0 0 12px rgba(75, 232, 255, 0.32);
+  transition: transform 0.12s ease, filter 0.14s ease;
+}
+.aq-stats-toggle-btn:hover { transform: translateX(-50%) scale(1.05); filter: brightness(1.16); }
+
+.tank-slot-card.inspected {
+  border-color: #6ef0ff !important;
+  box-shadow: 0 0 14px rgba(94, 240, 255, 0.82), inset 0 0 10px rgba(94, 240, 255, 0.25) !important;
+}
+
+/* --- 2. 64 Uniform Overhead Titles Modal --- */
+.overhead-sprite-preview {
+  width: 256px;
+  max-width: 96%;
+  height: auto;
+  object-fit: contain;
+  animation: fishFloat 3.1s ease-in-out infinite;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.65));
+  transition: opacity 0.2s ease, filter 0.2s ease;
+}
+.overhead-sprite-preview.dimmed { opacity: 0.32; filter: grayscale(0.7); }
+
+.title-nostack-note {
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: rgba(110, 74, 12, 0.38);
+  border: 1px solid #facc15;
+  font-size: 11px;
+  color: #fef3c7;
+  line-height: 1.32;
+}
+.title-v2-card.v21 {
+  padding: 20px 8px 8px 8px;
+  gap: 5px;
+}
+.tv2-banner-wrap {
+  width: 100%;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(5, 19, 29, 0.62);
+  border-radius: 8px;
+  padding: 2px;
+}
+.tv2-banner-img {
+  width: 100%;
+  height: 100%;
+  max-width: 204px;
+  object-fit: contain;
+}
+.tv2-meta-line {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-align: center;
+  min-height: 40px;
+}
+
+/* --- 3. Chest Confirmation Dialog + Shake/Glow Opening Animation + Loot Reveal --- */
+.chest-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 58;
+  background: rgba(3, 12, 22, 0.78);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.chest-dialog-card {
+  width: 408px;
+  max-width: 100%;
+  padding: 18px 20px 16px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 28px rgba(75, 232, 255, 0.25);
+}
+.cd-title {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  color: #fde047;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+}
+.cd-stage {
+  width: 132px;
+  height: 132px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 212, 92, 0.28), rgba(14, 52, 74, 0.22) 58%, transparent 76%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.cd-stage img {
+  width: 112px;
+  height: 112px;
+  object-fit: contain;
+  animation: fishFloat 2.6s ease-in-out infinite;
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.72));
+}
+.cd-msg {
+  font-size: 15px;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.35;
+}
+.cd-sub {
+  font-size: 12px;
+  color: #9ee8ff;
+}
+.cd-actions {
+  width: 100%;
+  display: flex;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+/* Opening Animation Stage */
+.chest-anim-stage {
+  --chest-glow-col: #fde047;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.cr-rays {
+  position: absolute;
+  width: 680px;
+  height: 680px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+    from 0deg,
+    color-mix(in srgb, var(--chest-glow-col) 34%, transparent) 0deg 14deg,
+    transparent 14deg 30deg
+  );
+  opacity: 0;
+  pointer-events: none;
+  mask-image: radial-gradient(circle, black 12%, rgba(0,0,0,0.45) 46%, transparent 72%);
+  -webkit-mask-image: radial-gradient(circle, black 12%, rgba(0,0,0,0.45) 46%, transparent 72%);
+}
+.cr-glow {
+  position: absolute;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff8d6 0%, var(--chest-glow-col) 32%, transparent 72%);
+  opacity: 0;
+  transform: scale(0.45);
+  pointer-events: none;
+}
+.cr-flash {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, rgba(255, 255, 240, 0.96), rgba(255, 224, 108, 0.55) 45%, transparent 80%);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 6;
+}
+.cr-status-lbl {
+  position: relative;
+  z-index: 4;
+  margin-bottom: 18px;
+  padding: 5px 18px;
+  border-radius: 999px;
+  background: rgba(8, 24, 36, 0.85);
+  border: 1.5px solid var(--chest-glow-col);
+  color: #fef08a;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.9px;
+  opacity: 0;
+}
+.cr-chest-sprite {
+  position: relative;
+  z-index: 4;
+  width: 182px;
+  height: 182px;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.78));
+  display: none;
+}
+.cr-loot-card {
+  position: relative;
+  z-index: 5;
+  width: 470px;
+  max-width: calc(100% - 12px);
+  padding: 18px 20px;
+  display: none;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.85), 0 0 36px color-mix(in srgb, var(--chest-glow-col) 48%, transparent);
+}
+.cr-loot-title {
+  font-size: 20px;
+  font-weight: 800;
+  text-align: center;
+  letter-spacing: 0.6px;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+}
+.cr-loot-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.cr-loot-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 13px;
+  border-radius: 12px;
+  border: 1.5px solid #d4a74a;
+  background: linear-gradient(180deg, rgba(20, 56, 76, 0.92), rgba(9, 28, 42, 0.96));
+  opacity: 0;
+  transform: translateY(14px) scale(0.95);
+  animation: lootItemPop 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.cr-loot-item.highlight {
+  background: linear-gradient(180deg, rgba(38, 72, 92, 0.96), rgba(14, 34, 52, 0.98));
+  box-shadow: 0 0 18px rgba(255, 224, 108, 0.25);
+}
+.cr-item-ic {
+  width: 54px;
+  height: 54px;
+  border-radius: 10px;
+  background: rgba(6, 20, 30, 0.82);
+  border: 1px solid rgba(164, 224, 245, 0.42);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.cr-item-ic img { width: 46px; height: 46px; object-fit: contain; }
+.cr-item-info { flex: 1; min-width: 0; }
+.cr-item-name { font-size: 15.5px; font-weight: 800; line-height: 1.2; }
+.cr-item-sub { font-size: 11.5px; color: #cde4f0; margin-top: 2px; line-height: 1.25; }
+
+/* Phase 1: Rapid Shake + Brightening Glow + Spinning Rays */
+.chest-anim-stage.phase-opening .cr-chest-sprite {
+  display: block;
+  animation: chestShakeGrow 1.32s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+}
+.chest-anim-stage.phase-opening .cr-rays {
+  animation: raysSpin 2.6s linear infinite, glowFadeIn 1.25s ease forwards;
+}
+.chest-anim-stage.phase-opening .cr-glow {
+  animation: glowBurst 1.32s ease-in forwards;
+}
+.chest-anim-stage.phase-opening .cr-status-lbl {
+  opacity: 1;
+}
+.chest-anim-stage.phase-opening .cr-flash {
+  animation: chestFlash 1.35s ease-out forwards;
+}
+
+/* Phase 2: Loot List Revealed */
+.chest-anim-stage.phase-revealed .cr-rays {
+  opacity: 0.45;
+  animation: raysSpin 12s linear infinite;
+}
+.chest-anim-stage.phase-revealed .cr-glow {
+  opacity: 0.32;
+  transform: scale(1.25);
+}
+.chest-anim-stage.phase-revealed .cr-loot-card {
+  display: flex;
+  animation: lootCardIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes chestShakeGrow {
+  0%   { transform: scale(0.95) rotate(0deg); filter: brightness(1.0) drop-shadow(0 0 10px var(--chest-glow-col)); }
+  12%  { transform: scale(1.02) rotate(-5deg); filter: brightness(1.15) drop-shadow(0 0 18px var(--chest-glow-col)); }
+  22%  { transform: scale(1.05) rotate(6deg); filter: brightness(1.25) drop-shadow(0 0 24px var(--chest-glow-col)); }
+  32%  { transform: scale(1.08) rotate(-7deg); filter: brightness(1.38) drop-shadow(0 0 32px var(--chest-glow-col)); }
+  44%  { transform: scale(1.12) rotate(8deg); filter: brightness(1.52) drop-shadow(0 0 42px var(--chest-glow-col)); }
+  54%  { transform: scale(1.16) rotate(-10deg) translateY(-4px); filter: brightness(1.7) drop-shadow(0 0 54px var(--chest-glow-col)); }
+  64%  { transform: scale(1.20) rotate(11deg) translateY(-6px); filter: brightness(1.9) drop-shadow(0 0 64px #fff8c4); }
+  74%  { transform: scale(1.24) rotate(-12deg) translateY(-8px); filter: brightness(2.15) drop-shadow(0 0 78px #ffffff); }
+  84%  { transform: scale(1.28) rotate(10deg) translateY(-10px); filter: brightness(2.45) drop-shadow(0 0 92px #ffffff); }
+  92%  { transform: scale(1.34) rotate(-4deg) translateY(-12px); filter: brightness(2.85) drop-shadow(0 0 110px #ffffff); }
+  100% { transform: scale(1.48) rotate(0deg) translateY(-14px); opacity: 0.25; filter: brightness(3.4); }
+}
+@keyframes raysSpin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes glowFadeIn {
+  0%   { opacity: 0; transform: scale(0.55) rotate(0deg); }
+  100% { opacity: 0.92; transform: scale(1.18) rotate(180deg); }
+}
+@keyframes glowBurst {
+  0%   { opacity: 0.15; transform: scale(0.45); }
+  70%  { opacity: 0.72; transform: scale(1.15); }
+  100% { opacity: 1.0; transform: scale(1.85); }
+}
+@keyframes chestFlash {
+  0%, 78% { opacity: 0; }
+  92%     { opacity: 0.95; }
+  100%    { opacity: 0; }
+}
+@keyframes lootCardIn {
+  from { opacity: 0; transform: scale(0.88) translateY(18px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+@keyframes lootItemPop {
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Mobile Portrait Adjustments for v21 */
+body.mobile-portrait .aq-fish-pill { padding-right: 30px !important; }
+body.mobile-portrait .aq-pill-close { width: 20px; height: 20px; font-size: 10px; top: 5px; right: 5px; }
+body.mobile-portrait .aq-fish-role { font-size: 7.5px; padding: 1px 5px; }
+body.mobile-portrait .aq-stats-toggle-btn { top: 7px; font-size: 10.5px; padding: 4px 12px; }
+body.mobile-portrait .cr-chest-sprite { width: 146px; height: 146px; }
+body.mobile-portrait .cr-loot-card { padding: 14px 13px; }
+body.mobile-portrait .cr-loot-title { font-size: 17px; }
+body.mobile-portrait .cr-item-name { font-size: 14px; }
+body.mobile-portrait .tv2-banner-wrap { height: 64px; }

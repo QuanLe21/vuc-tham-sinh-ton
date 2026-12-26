@@ -1,10 +1,10 @@
 // Main Application Entry — Auth Gate + Native HTML5/CSS3 + 60fps HiDPI Canvas Engine + GM Panel
 import { AudioEngine } from "./audio.js";
-import { GameStore } from "./economy.js?v=20";
-import { FirebaseOnline } from "./firebase.js?v=20";
-import { HomeUI } from "./ui_home.js?v=20";
-import { ModalsController } from "./ui_modals.js?v=20";
-import { OceanEngine } from "./ocean_engine.js?v=20";
+import { GameStore } from "./economy.js?v=22";
+import { FirebaseOnline } from "./firebase.js?v=22";
+import { HomeUI } from "./ui_home.js?v=22";
+import { ModalsController } from "./ui_modals.js?v=22";
+import { OceanEngine } from "./ocean_engine.js?v=22";
 
 let toastTimer = null;
 function showToast(msg) {

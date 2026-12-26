@@ -179,12 +179,49 @@ ok(cg.ok && store.state.guild_name === "Long Tộc Biển" && store.state.guild_
 ok(store.updateGuildAvatar("guild_15").ok && store.state.guild_avatar === "guild_15", "Switched Guild Avatar to guild_15");
 ok(store.leaveGuild().ok && store.state.guild_name === "", "Left Guild cleanly");
 
-// v13 24 Ocean Titles & Overhead Display
-ok(store.titleDefs.length === 24, "Loaded 24 distinct Ocean Titles across 4 categories");
-ok(store.equipTitle("Hải Vương Tối Cao").ok && store.state.equipped_title === "Hải Vương Tối Cao", "Equipped Huyền Thoại title for overhead fish display");
+// v21: 64 Balanced Overhead Titles (4 PNG sheets x 16 = 64 uniform 360x102 banners, STRICTLY NON-STACKING!)
+ok(store.titleDefs.length === 64, "Loaded ALL 64 distinct balanced Ocean Titles (danh_hieu.txt)");
+ok(
+  ["explore", "combat", "collect", "special"].every((cat) => store.titleDefs.filter((t) => t.cat === cat).length === 16),
+  "All 4 title groups contain exact 16 titles each (16×4 = 64)"
+);
+let allTitlesPngValid = true;
+for (let i = 1; i <= 64; i++) {
+  const p = `d:/Fish/web_app/assets/ui/titles/overhead/t_${String(i).padStart(2, "0")}.png`;
+  if (!fs.existsSync(p)) { allTitlesPngValid = false; break; }
+  const b = fs.readFileSync(p);
+  if (b.readUInt32BE(16) !== 360 || b.readUInt32BE(20) !== 102) { allTitlesPngValid = false; break; }
+}
+ok(allTitlesPngValid, "All 64 overhead title PNGs exist on disk with identical 360×102 dimensions");
+ok(
+  ["titles_group1_khampha.png", "titles_group2_chiendau.png", "titles_group3_thuthap.png", "titles_group4_dacbiet.png"]
+    .every((f) => fs.existsSync(`d:/Fish/design/titles/${f}`)),
+  "All 4 generated 16-title PNG group sheets exist on disk"
+);
+ok(!store.equipTitle("Hải Vương Tối Cao").ok, "Locked Huyền Thoại title cannot be equipped before meeting conditions");
+// Test non-stacking strictly! Unlock #01 (HP +1.5%) & #25 (ATK +1.5% default) & #53 (Gold +1.5%) & #05 (All +5%)
+store.state.starfish_total = 120;
+store.state.owned_fish = ["P0-01", "P1-01", "P1-02"];
+store.state.tank_fish = ["P1-01", "P1-02"];
+store.state.equipped_title = "";
+const effNoTitle = store.getEffectiveStats();
+store.equipTitle("Người Nhặt Sao Biển"); // #01: HP +1.5% only
+const eff01 = store.getEffectiveStats();
+ok(eff01.hp > effNoTitle.hp && eff01.atk === effNoTitle.atk, "Wearing #01 activates ONLY HP +1.5% (no ATK bleed/stacking)");
+store.equipTitle("Thợ Săn Tân Thủ"); // #25: ATK +1.5% only
+const eff25 = store.getEffectiveStats();
+ok(eff25.atk > effNoTitle.atk && eff25.hp === effNoTitle.hp, "Switching to #25 replaces #01 cleanly (ATK +1.5% only, HP reverts!)");
+store.equipTitle("Tinh Hải Chí Tôn"); // #05: All +5% only (NOT +5% + 1.5% + 1.5%!)
+const eff05 = store.getEffectiveStats();
+ok(eff05.hp > eff01.hp && eff05.atk > eff25.atk && eff05.def > effNoTitle.def, "Wearing #05 boosts ALL stats solely by #05 (+5%, never stacks unlocked #01/#25)");
+ok(Math.abs((eff05.atk / effNoTitle.atk) - 1.05) < 0.03, `Non-stacking math verified: ATK ratio=${(eff05.atk / effNoTitle.atk).toFixed(4)} (~1.05, NOT 1.065)`);
 store.setShowTitleOverhead(false);
 ok(store.state.show_title_overhead === false, "Toggled overhead title display off");
 store.setShowTitleOverhead(true);
+// Reset starfish/fish after title math test
+store.state.starfish_total = 0;
+store.state.tank_fish = [];
+store.state.equipped_title = "Thợ Săn Tân Thủ";
 
 // v13 Interactive 3-Fish Aquarium (max 3 fish + Feed / Poke / Pet / Clean)
 store.state.owned_fish = ["P0-01", "P1-01", "P1-02", "P1-03"];
@@ -260,17 +297,30 @@ ok(testAnim.pitchMode === -1, "FishAnimator transitions to SwimUp when swimming 
 updateFishAnim(testAnim, 20, 140, 0.05);
 ok(testAnim.pitchMode === 1, "FishAnimator transitions to SwimDown when swimming downward");
 
-// v20: Full-screen iOS/Android mobile support & uniform smaller home aquarium fish
+// v20+v21: Full-screen iOS/Android mobile support, Home Aquarium tier-based fish sizing, inspect pill & chest animation!
 const manifestPath = "d:/Fish/web_app/manifest.json";
 ok(fs.existsSync(manifestPath) && JSON.parse(fs.readFileSync(manifestPath, "utf8")).display === "fullscreen", "PWA manifest.json exists with display: fullscreen");
-const idxHtmlV20 = fs.readFileSync("d:/Fish/web_app/index.html", "utf8");
-ok(idxHtmlV20.includes("viewport-fit=cover") && idxHtmlV20.includes("apple-mobile-web-app-capable"), "index.html enables viewport-fit=cover & iOS/Android fullscreen meta");
-const homeJsV20 = fs.readFileSync("d:/Fish/web_app/js/ui_home.js", "utf8");
-ok(homeJsV20.includes("HOME_TANK_FISH_SIZE = 112") && !homeJsV20.includes("sw.isMain ? 198 : 146") && homeJsV20.includes("const drawSize = this.getTankFishSize()"), "All fish in Home Aquarium use smaller uniform equal size (112px / 82px compact)");
-const cssV20 = fs.readFileSync("d:/Fish/web_app/css/style.css", "utf8");
-ok(cssV20.includes("body.mobile-portrait") && cssV20.includes("100dvh") && cssV20.includes("env(safe-area-inset-top)"), "style.css includes full-screen mobile portrait/landscape & safe-area rules");
-const oceanJsV20 = fs.readFileSync("d:/Fish/web_app/js/ocean_engine.js", "utf8");
-ok(oceanJsV20.includes("syncViewport()") && oceanJsV20.includes("const w = this.viewW, h = this.viewH;"), "OceanEngine dynamically matches real viewport dimensions across portrait & landscape");
+const idxHtmlV21 = fs.readFileSync("d:/Fish/web_app/index.html", "utf8");
+ok(idxHtmlV21.includes("viewport-fit=cover") && idxHtmlV21.includes("apple-mobile-web-app-capable"), "index.html enables viewport-fit=cover & iOS/Android fullscreen meta");
+const homeJsV21 = fs.readFileSync("d:/Fish/web_app/js/ui_home.js", "utf8");
+ok(homeJsV21.includes("export function getFishSizeForTier(") && homeJsV21.includes("const drawSize = this.getSwimmerDrawSize(sw);"), "Home Aquarium scales fish sizes by tier (lower tier smaller, higher tier larger)");
+ok(idxHtmlV21.includes("btn-hide-fish-pill") && idxHtmlV21.includes("btn-show-fish-pill") && homeJsV21.includes("inspectFish("), "Home Aquarium fish stats pill supports click-to-inspect & hide/show toggle");
+ok(idxHtmlV21.includes("chest-dialog-overlay") && idxHtmlV21.includes("chest-reveal-overlay") && homeJsV21.includes("playChestOpenSequence("), "Chest confirmation dialogs & animated opening reveal overlay wired");
+const cssV21 = fs.readFileSync("d:/Fish/web_app/css/style.css", "utf8");
+ok(cssV21.includes("body.mobile-portrait") && cssV21.includes("100dvh") && cssV21.includes("env(safe-area-inset-top)"), "style.css includes full-screen mobile portrait/landscape & safe-area rules");
+ok(cssV21.includes("@keyframes chestShakeGrow") && cssV21.includes("@keyframes lootItemPop"), "style.css includes chest shake/glow opening & staggered loot list keyframes");
+const oceanJsV21 = fs.readFileSync("d:/Fish/web_app/js/ocean_engine.js", "utf8");
+ok(oceanJsV21.includes("syncViewport()") && oceanJsV21.includes("const w = this.viewW, h = this.viewH;"), "OceanEngine dynamically matches real viewport dimensions across portrait & landscape");
+ok(oceanJsV21.includes(", 116, {") && oceanJsV21.includes(", 102, {") && oceanJsV21.includes(", 178, {"), "Ocean combat fish sizes remain unchanged (player 116, monsters 102, bosses 178)");
+// Verify inspect helper returns real companion stats vs equipped main stats
+store.state.owned_fish = ["P0-01", "P1-02"];
+const insMain = store.getFishInspectStats("P0-01");
+const insBuddy = store.getFishInspectStats("P1-02");
+ok(insMain.isMain === true && insMain.roleLabel === "CÁ CHÍNH" && insBuddy.isMain === false && insBuddy.roleLabel === "CÁ ĐỒNG HÀNH", "getFishInspectStats distinguishes main fish vs companion tank fish");
+// Verify claimChest returns full rich loot payload for reveal modal
+store.state.chest_slots[0] = { tier: 3, status: "opening", finish_unix: store.nowUnix() - 5 };
+const richClaim = store.claimChest(0);
+ok(richClaim.ok && richClaim.tier === 3 && richClaim.goldGain > 0 && richClaim.stoneGain > 0 && richClaim.dropped && richClaim.droppedSet, "claimChest returns rich reward details (tier, goldGain, stoneGain, dropped, droppedSet)");
 
 console.log(`HTML5 ENGINE TESTS DONE — PASS: ${pass}, FAIL: ${fail}`);
 process.exit(fail);

@@ -12,7 +12,7 @@
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" href="assets/fish/player/P7-03.png" />
   <link rel="apple-touch-icon" href="assets/fish/player/P7-03.png" />
-  <link rel="stylesheet" href="css/style.css?v=20" />
+  <link rel="stylesheet" href="css/style.css?v=22" />
 </head>
 <body>
   <div id="viewport">
@@ -131,8 +131,14 @@
               <span class="aq-bracket bl"></span>
               <span class="aq-bracket br"></span>
 
-              <div class="aq-fish-pill">
-                <div class="aq-fish-name" id="hud-fish-name">Cá Bảy Màu Xanh (Bậc 0)</div>
+              <button type="button" class="aq-stats-toggle-btn hidden" id="btn-show-fish-pill" title="Hiện lại thông số cá">📊 Thông số</button>
+
+              <div class="aq-fish-pill" id="aq-fish-pill">
+                <button type="button" class="aq-pill-close" id="btn-hide-fish-pill" title="Tắt hiện thông số" aria-label="Tắt thông số">✕</button>
+                <div class="aq-fish-head-row">
+                  <span class="aq-fish-role" id="hud-fish-role">CÁ CHÍNH</span>
+                  <div class="aq-fish-name" id="hud-fish-name">Cá Bảy Màu Xanh (Bậc 0)</div>
+                </div>
                 <div class="aq-fish-stats" id="hud-fish-stats">Lực chiến 650 • HP 233 • ATK 29 • DEF 13</div>
                 <div class="aq-care-meters">
                   <div class="aq-meter">
@@ -226,6 +232,38 @@
             <div class="modal-body" id="modal-body"></div>
           </div>
         </div>
+
+        <!-- CHEST CONFIRMATION DIALOG (Start Timer / Confirm Claim!) -->
+        <div id="chest-dialog-overlay" class="chest-overlay hidden">
+          <div class="ornate-card chest-dialog-card" role="dialog" aria-modal="true">
+            <div class="cd-title" id="cd-title">XÁC NHẬN MỞ RƯƠNG</div>
+            <div class="cd-stage">
+              <img id="cd-chest-img" src="assets/ui/chests/chest_b1.png?v=13" alt="" />
+            </div>
+            <div class="cd-msg" id="cd-msg">Bạn có muốn mở rương này không?</div>
+            <div class="cd-sub" id="cd-sub"></div>
+            <div class="cd-actions">
+              <button type="button" class="btn-gold full" id="cd-btn-ok">XÁC NHẬN</button>
+              <button type="button" class="btn-tab" id="cd-btn-cancel" style="min-width:104px;height:42px">HỦY</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- CHEST OPENING ANIMATION (Shake + Bright Glow + Spinning Rays) & LOOT LIST REVEAL -->
+        <div id="chest-reveal-overlay" class="chest-overlay hidden">
+          <div class="chest-anim-stage" id="chest-anim-stage">
+            <div class="cr-rays" id="cr-rays"></div>
+            <div class="cr-glow" id="cr-glow"></div>
+            <div class="cr-flash" id="cr-flash"></div>
+            <div class="cr-status-lbl" id="cr-status-lbl">ĐANG MỞ RƯƠNG...</div>
+            <img class="cr-chest-sprite" id="cr-chest-sprite" src="assets/ui/chests/chest_b1.png?v=13" alt="Rương Báu" />
+            <div class="ornate-card cr-loot-card" id="cr-loot-card">
+              <div class="cr-loot-title" id="cr-loot-title">PHẦN THƯỞNG RƯƠNG</div>
+              <div class="cr-loot-list" id="cr-loot-list"></div>
+              <button type="button" class="btn-gold full" id="cr-btn-done" style="height:44px;font-size:15px">NHẬN &amp; ĐÓNG</button>
+            </div>
+          </div>
+        </div>
       </div>
 
       <!-- ==================== OCEAN SURVIVAL SCREEN ==================== -->
@@ -306,6 +344,6 @@
     </div>
   </div>
 
-  <script type="module" src="js/main.js?v=20"></script>
+  <script type="module" src="js/main.js?v=22"></script>
 </body>
 </html>

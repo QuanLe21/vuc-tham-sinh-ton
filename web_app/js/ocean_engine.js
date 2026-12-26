@@ -1,7 +1,7 @@
 // Seamless 12,000 x 4,000m Ocean Survival 60fps HiDPI Canvas Engine
-import { MAP_WIDTH, MAP_HEIGHT, calcDamage, formatNum } from "./economy.js?v=20";
-import { drawOverheadTitle } from "./ui_home.js?v=20";
-import { createFishAnimState, updateFishAnim, drawAnimatedFish } from "./fish_animator.js?v=20";
+import { MAP_WIDTH, MAP_HEIGHT, calcDamage, formatNum } from "./economy.js?v=22";
+import { drawOverheadTitle } from "./ui_home.js?v=22";
+import { createFishAnimState, updateFishAnim, drawAnimatedFish } from "./fish_animator.js?v=22";
 
 const BOSS_SPRITE_MAP = { 1: "B-01", 2: "B-02", 3: "B-03", 4: "B-04", 5: "B-05", 6: "B-06", 7: "B-07" };
 const DEPTH_ZONES = [
@@ -638,8 +638,11 @@ export class OceanEngine {
     let diff = Math.abs(((toPlayerAngle - target.angle + Math.PI * 3) % (Math.PI * 2)) - Math.PI);
     const headOn = diff <= (55 * Math.PI) / 180;
     const isCrit = Math.random() * 100 < this.pStats.crit;
+    const tMods = (this.pStats && this.pStats.titleMods) || {};
 
-    let dmg = calcDamage(this.pStats.atk, target.def, 0, !headOn);
+    let dmg = calcDamage(this.pStats.atk, target.def, tMods.armorPenPct || 0, !headOn);
+    if (isBoss && tMods.bossDmgPct) dmg = Math.round(dmg * (1 + tMods.bossDmgPct / 100));
+    if (!isBoss && tMods.monsterDmgPct) dmg = Math.round(dmg * (1 + tMods.monsterDmgPct / 100));
     if (isCrit) dmg = Math.round(dmg * 1.65);
     target.hp -= dmg;
     target.hitFlash = 1.0;
@@ -658,7 +661,8 @@ export class OceanEngine {
       if (dodged) {
         this._addFloat(p.x, p.y - 30, "NÉ ĐÒN!", "#4ade80", 15);
       } else {
-        const retDmg = calcDamage(target.atk, this.pStats.def, 0, false);
+        let retDmg = calcDamage(target.atk, this.pStats.def, 0, false);
+        if (tMods.dmgReducePct) retDmg = Math.max(1, Math.round(retDmg * (1 - Math.min(50, tMods.dmgReducePct) / 100)));
         p.hp = Math.max(0, p.hp - retDmg);
         p.hitFlash = 1.0;
         this._addFloat(p.x, p.y - 26, `-${formatNum(retDmg)}`, "#f87171", 15);

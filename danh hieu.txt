@@ -1,0 +1,278 @@
+========================================================================
+HỆ THỐNG THÔNG SỐ 64 DANH HIỆU - ĐÃ QUA CÂN BẰNG GAME
+Cơ chế: Đeo danh hiệu nào chỉ kích hoạt chỉ số danh hiệu đó (KHÔNG CỘNG DỒN).
+========================================================================
+
+--- QUY ƯỚC PHẨM CHẤT & KHUNG HIỂN THỊ TRÊN ĐẦU CÁ ---
+- Thường: Chữ trắng ngà, nền xanh sẫm, viền đồng mảnh. (Chỉ số: 1.5% - 2%)
+- Hiếm: Chữ xanh ngọc, viền ngọc bích, ánh bọt nước nhẹ. (Chỉ số: 3% - 3.5%)
+- Sử Thi: Chữ tím/vàng kim, viền có cánh nhỏ, hạt sáng lơ lửng. (Chỉ số: 4% đơn hoặc 4% + 2% kép)
+- Huyền Thoại: Chữ vàng/kim cương phát sáng, vương miện phía trên, hào quang đa sắc. (Chỉ số: 5% Toàn Chỉ Số hoặc tối đa 6%)
+
+========================================================================
+NHÓM 1: KHÁM PHÁ (01 - 16)
+========================================================================
+01. Người Nhặt Sao Biển | Phẩm chất: Thường
+    - Điều kiện: Thu thập 10/120 Sao Biển
+    - Chỉ số: HP +1.5%
+
+02. Thợ Lặn Ánh Sao | Phẩm chất: Thường
+    - Điều kiện: Thu thập 30/120 Sao Biển
+    - Chỉ số: Tốc Độ Bơi +2%
+
+03. Nhà Sưu Tập San Hô | Phẩm chất: Hiếm
+    - Điều kiện: Thu thập 60/120 Sao Biển
+    - Chỉ số: Vàng +3%
+
+04. Kẻ Săn Tinh Tú | Phẩm chất: Sử Thi
+    - Điều kiện: Thu thập 90/120 Sao Biển
+    - Chỉ số: HP +4% | Tốc Độ Bơi +2%
+
+05. Tinh Hải Chí Tôn | Phẩm chất: Huyền Thoại
+    - Điều kiện: Thu thập đủ 120/120 Sao Biển dưới 7 tầng biển
+    - Chỉ số: Toàn Chỉ Số +5%
+
+06. Lính Mới Biển Nông | Phẩm chất: Thường
+    - Điều kiện: Chạm độ sâu 1,000m
+    - Chỉ số: Tốc Độ Bơi +1.5%
+
+07. Thợ Săn Vực Sâu | Phẩm chất: Hiếm
+    - Điều kiện: Chạm độ sâu 2,500m dưới vực thẳm
+    - Chỉ số: Rơi Rương +3%
+
+08. Kẻ Xuyên Màn Đêm | Phẩm chất: Sử Thi
+    - Điều kiện: Chạm độ sâu 4,000m
+    - Chỉ số: Kháng Sát Thương +4%
+
+09. Thống Trị Vực Thẳm | Phẩm chất: Huyền Thoại
+    - Điều kiện: Đạt độ sâu 5,000m & hạ Boss sâu
+    - Chỉ số: Sát Thương Boss +5%
+
+10. Thợ Mở Rương | Phẩm chất: Thường
+    - Điều kiện: Mở 20 Rương Kho Báu
+    - Chỉ số: Vàng +1.5%
+
+11. Kẻ Săn Kho Báu | Phẩm chất: Hiếm
+    - Điều kiện: Mở 100 Rương Kho Báu Bậc 4+
+    - Chỉ số: Vàng +3%
+
+12. Vua Phá Khóa Đại Dương | Phẩm chất: Sử Thi
+    - Điều kiện: Mở 500 Rương Kho Báu
+    - Chỉ số: Vàng +4% | Rơi Đá +2%
+
+13. Bá Chủ Hang Hải Tặc | Phẩm chất: Sử Thi
+    - Điều kiện: Vượt ải Hang Hải Tặc Bậc 6
+    - Chỉ số: Sát Thương Lan +4%
+
+14. Người Đi Qua Bảy Biển | Phẩm chất: Sử Thi
+    - Điều kiện: Mở khóa & thám hiểm cả 7 tầng biển sâu
+    - Chỉ số: HP +3% | Tốc Độ Bơi +3%
+
+15. Hải Đồ Thám Hiểm | Phẩm chất: Thường
+    - Điều kiện: Khám phá 50% bản đồ vùng nước nông
+    - Chỉ số: Tầm Nhìn +2%
+
+16. Sứ Giả Hải Vực | Phẩm chất: Hiếm
+    - Điều kiện: Hoàn thành 10 nhiệm vụ thám hiểm hàng ngày
+    - Chỉ số: EXP +3%
+
+========================================================================
+NHÓM 2: CHIẾN ĐẤU (17 - 32)
+========================================================================
+17. Kẻ Phá Rạn Thiết | Phẩm chất: Thường
+    - Điều kiện: Hạ gục Boss Cá Mập Thiết Hòm Gai (Bậc 1)
+    - Chỉ số: ATK +2%
+
+18. Khắc Tinh Quỷ Nóc | Phẩm chất: Thường
+    - Điều kiện: Hạ gục Boss Quỷ Nóc Bảo Khố (Bậc 2)
+    - Chỉ số: DEF +2%
+
+19. Trảm Xà Trầm Bảo | Phẩm chất: Hiếm
+    - Điều kiện: Hạ gục Boss Hải Xà Trầm Bảo (Bậc 3)
+    - Chỉ số: ATK +3%
+
+20. Đoạt Đèn Vực Thẳm | Phẩm chất: Hiếm
+    - Điều kiện: Hạ gục Boss Ngư Ma Vực Thẳm (Bậc 4)
+    - Chỉ số: CRIT +3.5%
+
+21. Cự Kình Phá Bảo | Phẩm chất: Sử Thi
+    - Điều kiện: Hạ gục Boss Cự Kình Trấn Bảo (Bậc 5)
+    - Chỉ số: HP +4% | ATK +2%
+
+22. Phục Quy Long Hải | Phẩm chất: Sử Thi
+    - Điều kiện: Hạ gục Boss Hải Vương Long Quy (Bậc 6)
+    - Chỉ số: DEF +4% | Kháng CRIT +2%
+
+23. Đồ Long Trấn Hải | Phẩm chất: Huyền Thoại
+    - Điều kiện: Hạ gục Boss Thần Long Trấn Hải (Bậc 7)
+    - Chỉ số: ATK +5% | Sát Thương Boss +3%
+
+24. Thợ Săn Đủ Bộ Boss | Phẩm chất: Huyền Thoại
+    - Điều kiện: Hạ gục trọn bộ 7/7 Boss Canh Rương (B1 -> B7)
+    - Chỉ số: Sát Thương Boss +5% | Rơi Rương +3%
+
+25. Thợ Săn Tân Thủ | Phẩm chất: Thường
+    - Điều kiện: Hoàn thành chuyến đi săn đầu tiên
+    - Chỉ số: ATK +1.5%
+
+26. Sát Thủ Đại Dương | Phẩm chất: Sử Thi
+    - Điều kiện: Hạ gục 50 Boss Đại Dương Bậc 3+
+    - Chỉ số: ATK +4%
+
+27. Chiến Thần Vực Thẳm | Phẩm chất: Sử Thi
+    - Điều kiện: Săn đủ 100 Boss Canh Rương bất kỳ
+    - Chỉ số: Sát Thương Boss +4%
+
+28. Kẻ Hủy Diệt Chớp Nhoáng | Phẩm chất: Hiếm
+    - Điều kiện: Hạ 1 Boss Canh Rương trong vòng 30 giây
+    - Chỉ số: Tốc Độ Đánh +3%
+
+29. Đấu Sĩ Bất Khuất | Phẩm chất: Hiếm
+    - Điều kiện: Sống sót & hạ Boss khi HP dưới 15%
+    - Chỉ số: DEF +3%
+
+30. Thợ Săn Không Vết Xước | Phẩm chất: Huyền Thoại
+    - Điều kiện: Solo hạ 1 Boss B5+ mà không mất quá 10% HP
+    - Chỉ số: Né Tránh +5%
+
+31. Kẻ Quét Sạch Đáy Bùn | Phẩm chất: Thường
+    - Điều kiện: Hạ 500 cá quái biển thường
+    - Chỉ số: Sát Thương Quái +1.5%
+
+32. Thợ Săn Cổ Thần | Phẩm chất: Huyền Thoại
+    - Điều kiện: Hạ gục Huyết Ngư Vực Thẳm & Hắc Thiết Cổ Thần Ngư (B7)
+    - Chỉ số: Xuyên Giáp +5%
+
+========================================================================
+NHÓM 3: THU THẬP (33 - 48)
+========================================================================
+33. Bách Khoa Hải Tộc | Phẩm chất: Huyền Thoại
+    - Điều kiện: Sưu tập đủ 41/41 loài cá (22 người chơi + 19 quái)
+    - Chỉ số: Toàn Chỉ Số +5%
+
+34. Chủ Nhân Vạn Bộ | Phẩm chất: Huyền Thoại
+    - Điều kiện: Mở khóa đủ 28 bộ Set (168 món trang bị)
+    - Chỉ số: HP +5% | ATK +3%
+
+35. Đại Tông Sư Rèn | Phẩm chất: Sử Thi
+    - Điều kiện: Ghép đá & đúc thành công trang bị Bậc 7 (50 đá)
+    - Chỉ số: Chỉ Số Trang Bị +4%
+
+36. Người Yêu Cá | Phẩm chất: Thường
+    - Điều kiện: Sưu tập 10 loài cá bất kỳ
+    - Chỉ số: EXP +1.5%
+
+37. Chuyên Gia Thủy Sinh | Phẩm chất: Hiếm
+    - Điều kiện: Sưu tập 20 loài cá bất kỳ
+    - Chỉ số: HP +3%
+
+38. Ngư Thủ Lão Luyện | Phẩm chất: Hiếm
+    - Điều kiện: Sưu tập 30 loài cá khác nhau
+    - Chỉ số: Kháng Hiệu Ứng +3%
+
+39. Đế Vương Thủy Tộc | Phẩm chất: Sử Thi
+    - Điều kiện: Sở hữu đủ 22/22 Cá Người Chơi (B0 -> B7)
+    - Chỉ số: ATK +4% | Tốc Độ Bơi +2%
+
+40. Nhà Hải Dương Học | Phẩm chất: Sử Thi
+    - Điều kiện: Chạm trán & ghi nhận đủ 19/19 Cá Quái Biển
+    - Chỉ số: Sát Thương Quái Biển +4%
+
+41. Bá Chủ San Hô | Phẩm chất: Thường
+    - Điều kiện: Kích hoạt cộng hưởng Full Set 6 ô +3 Đồng
+    - Chỉ số: DEF +1.5%
+
+42. Chiến Binh Ngân Giáp | Phẩm chất: Hiếm
+    - Điều kiện: Kích hoạt cộng hưởng Full Set 6 ô +6 Bạc
+    - Chỉ số: DEF +3%
+
+43. Kiêu Hãnh Hoàng Kim | Phẩm chất: Sử Thi
+    - Điều kiện: Kích hoạt cộng hưởng Full Set 6 ô +9 Vàng
+    - Chỉ số: ATK +4%
+
+44. Tông Sư Tử Kim | Phẩm chất: Sử Thi
+    - Điều kiện: Kích hoạt cộng hưởng Full Set 6 ô +12 Tử Kim
+    - Chỉ số: HP +4% | DEF +2%
+
+45. Thần Biển Khải Hoàn | Phẩm chất: Huyền Thoại
+    - Điều kiện: Kích hoạt cộng hưởng Full Set 6 ô +15 Tối Cao
+    - Chỉ số: Toàn Chỉ Số +5%
+
+46. Chúa Tể Lôi Vương | Phẩm chất: Sử Thi
+    - Điều kiện: Sở hữu trọn bộ 6 món Set D: Lôi Vương Bậc 5+
+    - Chỉ số: Tốc Độ Đánh +4%
+
+47. Chủ Nhân Triều Cường | Phẩm chất: Hiếm
+    - Điều kiện: Sở hữu trọn bộ 6 món Set A: Triều Cường bất kỳ
+    - Chỉ số: Tốc Độ Bơi +3%
+
+48. Huyết San Hô Bất Tử | Phẩm chất: Hiếm
+    - Điều kiện: Sở hữu trọn bộ 6 món Set B: San Hô Huyết bất kỳ
+    - Chỉ số: Hồi Phục HP +3%
+
+========================================================================
+NHÓM 4: ĐẶC BIỆT (49 - 64)
+========================================================================
+49. Độc Tôn Ngai Vàng | Phẩm chất: Huyền Thoại
+    - Điều kiện: Đạt Top 1 Bảng Xếp Hạng
+    - Chỉ số: ATK +5% | HP +3%
+
+50. Chí Tôn Vô Thượng | Phẩm chất: Huyền Thoại
+    - Điều kiện: Đồng thời đạt Full Set +15 và Top 1 Bảng Xếp Hạng
+    - Chỉ số: Toàn Chỉ Số +6%
+
+51. Thủy Tổ Bang Hội | Phẩm chất: Sử Thi
+    - Điều kiện: Chi 5,000 Vàng sáng lập Bang & dẫn dắt trên 20 thành viên
+    - Chỉ số: HP +4%
+
+52. Người Nuôi Cá Tận Tâm | Phẩm chất: Hiếm
+    - Điều kiện: Giữ đủ 3 cá trong Bể đạt Độ vui 100% & Độ no 100%
+    - Chỉ số: EXP +3%
+
+53. Chủ Bể Mới Mở | Phẩm chất: Thường
+    - Điều kiện: Thả đầy 3 con cá vào Bể Cá
+    - Chỉ số: Vàng +1.5%
+
+54. Thợ Dọn Bể Gương Mẫu | Phẩm chất: Thường
+    - Điều kiện: Dọn bể cá 30 lần
+    - Chỉ số: EXP +1.5%
+
+55. Kẻ Chọc Cá Nghịch Ngợm | Phẩm chất: Thường
+    - Điều kiện: Chọc cá trong bể 50 lần
+    - Chỉ số: CRIT +1.5%
+
+56. Tân Binh Bang Hội | Phẩm chất: Thường
+    - Điều kiện: Gia nhập một Bang Hội
+    - Chỉ số: HP +1.5%
+
+57. Dũng Sĩ Săn Boss Bang | Phẩm chất: Hiếm
+    - Điều kiện: Tham gia đánh Boss Bang hằng tuần đủ 4 tuần
+    - Chỉ số: Sát Thương Boss +3%
+
+58. Tri Kỷ Đại Dương | Phẩm chất: Thường
+    - Điều kiện: Kết bạn đủ 10 người & chat riêng với bạn bè
+    - Chỉ số: Tốc Độ Bơi +2%
+
+59. Chiến Tướng Đồng Triều | Phẩm chất: Sử Thi
+    - Điều kiện: Đạt Top 3 Bảng Xếp Hạng
+    - Chỉ số: Toàn Chỉ Số +4%
+
+60. Á Quân Ngân Hải | Phẩm chất: Huyền Thoại
+    - Điều kiện: Đạt Top 2 Bảng Xếp Hạng
+    - Chỉ số: Toàn Chỉ Số +5%
+
+61. Hải Vương Tối Cao | Phẩm chất: Huyền Thoại
+    - Điều kiện: Sở hữu cá Bậc 7 & cộng hưởng 12 Sao
+    - Chỉ số: ATK +5% | CRIT +2%
+
+62. Cú Đêm Đáy Biển | Phẩm chất: Hiếm
+    - Điều kiện: Đăng nhập & đi săn khung giờ 00:00 - 03:00 đủ 7 ngày
+    - Chỉ số: Né Tránh +3%
+
+63. Minh Chủ Biển Sâu | Phẩm chất: Sử Thi
+    - Điều kiện: Dẫn dắt Bang Hội đạt Top 1 Lực Chiến Bang
+    - Chỉ số: Kháng Sát Thương +4%
+
+64. Huyền Thoại Bất Diệt | Phẩm chất: Huyền Thoại
+    - Điều kiện: Duy trì Top 10 Bảng Xếp Hạng liên tục trong 30 ngày
+    - Chỉ số: Toàn Chỉ Số +5%
